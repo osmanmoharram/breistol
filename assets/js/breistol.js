@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Breistol — shared interactions
+   Everything is vanilla JS, no dependencies. In a Salla theme, cart/wishlist
+   calls become salla.cart.* / salla.wishlist.* (see PORTING.md).
+   ========================================================================== */
+(function () {
+  'use strict';
+  const D = window.BREISTOL_DATA;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const money = (n) => `${(Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
+
+  /* ---------- icons ---------- */
+  const I = {
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    arrow: '<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+    box: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 22l24-12 24 12v24L32 58 8 46z"/><path d="M8 22l24 12 24-12M32 34v24"/><path d="M20 16l24 12" stroke-dasharray="3 4"/></svg>'
+  };
+  window.BREISTOL_ICONS = I;
+
+  /* ---------- storage: cart + wishlist ---------- */
+  const mem = {};
+  const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  window.BreistolSS = ss;
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return mem[k] ?? d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; } }
+  };
+  const Cart = {
+    items() { return store.get('breistol-cart', []); },
+    save(items) { store.set('breistol-cart', items); updateBadges(); document.dispatchEvent(new CustomEvent('cart:change')); },
+    add(item) {
+      const items = Cart.items();
+      const key = [item.id, item.tier, item.finish, item.color].join('|');
+      const found = items.find((x) => x.key === key);
+      if (found) found.packs += item.packs || 1; else items.push({ ...item, key, packs: item.packs || 1 });
+      Cart.save(items);
+    },
+    setPacks(key, packs) { const items = Cart.items(); const it = items.find((x) => x.key === key); if (it) { it.packs = Math.max(1, packs); Cart.save(items); } },
+    remove(key) { Cart.save(Cart.items().filter((x) => x.key !== key)); },
+    count() { return Cart.items().reduce((s, x) => s + x.packs, 0); },
+    subtotal() { return Cart.items().reduce((s, x) => s + x.total * x.packs, 0); }
+  };
+  const Wish = {
+    all() { return store.get('breistol-wish', []); },
+    has(id) { return Wish.all().includes(id); },
+    toggle(id) { const w = Wish.all(); const i = w.indexOf(id); i > -1 ? w.splice(i, 1) : w.push(id); store.set('breistol-wish', w); updateBadges(); return i === -1; }
+  };
+  window.BreistolCart = Cart; window.BreistolWish = Wish;
+
+  // price for a configuration
+  function quote(p, tierQty = 100, finishId = 'print') {
+    const tier = D.tiers.find((t) => t.qty === +tierQty) || D.tiers[0];
+    const fin = D.finishes.find((f) => f.id === finishId) || D.finishes[0];
+    const unit = p.price * tier.mult + fin.add * (p.price > 3 ? 1 : .25);
+    return { unit, total: unit * tier.qty, base: p.price * tier.qty + fin.add * tier.qty * (p.price > 3 ? 1 : .25) };
+  }
+  window.BreistolQuote = quote;
+
+  function updateBadges() {
+    const c = Cart.count(), w = Wish.all().length;
+    $$('[data-cart-count]').forEach((b) => { const was = b.textContent; b.textContent = c; b.classList.toggle('has-items', c > 0); if (String(c) !== was) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
+    $$('[data-wish-count]').forEach((b) => { b.textContent = w; b.classList.toggle('has-items', w > 0); });
+    renderDrawer();
+  }
+
+  /* ---------- product card ---------- */
+  function card(p, i = 0) {
+    const cat = D.catById(p.cat);
+    const q = quote(p);
+    return `
+    <article class="pcard" data-reveal="up" style="--d:${(i % 4) * 90}" data-id="${p.id}" data-cat="${p.cat}" data-price="${p.price}">
+      <div class="pcard__media" data-tilt="6">
+        <a href="product.html?id=${p.id}" class="pcard__link" aria-label="${p.name}">
+          <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+          <img src="${p.images[1] || p.images[0]}" alt="" loading="lazy">
+        </a>
+        ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ''}
+        <button class="pcard__fav ${Wish.has(p.id) ? 'is-on' : ''}" data-wish="${p.id}" aria-label="أضف للمفضلة">${I.heart}</button>
+        <button class="btn btn--light btn--block btn--sm pcard__add" data-quick-add="${p.id}">${I.bag} أضف 100 حبة<span class="pcard__add-price"> · ${money(q.total)}</span></button>
+      </div>
+      <div class="pcard__info">
+        <div class="pcard__cat">${cat.name} · <span class="stars" style="--r:${p.rating}">★★★★★</span></div>
+        <h3 class="pcard__name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+        <div class="price">${money(p.price)} <small>/ للحبة</small> ${p.old ? `<del>${money(p.old)}</del>` : ''}</div>
+      </div>
+    </article>`;
+  }
+  window.BreistolCard = card;
+
+  /* ---------- loader ---------- */
+  function boot() {
+    const start = performance.now();
+    const done = () => setTimeout(() => document.documentElement.classList.add('is-loaded'), Math.max(0, (ss.get('b-seen') ? 250 : 1100) - (performance.now() - start)));
+    if (document.readyState === 'complete') done(); else addEventListener('load', done);
+    ss.set('b-seen', 1);
+    setTimeout(() => document.documentElement.classList.add('is-loaded'), 3500); // safety
+  }
+
+  /* ---------- page transitions ---------- */
+  function transitions() {
+    const curtain = $('.curtain');
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || !curtain || reduce || e.defaultPrevented) return;
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || a.target === '_blank' || e.metaKey || e.ctrlKey || /^(https?:|mailto:|tel:)/.test(href)) return;
+      e.preventDefault();
+      curtain.style.setProperty('--cx', e.clientX + 'px');
+      curtain.style.setProperty('--cy', e.clientY + 'px');
+      curtain.classList.add('is-active');
+      setTimeout(() => { location.href = href; }, 650);
+    });
+    addEventListener('pageshow', (e) => { if (e.persisted && curtain) curtain.classList.remove('is-active'); });
+  }
+
+  /* ---------- header ---------- */
+  function header() {
+    const h = $('.header'), bar = $('.progress');
+    let last = scrollY, ticking = false;
+    const onScroll = () => {
+      const y = scrollY;
+      if (h) {
+        h.classList.toggle('is-scrolled', y > 40);
+        h.classList.toggle('is-hidden', y > 400 && y > last && !document.body.classList.contains('is-locked'));
+      }
+      if (bar) bar.style.setProperty('--p', y / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+      last = y; ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    onScroll();
+
+    // active nav link
+    const page = document.body.dataset.page;
+    $$('.nav a, .mnav a').forEach((a) => { if (a.dataset.nav === page) a.classList.add('is-active'); });
+
+    // search
+    const s = $('.search');
+    if (s) {
+      $('.icon-btn', s).addEventListener('click', () => { s.classList.toggle('is-open'); if (s.classList.contains('is-open')) $('input', s).focus(); });
+      $('input', s).addEventListener('keydown', (e) => { if (e.key === 'Escape') s.classList.remove('is-open'); if (e.key === 'Enter') location.href = 'category.html?q=' + encodeURIComponent(e.target.value); });
+    }
+    // mobile nav
+    const m = $('.mnav');
+    $$('[data-open-menu]').forEach((b) => b.addEventListener('click', () => { m.classList.add('is-open'); document.body.classList.add('is-locked'); }));
+    $$('[data-close-menu]').forEach((b) => b.addEventListener('click', () => { m.classList.remove('is-open'); document.body.classList.remove('is-locked'); }));
+    // drawer
+    $$('[data-open-cart]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openDrawer(); }));
+    $$('[data-close-cart]').forEach((b) => b.addEventListener('click', closeDrawer));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); m && m.classList.remove('is-open'); document.body.classList.remove('is-locked'); } });
+  }
+  function openDrawer() { const d = $('.drawer'); if (!d) return; renderDrawer(); d.classList.add('is-open'); document.body.classList.add('is-locked'); }
+  function closeDrawer() { const d = $('.drawer'); if (!d) return; d.classList.remove('is-open'); document.body.classList.remove('is-locked'); }
+  function renderDrawer() {
+    const body = $('.drawer__body'), sub = $('[data-drawer-sub]');
+    if (!body) return;
+    const items = Cart.items();
+    body.innerHTML = items.length ? items.map((x, i) => `
+      <div class="mini" style="--i:${i}">
+        <img src="${x.img}" alt="">
+        <div><b>${x.name}</b><small class="muted">${x.tier} حبة × ${x.packs} · ${x.finishName}</small></div>
+        <span class="num">${money(x.total * x.packs)}</span>
+      </div>`).join('') :
+      `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
+    if (sub) sub.textContent = money(Cart.subtotal());
+  }
+
+  /* ---------- fly to cart + toast ---------- */
+  function flyToCart(fromEl, imgSrc) {
+    const target = $$('[data-open-cart]').find((x) => x.offsetParent) || $('[data-open-cart]');
+    if (!fromEl || !target || reduce) return Promise.resolve();
+    const a = fromEl.getBoundingClientRect(), b = target.getBoundingClientRect();
+    const f = document.createElement('div');
+    f.className = 'flyer';
+    f.innerHTML = `<img src="${imgSrc}" alt="">`;
+    Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+    document.body.appendChild(f);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const anim = f.animate([
+      { transform: 'translate(0,0) scale(1) rotate(0)', borderRadius: '14px', opacity: 1 },
+      { transform: `translate(${dx * .35}px, ${dy - 140}px) scale(.55) rotate(-14deg)`, borderRadius: '30%', opacity: 1, offset: .45 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.06) rotate(-40deg)`, borderRadius: '50%', opacity: .6 }
+    ], { duration: 950, easing: 'cubic-bezier(.5,0,.2,1)' });
+    return anim.finished.then(() => { f.remove(); target.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3) rotate(-10deg)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+  }
+  let toastT;
+  function toast(msg, img) {
+    let t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.innerHTML = `${img ? `<img src="${img}" alt="">` : ''}<span>${msg}</span>`;
+    requestAnimationFrame(() => t.classList.add('is-on'));
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('is-on'), 2600);
+  }
+  window.BreistolFly = flyToCart; window.BreistolToast = toast;
+
+  function addConfigured(p, cfg, fromEl, btn) {
+    const finish = D.finishes.find((f) => f.id === cfg.finish) || D.finishes[0];
+    const color = D.colors.find((c) => c.id === cfg.color) || D.colors[0];
+    const q = quote(p, cfg.tier, finish.id);
+    if (btn) { btn.classList.add('is-loading'); }
+    return new Promise((res) => setTimeout(res, 450)).then(() => {
+      Cart.add({ id: p.id, name: p.name, img: p.images[0], tier: +cfg.tier, finish: finish.id, finishName: finish.name, color: color.id, colorName: color.name, unit: q.unit, total: q.total, packs: cfg.packs || 1, note: cfg.note || '' });
+      if (btn) { btn.classList.remove('is-loading'); btn.classList.add('is-done'); setTimeout(() => btn.classList.remove('is-done'), 1600); }
+      return flyToCart(fromEl, p.images[0]);
+    }).then(() => toast(`أُضيف «${p.name}» إلى السلة`, p.images[0]));
+  }
+  window.BreistolAdd = addConfigured;
+
+  /* ---------- delegated clicks: wishlist + quick add ---------- */
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-wish]');
+    if (w) {
+      e.preventDefault();
+      const on = Wish.toggle(w.dataset.wish);
+      $$(`[data-wish="${w.dataset.wish}"]`).forEach((x) => x.classList.toggle('is-on', on));
+      burst(w);
+      toast(on ? 'أُضيف إلى المفضلة ♡' : 'أُزيل من المفضلة');
+      document.dispatchEvent(new CustomEvent('wish:change'));
+    }
+    const q = e.target.closest('[data-quick-add]');
+    if (q) {
+      e.preventDefault();
+      const p = D.byId(q.dataset.quickAdd);
+      const media = q.closest('.pcard')?.querySelector('.pcard__media') || q;
+      addConfigured(p, { tier: 100, finish: 'print', color: 'white' }, media, q);
+    }
+  });
+
+  // little particle burst (hearts)
+  function burst(el) {
+    if (reduce) return;
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement('span');
+      s.textContent = '♥';
+      Object.assign(s.style, { position: 'fixed', left: r.left + r.width / 2 + 'px', top: r.top + r.height / 2 + 'px', color: i % 2 ? '#5D2121' : '#C9A04B', fontSize: '12px', zIndex: 300, pointerEvents: 'none' });
+      document.body.appendChild(s);
+      const ang = (i / 8) * Math.PI * 2, d = 30 + Math.random() * 20;
+      s.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(ang) * d - 6}px, ${Math.sin(ang) * d - 6}px) scale(1.2)`, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }).finished.then(() => s.remove());
+    }
+  }
+
+  /* ---------- reveal + split text ---------- */
+  function split() {
+    $$('[data-split]').forEach((el) => {
+      if (el.dataset.splitDone) return;
+      let i = 0;
+      const walk = (node) => {
+        Array.from(node.childNodes).forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              const w = document.createElement('span'); w.className = 'w';
+              const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+              w.appendChild(s); frag.appendChild(w);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+        });
+      };
+      walk(el);
+      el.classList.add('split'); el.dataset.splitDone = 1;
+    });
+  }
+  let io;
+  function reveal(root = document) {
+    split();
+    if (!io) io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    $$('[data-reveal]:not(.is-in), .split:not(.is-in), [data-observe]:not(.is-in)', root).forEach((el) => io.observe(el));
+  }
+  window.BreistolReveal = reveal;
+
+  /* ---------- tilt + pointer glare ---------- */
+  function tilt() {
+    if (!fine || reduce) return;
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest('[data-tilt]');
+      $$('[data-tilt].is-tilting').forEach((x) => { if (x !== el) { x.classList.remove('is-tilting'); x.style.setProperty('--rx', '0deg'); x.style.setProperty('--ry', '0deg'); } });
+      if (!el) return;
+      const r = el.getBoundingClientRect(), max = +el.dataset.tilt || 8;
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add('is-tilting');
+      el.style.setProperty('--ry', ((px - .5) * max * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', ((.5 - py) * max * 2).toFixed(2) + 'deg');
+      el.style.setProperty('--gx', px * 100 + '%'); el.style.setProperty('--gy', py * 100 + '%');
+      el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
+    }, { passive: true });
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  function magnetic() {
+    if (!fine || reduce) return;
+    $$('[data-magnetic]').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- parallax & scroll-linked ---------- */
+  function scrollFx() {
+    const par = $$('[data-parallax]'), prog = $$('[data-scroll-progress]'), foot = $('.footer__big i'), stage = $('[data-stage]');
+    const run = () => {
+      const vh = innerHeight;
+      par.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; const c = (r.top + r.height / 2 - vh / 2) / vh; el.style.setProperty('--py', (c * (+el.dataset.parallax || 60)).toFixed(1) + 'px'); });
+      prog.forEach((el) => { const r = el.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height * .9))); el.style.setProperty('--p', p.toFixed(3)); });
+      if (foot) { const r = foot.parentElement.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh - r.top) / r.height)); foot.style.setProperty('--fy', (40 - p * 40) + '%'); }
+    };
+    if (!reduce) { addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); run(); }
+    // hero stage: layers follow pointer
+    if (stage && fine && !reduce) {
+      stage.closest('section').addEventListener('pointermove', (e) => {
+        const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+        $$('[data-depth]', stage).forEach((l) => { const d = +l.dataset.depth; l.style.transform = `translate3d(${x * d}px, ${y * d}px, 0)`; });
+      });
+    }
+  }
+
+  /* ---------- counters ---------- */
+  function counters() {
+    const co = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return; co.unobserve(en.target);
+      const el = en.target, to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1800;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(to * e).toLocaleString('en-US') + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    $$('[data-count]').forEach((el) => co.observe(el));
+  }
+
+  /* ---------- sliding ink for pill/tab groups ---------- */
+  function ink(group, inkEl, activeSel = '.is-active') {
+    const a = $(activeSel, group); if (!a || !inkEl) return;
+    inkEl.style.left = a.offsetLeft + 'px'; inkEl.style.width = a.offsetWidth + 'px'; inkEl.style.top = a.offsetTop + 'px';
+  }
+  window.BreistolInk = ink;
+
+  /* ---------- confetti ---------- */
+  window.BreistolConfetti = function (n = 120) {
+    if (reduce) return;
+    const colors = ['#5D2121', '#C9A04B', '#E9C6C2', '#C49A6C', '#4C6A55', '#fff'];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('i'); c.className = 'confetti';
+      Object.assign(c.style, { left: Math.random() * 100 + 'vw', background: colors[i % colors.length], animationDuration: 2.5 + Math.random() * 2.5 + 's', animationDelay: Math.random() * .8 + 's', borderRadius: i % 3 ? '2px' : '50%' });
+      c.style.setProperty('--x', (Math.random() - .5) * 300 + 'px'); c.style.setProperty('--r', Math.random() * 1080 + 'deg');
+      document.body.appendChild(c); setTimeout(() => c.remove(), 6000);
+    }
+  };
+
+  /* ---------- init ---------- */
+  window.Breistol = { $, $$, money, quote, card, reveal, ink, Cart, Wish, I, D };
+  boot();
+  document.addEventListener('DOMContentLoaded', () => {
+    transitions(); header(); tilt(); magnetic(); counters(); updateBadges();
+    document.dispatchEvent(new CustomEvent('breistol:ready'));
+    reveal(); scrollFx();
+    $$('[data-year]').forEach((y) => (y.textContent = new Date().getFullYear()));
+  });
+})();

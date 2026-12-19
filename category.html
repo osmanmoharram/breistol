@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المتجر | بريستول Breistol</title>
+  <meta name="claude:search" content="A clickable Arabic, right-to-left online store design for Breistol, a maker of custom printed gift bags, boxes, wrapping paper, cards and labels. Browse categories, configure a product with quantity, finish and a logo upload, and try the cart, wishlist, account and thank-you pages. Maroon and kraft-paper styling with heavy animation, like a Salla store theme mockup.">
+  <meta name="description" content="بريستول — أكياس وعلب وورق تغليف وليبلات مطبوعة بهوية علامتك التجارية.">
+  <meta name="theme-color" content="#5D2121">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/breistol.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/breistol.js" defer></script>
+</head>
+<body data-page="category">
+<div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
+<div class="curtain" aria-hidden="true"><i class="curtain__mark"></i></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="announce" aria-label="إعلانات">
+  <div class="marquee">
+    <div><span>توصيل لجميع مدن المملكة</span><i class="dot"></i><span>مراجعة مجانية لملف التصميم قبل الطباعة</span><i class="dot"></i><span>خصم يصل إلى 25% على كميات 1000 حبة</span><i class="dot"></i><span>طباعة ذهبي وفضي لامع</span><i class="dot"></i></div>
+    <div aria-hidden="true"><span>توصيل لجميع مدن المملكة</span><i class="dot"></i><span>مراجعة مجانية لملف التصميم قبل الطباعة</span><i class="dot"></i><span>خصم يصل إلى 25% على كميات 1000 حبة</span><i class="dot"></i><span>طباعة ذهبي وفضي لامع</span><i class="dot"></i></div>
+  </div>
+</div>
+<header class="header">
+  <div class="container header__in">
+    <button class="icon-btn menu-toggle" data-open-menu aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
+    <a href="index.html" class="logo" aria-label="بريستول — الرئيسية">
+      <span class="logo__disc"><i></i></span>
+      <span><span class="logo__ar">بريستول</span><br><span class="logo__en en">Breistol</span></span>
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="index.html" data-nav="home">الرئيسية</a>
+      <a href="category.html" data-nav="category">المتجر</a>
+      <a href="category.html?cat=bags" data-nav="bags">الأكياس</a>
+      <a href="category.html?cat=boxes" data-nav="boxes">العلب</a>
+      <a href="category.html?cat=labels" data-nav="labels">الليبلات</a>
+      <a href="about.html" data-nav="about">من نحن</a>
+    </nav>
+    <div class="header__tools">
+      <div class="search"><button class="icon-btn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="ابحث عن كيس، علبة، ليبل…"></div>
+      <a href="account.html" class="icon-btn" aria-label="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a href="wishlist.html" class="icon-btn" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg><span class="badge-count" data-wish-count>0</span></a>
+      <a href="cart.html" class="icon-btn" data-open-cart aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+<div class="mnav" aria-hidden="true">
+  <div class="mnav__bg" data-close-menu></div>
+  <nav class="mnav__panel">
+    <button class="icon-btn" data-close-menu aria-label="إغلاق" style="color:var(--cream);margin-bottom:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <a href="index.html" data-nav="home">الرئيسية</a>
+    <a href="category.html" data-nav="category">المتجر</a>
+    <a href="category.html?cat=bags">الأكياس</a>
+    <a href="category.html?cat=boxes">العلب</a>
+    <a href="category.html?cat=labels">الليبلات</a>
+    <a href="about.html" data-nav="about">من نحن</a>
+  </nav>
+</div>
+<div class="drawer" aria-label="سلة التسوق">
+  <div class="drawer__bg" data-close-cart></div>
+  <aside class="drawer__panel">
+    <div class="drawer__head"><h3>سلتك</h3><button class="icon-btn" data-close-cart aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="summary__row"><span>المجموع الفرعي</span><b class="num" data-drawer-sub>0</b></div>
+      <a href="cart.html" class="btn btn--block">عرض السلة وإتمام الطلب</a>
+      <button class="btn btn--ghost btn--block" data-close-cart>متابعة التسوق</button>
+    </div>
+  </aside>
+</div>
+<main>
+<section class="page-hero kraft kraft--drift">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span id="crumb">المتجر</span></nav>
+    <h1 id="cat-title" data-split>كل المنتجات</h1>
+    <p id="cat-blurb" data-reveal="up" style="--d:300">تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.</p>
+  </div>
+  <img class="page-hero__img" id="cat-img" src="assets/img/custom-bag-8.jpg" alt="">
+</section>
+
+<section class="section" style="padding-top:50px">
+  <div class="container listing">
+    <aside class="filters" id="filters" data-reveal="side">
+      <div>
+        <h4>الأقسام</h4>
+        <div id="f-cats"></div>
+      </div>
+      <div>
+        <h4>سعر الحبة حتى: <b class="num" id="f-price-v"></b></h4>
+        <input type="range" class="range" id="f-price" min="0.5" max="16" step="0.5" value="16">
+      </div>
+      <div>
+        <h4>التشطيب</h4>
+        <label class="check"><input type="checkbox" checked> طباعة عادية</label>
+        <label class="check"><input type="checkbox" checked> ذهبي / فضي لامع</label>
+        <label class="check"><input type="checkbox"> بارز (Emboss)</label>
+      </div>
+      <div class="kraft" style="padding:20px;border-radius:var(--radius)">
+        <b style="font-family:var(--font-display);font-size:1.15rem">تحتاج كمية كبيرة؟</b>
+        <p style="font-size:.9rem;margin:6px 0 12px">اطلب عرض سعر خاص للكميات فوق 5000 حبة.</p>
+        <a href="https://wa.me/" class="btn btn--sm">اطلب عرض سعر</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="toolbar" data-reveal="up">
+        <div class="pills" id="pills"><span class="pills__ink"></span></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn btn--sm btn--ghost menu-toggle" style="display:none" id="filters-btn">الفلاتر</button>
+          <select class="select" id="sort" aria-label="ترتيب">
+            <option value="pop">الأكثر طلبًا</option>
+            <option value="low">السعر: من الأقل</option>
+            <option value="high">السعر: من الأعلى</option>
+            <option value="rate">الأعلى تقييمًا</option>
+          </select>
+          <div class="view-toggle">
+            <button class="is-active" data-view="grid" aria-label="عرض شبكي"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+            <button data-view="list" aria-label="عرض قائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="10" width="18" height="4" rx="2"/><rect x="3" y="16" width="18" height="4" rx="2"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="muted" id="result-count" style="margin-bottom:20px"></p>
+      <div class="grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
+      <div class="empty" id="no-results" hidden><div class="empty__box"></div><p>لا توجد منتجات بهذه الفلاتر.</p></div>
+      <nav class="pager" aria-label="الصفحات"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">‹</a></nav>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, card, reveal, ink, money, I } = Breistol;
+  const params = new URLSearchParams(location.search);
+  let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
+
+  if (state.cat !== 'all') document.querySelector(`.nav a[data-nav="${state.cat}"]`)?.classList.add('is-active');
+
+  const pills = $('#pills');
+  pills.insertAdjacentHTML('beforeend', `<button data-cat="all">الكل</button>` + D.categories.map((c) => `<button data-cat="${c.id}">${c.name}</button>`).join(''));
+  $('#f-cats').innerHTML = D.categories.map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}"> ${c.name} <em>${D.products.filter((p) => p.cat === c.id).length}</em></label>`).join('') +
+    `<label class="check"><input type="radio" name="fc" value="all"> الكل <em>${D.products.length}</em></label>`;
+  $('#no-results .empty__box').innerHTML = I.box;
+
+  function head() {
+    const c = D.catById(state.cat);
+    const title = $('#cat-title');
+    title.textContent = state.q ? `نتائج: «${state.q}»` : c ? c.name : 'كل المنتجات';
+    delete title.dataset.splitDone; title.classList.remove('split', 'is-in');
+    $('#cat-blurb').textContent = c ? c.blurb : 'تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.';
+    $('#crumb').textContent = c ? c.name : 'المتجر';
+    const img = $('#cat-img'); img.animate([{ opacity: 0, transform: 'scale(.8) rotate(-20deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    img.src = c ? c.cover : 'assets/img/custom-bag-8.jpg';
+    $$('#pills button').forEach((b) => b.classList.toggle('is-active', b.dataset.cat === state.cat));
+    $$('#f-cats input').forEach((r) => (r.checked = r.value === state.cat));
+    ink(pills, $('.pills__ink'), 'button.is-active');
+    reveal();
+  }
+
+  function render(animate = true) {
+    let list = D.products.filter((p) => (state.cat === 'all' || p.cat === state.cat) && p.price <= state.max && (!state.q || (p.name + p.en + p.desc).toLowerCase().includes(state.q.toLowerCase())));
+    if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
+    if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
+    if (state.sort === 'rate') list.sort((a, b) => b.rating - a.rating);
+    if (state.sort === 'pop') list.sort((a, b) => b.reviews - a.reviews);
+    const grid = $('#grid');
+    const draw = () => {
+      grid.innerHTML = list.map((p, i) => card(p, i)).join('');
+      $('#result-count').textContent = `${list.length} منتج`;
+      $('#no-results').hidden = list.length > 0;
+      reveal(grid);
+    };
+    if (animate && grid.children.length) { $$('.pcard', grid).forEach((c, i) => { c.style.transitionDelay = i * 25 + 'ms'; c.classList.add('is-out'); }); setTimeout(draw, 380); } else draw();
+  }
+
+  pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.cat = b.dataset.cat; state.q = ''; history.replaceState(null, '', state.cat === 'all' ? 'category.html' : `?cat=${state.cat}`); head(); render(); });
+  $('#f-cats').addEventListener('change', (e) => { state.cat = e.target.value; head(); render(); });
+  const pr = $('#f-price'); const pv = () => ($('#f-price-v').textContent = money(+pr.value));
+  pr.addEventListener('input', () => { state.max = +pr.value; pv(); clearTimeout(pr.t); pr.t = setTimeout(render, 220); }); pv();
+  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+  $$('[data-view]').forEach((b) => b.addEventListener('click', () => { $$('[data-view]').forEach((x) => x.classList.toggle('is-active', x === b)); const g = $('#grid'); g.style.opacity = 0; setTimeout(() => { g.classList.toggle('is-list', b.dataset.view === 'list'); g.style.opacity = 1; }, 250); }));
+  $('#grid').style.transition = 'opacity .25s';
+  const fb = $('#filters-btn'); if (innerWidth <= 880) fb.style.display = 'inline-flex';
+  fb.addEventListener('click', () => $('#filters').classList.toggle('is-open'));
+  addEventListener('resize', () => ink(pills, $('.pills__ink'), 'button.is-active'));
+  document.fonts && document.fonts.ready.then(() => ink(pills, $('.pills__ink'), 'button.is-active'));
+
+  head(); render(false);
+});
+</script>
+</main>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="index.html" class="logo"><span class="logo__disc"><i></i></span><span><span class="logo__ar" style="color:var(--cream)">بريستول</span><br><span class="logo__en en" style="color:rgba(247,240,230,.6)">Breistol</span></span></a>
+      <p style="margin-top:18px;max-width:340px">نحوّل هوية علامتك إلى تغليف يُحكى عنه: أكياس، علب، ورق تغليف، بطاقات وليبلات مطبوعة بعناية.</p>
+      <form class="newsletter" onsubmit="event.preventDefault();BreistolToast('شكرًا! سنرسل لك جديدنا')"><input type="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني"><button class="btn btn--sm btn--light">اشترك</button></form>
+      <div class="socials">
+        <a href="#" aria-label="انستقرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="سناب شات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 0 5 2.2 5 5v3l2 1-2 1c-.5 2-2 3-2 3l2 2c-2 0-3 1-5 1s-3-1-5-1l2-2s-1.5-1-2-3l-2-1 2-1V8c0-2.8 2-5 5-5z"/></svg></a>
+        <a href="#" aria-label="تيك توك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a>
+        <a href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>تسوّق</h4><a href="category.html?cat=bags">الأكياس</a><a href="category.html?cat=boxes">العلب</a><a href="category.html?cat=paper">ورق التغليف</a><a href="category.html?cat=print">البطاقات والستيكر</a><a href="category.html?cat=labels">الليبلات</a></div>
+    <div><h4>المساعدة</h4><a href="about.html">من نحن</a><a href="about.html#faq">الأسئلة الشائعة</a><a href="#">سياسة الاستبدال</a><a href="#">الشحن والتوصيل</a><a href="#">تواصل معنا</a></div>
+    <div><h4>حسابي</h4><a href="account.html">طلباتي</a><a href="wishlist.html">المفضلة</a><a href="cart.html">السلة</a><a href="account.html#profile">بياناتي</a></div>
+  </div>
+  <div class="footer__big" aria-hidden="true"><i></i></div>
+  <div class="container footer__bottom">
+    <span>© <span data-year></span> بريستول. جميع الحقوق محفوظة.</span>
+    <div class="pay"><span>mada</span><span>VISA</span><span>Apple Pay</span><span>STC Pay</span><span>Tabby</span></div>
+  </div>
+</footer>
+</body>
+</html>

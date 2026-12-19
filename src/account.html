@@ -1,0 +1,65 @@
+<!-- title:حسابي|page:account -->
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span>حسابي</span></nav>
+    <h1 data-split>أهلًا بك من جديد</h1>
+  </div>
+</section>
+<section class="container" style="padding-bottom:80px">
+  <div class="account">
+    <aside class="side-card" data-reveal="side">
+      <div class="avatar">س</div>
+      <b style="font-family:var(--font-display);font-size:1.3rem">اسم العميل</b>
+      <div class="muted" style="font-size:.9rem">عضو منذ 2025</div>
+      <nav class="side-nav" id="side-nav">
+        <button class="is-active" data-p="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>طلباتي</button>
+        <button data-p="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>بياناتي</button>
+        <button data-p="files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/></svg>شعاراتي المحفوظة</button>
+        <a href="wishlist.html" class="side-nav-link" style="padding:12px 16px;display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg>المفضلة</a>
+        <button data-p="logout" style="color:#b3261e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>تسجيل الخروج</button>
+      </nav>
+    </aside>
+
+    <div>
+      <div class="panel is-active" data-panel="orders">
+        <article class="order" data-reveal="up">
+          <div class="order__head"><div><b>طلب #10482</b><div class="muted" style="font-size:.85rem">12 ديسمبر · 3 منتجات</div></div><span class="status">قيد الطباعة</span><b class="num" style="color:var(--maroon)">1,248.00 ر.س</b></div>
+          <div class="timeline" data-observe style="--done:2"><span class="ok" style="--i:0">تم الطلب</span><span class="ok" style="--i:1">اعتماد البروفة</span><span class="ok" style="--i:2">الطباعة</span><span style="--i:3">الشحن</span></div>
+        </article>
+        <article class="order" data-reveal="up" style="--d:120">
+          <div class="order__head"><div><b>طلب #10317</b><div class="muted" style="font-size:.85rem">28 نوفمبر · 2 منتج</div></div><span class="status done">تم التوصيل</span><b class="num" style="color:var(--maroon)">640.00 ر.س</b></div>
+          <div class="timeline" data-observe style="--done:3"><span class="ok" style="--i:0">تم الطلب</span><span class="ok" style="--i:1">اعتماد البروفة</span><span class="ok" style="--i:2">الطباعة</span><span class="ok" style="--i:3">تم التوصيل</span></div>
+        </article>
+      </div>
+
+      <div class="panel" data-panel="profile">
+        <form class="form" onsubmit="event.preventDefault();BreistolToast('تم حفظ بياناتك ✓')">
+          <div class="field"><input id="f1" placeholder=" "><label for="f1">الاسم الأول</label></div>
+          <div class="field"><input id="f2" placeholder=" "><label for="f2">اسم العائلة</label></div>
+          <div class="field"><input id="f3" type="tel" placeholder=" "><label for="f3">رقم الجوال</label></div>
+          <div class="field"><input id="f4" type="email" placeholder=" "><label for="f4">البريد الإلكتروني</label></div>
+          <div class="field" style="grid-column:1/-1"><input id="f5" placeholder=" "><label for="f5">اسم المتجر / العلامة التجارية</label></div>
+          <div><button class="btn">حفظ التغييرات</button></div>
+        </form>
+      </div>
+
+      <div class="panel" data-panel="files">
+        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+          <label class="upload" style="aspect-ratio:1"><input type="file" accept="image/*"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg><b>أضف شعارًا</b></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { $, $$, reveal } = Breistol;
+  const show = (id) => {
+    if (id === 'logout') { BreistolToast('تم تسجيل الخروج'); return; }
+    $$('#side-nav [data-p]').forEach((b) => b.classList.toggle('is-active', b.dataset.p === id));
+    $$('.panel').forEach((p) => { const on = p.dataset.panel === id; p.classList.toggle('is-active', on); if (on) { $$('[data-observe]', p).forEach((t) => t.classList.remove('is-in')); reveal(p); } });
+  };
+  $('#side-nav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) show(b.dataset.p); });
+  if (location.hash === '#profile') show('profile');
+});
+</script>

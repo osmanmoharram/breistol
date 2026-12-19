@@ -1,0 +1,35 @@
+<!-- title:المفضلة|page:wishlist -->
+<section class="page-hero kraft kraft--drift">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span>المفضلة</span></nav>
+    <h1 data-split>قائمتك المفضلة</h1>
+    <p data-reveal="up" id="w-sub"></p>
+  </div>
+  <img class="page-hero__img" src="assets/img/box-5.jpg" alt="">
+</section>
+<section class="section" style="padding-top:60px">
+  <div class="container">
+    <div class="grid" id="wgrid"></div>
+    <div class="empty" id="wempty" hidden>
+      <div class="empty__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg></div>
+      <h3>لا توجد منتجات في المفضلة بعد</h3><p>اضغط على ♡ في أي منتج لحفظه هنا.</p><a href="category.html" class="btn">تصفح المنتجات</a>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, card, reveal, Wish } = Breistol;
+  if (!Wish.all().length && !BreistolSS.get('b-wseed')) { BreistolSS.set('b-wseed', 1); ['custom-box', 'fabric-label', 'cubcake-box'].forEach((id) => Wish.toggle(id)); }
+  function render() {
+    const list = Wish.all().map(D.byId).filter(Boolean);
+    $('#wgrid').innerHTML = list.map(card).join('');
+    $('#wempty').hidden = list.length > 0;
+    $('#w-sub').textContent = list.length ? `${list.length} منتج محفوظ` : '';
+    reveal($('#wgrid'));
+  }
+  document.addEventListener('wish:change', () => {
+    $$('#wgrid .pcard').forEach((c) => { if (!Wish.has(c.dataset.id)) { c.classList.add('is-out'); setTimeout(render, 450); } });
+  });
+  render();
+});
+</script>

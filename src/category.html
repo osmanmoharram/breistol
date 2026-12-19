@@ -1,0 +1,119 @@
+<!-- title:المتجر|page:category -->
+<section class="page-hero kraft kraft--drift">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span id="crumb">المتجر</span></nav>
+    <h1 id="cat-title" data-split>كل المنتجات</h1>
+    <p id="cat-blurb" data-reveal="up" style="--d:300">تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.</p>
+  </div>
+  <img class="page-hero__img" id="cat-img" src="assets/img/custom-bag-8.jpg" alt="">
+</section>
+
+<section class="section" style="padding-top:50px">
+  <div class="container listing">
+    <aside class="filters" id="filters" data-reveal="side">
+      <div>
+        <h4>الأقسام</h4>
+        <div id="f-cats"></div>
+      </div>
+      <div>
+        <h4>سعر الحبة حتى: <b class="num" id="f-price-v"></b></h4>
+        <input type="range" class="range" id="f-price" min="0.5" max="16" step="0.5" value="16">
+      </div>
+      <div>
+        <h4>التشطيب</h4>
+        <label class="check"><input type="checkbox" checked> طباعة عادية</label>
+        <label class="check"><input type="checkbox" checked> ذهبي / فضي لامع</label>
+        <label class="check"><input type="checkbox"> بارز (Emboss)</label>
+      </div>
+      <div class="kraft" style="padding:20px;border-radius:var(--radius)">
+        <b style="font-family:var(--font-display);font-size:1.15rem">تحتاج كمية كبيرة؟</b>
+        <p style="font-size:.9rem;margin:6px 0 12px">اطلب عرض سعر خاص للكميات فوق 5000 حبة.</p>
+        <a href="https://wa.me/" class="btn btn--sm">اطلب عرض سعر</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="toolbar" data-reveal="up">
+        <div class="pills" id="pills"><span class="pills__ink"></span></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn btn--sm btn--ghost menu-toggle" style="display:none" id="filters-btn">الفلاتر</button>
+          <select class="select" id="sort" aria-label="ترتيب">
+            <option value="pop">الأكثر طلبًا</option>
+            <option value="low">السعر: من الأقل</option>
+            <option value="high">السعر: من الأعلى</option>
+            <option value="rate">الأعلى تقييمًا</option>
+          </select>
+          <div class="view-toggle">
+            <button class="is-active" data-view="grid" aria-label="عرض شبكي"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+            <button data-view="list" aria-label="عرض قائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="10" width="18" height="4" rx="2"/><rect x="3" y="16" width="18" height="4" rx="2"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="muted" id="result-count" style="margin-bottom:20px"></p>
+      <div class="grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
+      <div class="empty" id="no-results" hidden><div class="empty__box"></div><p>لا توجد منتجات بهذه الفلاتر.</p></div>
+      <nav class="pager" aria-label="الصفحات"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">‹</a></nav>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, card, reveal, ink, money, I } = Breistol;
+  const params = new URLSearchParams(location.search);
+  let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
+
+  if (state.cat !== 'all') document.querySelector(`.nav a[data-nav="${state.cat}"]`)?.classList.add('is-active');
+
+  const pills = $('#pills');
+  pills.insertAdjacentHTML('beforeend', `<button data-cat="all">الكل</button>` + D.categories.map((c) => `<button data-cat="${c.id}">${c.name}</button>`).join(''));
+  $('#f-cats').innerHTML = D.categories.map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}"> ${c.name} <em>${D.products.filter((p) => p.cat === c.id).length}</em></label>`).join('') +
+    `<label class="check"><input type="radio" name="fc" value="all"> الكل <em>${D.products.length}</em></label>`;
+  $('#no-results .empty__box').innerHTML = I.box;
+
+  function head() {
+    const c = D.catById(state.cat);
+    const title = $('#cat-title');
+    title.textContent = state.q ? `نتائج: «${state.q}»` : c ? c.name : 'كل المنتجات';
+    delete title.dataset.splitDone; title.classList.remove('split', 'is-in');
+    $('#cat-blurb').textContent = c ? c.blurb : 'تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.';
+    $('#crumb').textContent = c ? c.name : 'المتجر';
+    const img = $('#cat-img'); img.animate([{ opacity: 0, transform: 'scale(.8) rotate(-20deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+    img.src = c ? c.cover : 'assets/img/custom-bag-8.jpg';
+    $$('#pills button').forEach((b) => b.classList.toggle('is-active', b.dataset.cat === state.cat));
+    $$('#f-cats input').forEach((r) => (r.checked = r.value === state.cat));
+    ink(pills, $('.pills__ink'), 'button.is-active');
+    reveal();
+  }
+
+  function render(animate = true) {
+    let list = D.products.filter((p) => (state.cat === 'all' || p.cat === state.cat) && p.price <= state.max && (!state.q || (p.name + p.en + p.desc).toLowerCase().includes(state.q.toLowerCase())));
+    if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
+    if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
+    if (state.sort === 'rate') list.sort((a, b) => b.rating - a.rating);
+    if (state.sort === 'pop') list.sort((a, b) => b.reviews - a.reviews);
+    const grid = $('#grid');
+    const draw = () => {
+      grid.innerHTML = list.map((p, i) => card(p, i)).join('');
+      $('#result-count').textContent = `${list.length} منتج`;
+      $('#no-results').hidden = list.length > 0;
+      reveal(grid);
+    };
+    if (animate && grid.children.length) { $$('.pcard', grid).forEach((c, i) => { c.style.transitionDelay = i * 25 + 'ms'; c.classList.add('is-out'); }); setTimeout(draw, 380); } else draw();
+  }
+
+  pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.cat = b.dataset.cat; state.q = ''; history.replaceState(null, '', state.cat === 'all' ? 'category.html' : `?cat=${state.cat}`); head(); render(); });
+  $('#f-cats').addEventListener('change', (e) => { state.cat = e.target.value; head(); render(); });
+  const pr = $('#f-price'); const pv = () => ($('#f-price-v').textContent = money(+pr.value));
+  pr.addEventListener('input', () => { state.max = +pr.value; pv(); clearTimeout(pr.t); pr.t = setTimeout(render, 220); }); pv();
+  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+  $$('[data-view]').forEach((b) => b.addEventListener('click', () => { $$('[data-view]').forEach((x) => x.classList.toggle('is-active', x === b)); const g = $('#grid'); g.style.opacity = 0; setTimeout(() => { g.classList.toggle('is-list', b.dataset.view === 'list'); g.style.opacity = 1; }, 250); }));
+  $('#grid').style.transition = 'opacity .25s';
+  const fb = $('#filters-btn'); if (innerWidth <= 880) fb.style.display = 'inline-flex';
+  fb.addEventListener('click', () => $('#filters').classList.toggle('is-open'));
+  addEventListener('resize', () => ink(pills, $('.pills__ink'), 'button.is-active'));
+  document.fonts && document.fonts.ready.then(() => ink(pills, $('.pills__ink'), 'button.is-active'));
+
+  head(); render(false);
+});
+</script>

@@ -1,0 +1,190 @@
+<!-- title:تفاصيل المنتج|page:product -->
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span><a id="crumb-cat" href="category.html">المتجر</a></span><span id="crumb-name"></span></nav>
+
+    <div class="pdp">
+      <div class="gallery-main" data-reveal="fade">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="stage-img" id="stage">
+          <img id="main-img" src="" alt="">
+          <img class="stage-img__logo" id="logo-preview" alt="معاينة شعارك">
+        </div>
+      </div>
+
+      <div class="pdp__info">
+        <span class="eyebrow" id="p-cat" data-reveal="fade"></span>
+        <h1 id="p-name" data-split></h1>
+        <div class="pdp__rating" data-reveal="up" style="--d:200"><span class="stars" id="p-stars">★★★★★</span><span id="p-reviews"></span></div>
+        <p class="muted" id="p-desc" data-reveal="up" style="--d:300;margin-top:14px"></p>
+
+        <div class="pdp__price" data-reveal="up" style="--d:350">
+          <div><div class="total num" id="p-total"></div><div class="unit" id="p-unit"></div></div>
+          <span class="save" id="p-save"></span>
+        </div>
+
+        <div class="opt" data-reveal="up" style="--d:400">
+          <div class="opt__label">الكمية <span>كلما زادت الكمية قل سعر الحبة</span></div>
+          <div class="choices" id="o-tier"></div>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:450">
+          <div class="opt__label">نوع الطباعة <span id="o-finish-v"></span></div>
+          <div class="choices" id="o-finish"></div>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:500">
+          <div class="opt__label">لون المنتج <span id="o-color-v"></span></div>
+          <div class="choices" id="o-color"></div>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:550">
+          <div class="opt__label">شعارك <span>PNG أو SVG أو PDF</span></div>
+          <label class="upload" id="upload">
+            <input type="file" accept="image/*,.pdf,.svg" id="logo-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <b id="upload-t">اسحب الشعار هنا أو اضغط للرفع</b>
+            <small class="muted">سنعرض لك معاينة فورية على المنتج</small>
+          </label>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:600">
+          <div class="opt__label">ملاحظات <span>اختياري</span></div>
+          <textarea class="textarea" id="o-note" placeholder="مثال: الشعار في المنتصف، مقبض ساتان أسود…"></textarea>
+        </div>
+
+        <div class="buy" id="buy" data-reveal="up" style="--d:650">
+          <div class="qty" aria-label="عدد الطلبات"><button data-step="1" aria-label="زيادة">+</button><input id="packs" type="number" value="1" min="1"><button data-step="-1" aria-label="إنقاص">−</button></div>
+          <button class="btn" id="add">أضف إلى السلة</button>
+          <button class="icon-btn pcard__fav" style="position:static;opacity:1;transform:none;width:52px;height:52px;border:1.5px solid var(--line)" id="fav" aria-label="المفضلة"></button>
+        </div>
+
+        <div class="assure" data-reveal="up" style="--d:700">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/></svg>بروفة قبل الطباعة</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>تنفيذ 7–10 أيام عمل</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>شحن لكل المدن</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" data-reveal="up">
+      <div class="tabs__nav" id="tabs"><button class="is-active" data-tab="desc">الوصف</button><button data-tab="spec">المواصفات</button><button data-tab="faq">أسئلة شائعة</button><span class="tabs__ink"></span></div>
+      <div class="tabs__panel is-active" data-panel="desc"><p id="p-long"></p><p class="muted">كل الطلبات تمر بمرحلة مراجعة التصميم، ونرسل لك بروفة رقمية للموافقة قبل بدء الطباعة.</p></div>
+      <div class="tabs__panel" data-panel="spec">
+        <table class="spec"><tr><td>أقل كمية</td><td>100 حبة</td></tr><tr><td>الخامة</td><td>ورق مقوى فاخر 250–350 جم</td></tr><tr><td>الطباعة</td><td>ديجيتال / أوفست / ختم ذهبي أو فضي</td></tr><tr><td>المقاسات</td><td>قياسية أو حسب الطلب</td></tr><tr><td>مدة التنفيذ</td><td>7–10 أيام عمل بعد اعتماد البروفة</td></tr></table>
+      </div>
+      <div class="tabs__panel accordion" data-panel="faq">
+        <details open><summary>هل يمكنني رؤية التصميم قبل الطباعة؟<i></i></summary><div>نعم، نرسل لك بروفة رقمية للموافقة، ولا نبدأ الطباعة إلا بعد اعتمادك.</div></details>
+        <details><summary>ما هو الحد الأدنى للطلب؟<i></i></summary><div>أقل كمية هي 100 حبة لمعظم المنتجات.</div></details>
+        <details><summary>ليس لدي شعار جاهز، هل تساعدونني؟<i></i></summary><div>تواصل معنا وسنقترح عليك حلًا مناسبًا لهوية علامتك.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section kraft" style="padding-top:70px">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow" style="color:var(--maroon-deep)">يكمل طلبك</span><h2 class="title" data-split>منتجات <em>مشابهة</em></h2></div></div>
+    <div class="grid" id="related"></div>
+  </div>
+</section>
+
+<div class="sticky-buy" id="sticky">
+  <div class="container">
+    <img id="s-img" src="" alt="">
+    <div style="flex:1;min-width:0"><b id="s-name" style="font-family:var(--font-display)"></b><div class="price num" id="s-total"></div></div>
+    <button class="btn" id="s-add">أضف إلى السلة</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, money, quote, card, reveal, ink, Wish, I } = Breistol;
+  const p = D.byId(new URLSearchParams(location.search).get('id')) || D.products[0];
+  const cat = D.catById(p.cat);
+  const cfg = { tier: 100, finish: 'print', color: 'white' };
+  document.title = `${p.name} | بريستول Breistol`;
+
+  $('#crumb-cat').textContent = cat.name; $('#crumb-cat').href = `category.html?cat=${cat.id}`;
+  $('#crumb-name').textContent = p.name;
+  $('#p-cat').textContent = cat.name; $('#p-name').textContent = p.name;
+  $('#p-stars').style.setProperty('--r', p.rating);
+  $('#p-reviews').textContent = `${p.rating} · ${p.reviews} تقييم`;
+  $('#p-desc').textContent = p.desc; $('#p-long').textContent = p.desc;
+  $('#s-img').src = p.images[0]; $('#s-name').textContent = p.name;
+  $('#fav').innerHTML = I.heart; $('#fav').dataset.wish = p.id; $('#fav').classList.toggle('is-on', Wish.has(p.id));
+
+  // gallery
+  const main = $('#main-img');
+  main.src = p.images[0]; main.alt = p.name;
+  $('#thumbs').innerHTML = p.images.slice(0, 5).map((src, i) => `<button class="${i ? '' : 'is-active'}" data-i="${i}"><img src="${src}" alt=""></button>`).join('');
+  $('#thumbs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#thumbs button').forEach((x) => x.classList.toggle('is-active', x === b));
+    main.classList.remove('enter'); void main.offsetWidth; main.src = p.images[b.dataset.i]; main.classList.add('enter');
+  });
+  const stage = $('#stage');
+  stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); main.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; });
+  stage.addEventListener('click', () => stage.classList.toggle('is-zoom'));
+  stage.addEventListener('pointerleave', () => stage.classList.remove('is-zoom'));
+
+  // options
+  $('#o-tier').innerHTML = D.tiers.map((t) => `<button class="choice" data-v="${t.qty}">${t.label}<small>${t.mult < 1 ? `وفّر ${Math.round((1 - t.mult) * 100)}%` : 'السعر الأساسي'}</small></button>`).join('');
+  $('#o-finish').innerHTML = D.finishes.map((f) => `<button class="choice" data-v="${f.id}">${f.name}</button>`).join('');
+  $('#o-color').innerHTML = D.colors.map((c) => `<button class="swatch" style="--c:${c.hex}" data-v="${c.id}" title="${c.name}" aria-label="${c.name}"></button>`).join('');
+  const bind = (sel, key) => $(sel).addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; cfg[key] = isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v; sync(); });
+  bind('#o-tier', 'tier'); bind('#o-finish', 'finish'); bind('#o-color', 'color');
+
+  let lastTotal = null;
+  function sync() {
+    $$('#o-tier [data-v]').forEach((b) => b.classList.toggle('is-active', +b.dataset.v === cfg.tier));
+    $$('#o-finish [data-v]').forEach((b) => b.classList.toggle('is-active', b.dataset.v === cfg.finish));
+    $$('#o-color [data-v]').forEach((b) => b.classList.toggle('is-active', b.dataset.v === cfg.color));
+    $('#o-finish-v').textContent = D.finishes.find((f) => f.id === cfg.finish).name;
+    $('#o-color-v').textContent = D.colors.find((c) => c.id === cfg.color).name;
+    const packs = Math.max(1, +$('#packs').value || 1);
+    const q = quote(p, cfg.tier, cfg.finish);
+    const total = q.total * packs;
+    if (total !== lastTotal) {
+      const t = $('#p-total'); t.innerHTML = `<span class="roll">${money(total)}</span>`;
+      lastTotal = total;
+    }
+    $('#p-unit').textContent = `${money(q.unit)} للحبة · ${cfg.tier * packs} حبة`;
+    const save = (q.base - q.total) * packs;
+    $('#p-save').textContent = `وفّرت ${money(save)}`; $('#p-save').classList.toggle('is-on', save > 0.01);
+    $('#s-total').textContent = `${money(total)} · ${cfg.tier * packs} حبة`;
+  }
+  $$('.qty button').forEach((b) => b.addEventListener('click', () => { const i = $('#packs'); i.value = Math.max(1, (+i.value || 1) + +b.dataset.step); i.animate([{ transform: 'translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }); sync(); }));
+  $('#packs').addEventListener('input', sync);
+  sync();
+
+  // logo upload -> live preview on the product photo
+  const up = $('#upload'), file = $('#logo-file'), prev = $('#logo-preview');
+  ['dragenter', 'dragover'].forEach((ev) => up.addEventListener(ev, (e) => { e.preventDefault(); up.classList.add('is-drag'); }));
+  ['dragleave', 'drop'].forEach((ev) => up.addEventListener(ev, () => up.classList.remove('is-drag')));
+  file.addEventListener('change', () => {
+    const f = file.files[0]; if (!f) return;
+    up.classList.add('has-file'); $('#upload-t').textContent = `✓ ${f.name}`;
+    if (f.type.startsWith('image/')) {
+      const r = new FileReader();
+      r.onload = () => { prev.classList.remove('is-on'); prev.src = r.result; requestAnimationFrame(() => requestAnimationFrame(() => prev.classList.add('is-on'))); stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      r.readAsDataURL(f);
+    }
+  });
+
+  // add to cart
+  const add = (btn) => Breistol.Cart && window.BreistolAdd(p, { ...cfg, packs: Math.max(1, +$('#packs').value || 1), note: $('#o-note').value }, stage, btn);
+  $('#add').addEventListener('click', (e) => add(e.currentTarget));
+  $('#s-add').addEventListener('click', (e) => add(e.currentTarget));
+
+  // sticky bar when main buy row leaves viewport
+  new IntersectionObserver(([en]) => $('#sticky').classList.toggle('is-on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#buy'));
+
+  // tabs
+  const tabs = $('#tabs'), tink = $('.tabs__ink', tabs);
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; $$('[data-tab]').forEach((x) => x.classList.toggle('is-active', x === b)); $$('[data-panel]').forEach((x) => x.classList.toggle('is-active', x.dataset.panel === b.dataset.tab)); ink(tabs, tink, 'button.is-active'); });
+  setTimeout(() => ink(tabs, tink, 'button.is-active'), 300);
+  document.fonts && document.fonts.ready.then(() => ink(tabs, tink, 'button.is-active'));
+
+  // related
+  const rel = D.products.filter((x) => x.id !== p.id && x.cat === p.cat).concat(D.products.filter((x) => x.cat !== p.cat)).slice(0, 4);
+  $('#related').innerHTML = rel.map((x, i) => card(x, i)).join('');
+  reveal();
+});
+</script>

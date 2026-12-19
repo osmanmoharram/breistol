@@ -1,0 +1,28 @@
+<!-- title:شكرًا لطلبك|page:thanks -->
+<section class="thanks">
+  <div class="container">
+    <svg class="check-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62l15 15 30-32"/></svg>
+    <span class="eyebrow" data-reveal="fade" style="--d:800">تم استلام طلبك</span>
+    <h1 data-split>شكرًا لثقتك ببريستول</h1>
+    <p class="muted" data-reveal="up" style="--d:1000;max-width:520px;margin-inline:auto">سيتواصل معك فريق التصميم خلال يوم عمل لإرسال البروفة واعتمادها قبل الطباعة.</p>
+    <div class="receipt">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px"><b style="font-family:var(--font-display);font-size:1.2rem">رقم الطلب #10512</b><span class="status">بانتظار البروفة</span></div>
+      <div id="rlist"></div>
+      <div class="summary__row total"><span>الإجمالي</span><b class="num" id="rtotal"></b></div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:40px;--d:1200" data-reveal="up">
+      <a href="account.html" class="btn">تتبع طلبك</a><a href="index.html" class="btn btn--ghost">العودة للرئيسية</a>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { $, money, Cart } = Breistol;
+  const items = Cart.items();
+  $('#rlist').innerHTML = items.map((x) => `<div class="mini" style="grid-template-columns:56px 1fr auto"><img src="${x.img}" alt="" style="width:56px;height:64px"><div><b>${x.name}</b><small class="muted">${x.tier} حبة × ${x.packs}</small></div><span class="num">${money(x.total * x.packs)}</span></div>`).join('') || '<p class="muted">—</p>';
+  $('#rtotal').textContent = money(Cart.subtotal());
+  setTimeout(() => window.BreistolConfetti(160), 1400);
+  // demo only: empty the cart after "checkout"
+  setTimeout(() => Cart.save([]), 2500);
+});
+</script>

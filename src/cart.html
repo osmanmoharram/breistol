@@ -1,0 +1,131 @@
+<!-- title:سلة التسوق|page:cart -->
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span>السلة</span></nav>
+    <h1 data-split>سلة التسوق</h1>
+    <p class="muted" id="cart-sub" data-reveal="up"></p>
+  </div>
+</section>
+
+<section class="container" style="padding-bottom:60px">
+  <div class="cart">
+    <div id="items"></div>
+
+    <aside class="summary kraft" id="summary" data-reveal="side">
+      <h3>ملخص الطلب</h3>
+      <div class="ship-bar">
+        <small id="ship-msg"></small>
+        <div class="ship-bar__track"><span class="ship-bar__fill"></span><span class="ship-bar__truck">🚚</span></div>
+      </div>
+      <label class="gift-toggle"><input type="checkbox" id="gift" hidden><span class="switch"></span><span><b>غلّفها كهدية</b><br><small>بطاقة إهداء وشريط ساتان · 15 ر.س</small></span></label>
+      <div class="summary__row"><span>المجموع الفرعي</span><span class="num" id="s-sub"></span></div>
+      <div class="summary__row"><span>الشحن</span><span class="num" id="s-ship"></span></div>
+      <div class="summary__row" id="row-gift" hidden><span>تغليف هدية</span><span class="num">15.00 ر.س</span></div>
+      <div class="summary__row" id="row-disc" hidden><span>الخصم</span><span class="num" id="s-disc"></span></div>
+      <div class="summary__row"><span>الضريبة (15%) مشمولة</span><span class="num" id="s-vat"></span></div>
+      <form class="coupon" id="coupon"><input placeholder="كود الخصم (جرّب: BREISTOL10)" aria-label="كود الخصم"><button class="btn btn--sm">تطبيق</button></form>
+      <div class="summary__row total"><span>الإجمالي</span><b class="num" id="s-total"></b></div>
+      <a href="thank-you.html" class="btn btn--block" id="checkout" style="margin-top:14px" data-magnetic>إتمام الطلب</a>
+      <div class="pay" style="justify-content:center;margin-top:16px;color:var(--maroon-deep)"><span style="background:rgba(255,255,255,.5)">mada</span><span style="background:rgba(255,255,255,.5)">VISA</span><span style="background:rgba(255,255,255,.5)">Apple Pay</span><span style="background:rgba(255,255,255,.5)">Tabby</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">أكمل تجربة التغليف</span><h2 class="title" data-split>قد يعجبك <em>أيضًا</em></h2></div></div>
+    <div class="grid" id="upsell"></div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, money, card, reveal, Cart, I } = Breistol;
+  const FREE = 500, SHIP = 35;   // demo thresholds
+  let discount = 0;
+
+  // demo: seed the cart the first time so the page isn't empty
+  if (!Cart.items().length && !BreistolSS.get('b-seeded')) {
+    BreistolSS.set('b-seeded', 1);
+    const seed = (id, tier, finish) => { const p = D.byId(id), q = Breistol.quote(p, tier, finish), f = D.finishes.find((x) => x.id === finish);
+      return { key: [id, tier, finish, 'white'].join('|'), id, name: p.name, img: p.images[0], tier, finish, finishName: f.name, color: 'white', colorName: 'أبيض', unit: q.unit, total: q.total, packs: 1 }; };
+    Breistol.Cart.save(([seed('custom-bag', 250, 'gold'), seed('closing-sticker', 500, 'print')]));
+  }
+
+  function row(x, i) {
+    return `<article class="cart-item" style="--i:${i}" data-key="${x.key}">
+      <a href="product.html?id=${x.id}"><img src="${x.img}" alt=""></a>
+      <div>
+        <h3><a href="product.html?id=${x.id}">${x.name}</a></h3>
+        <div class="meta"><span>${x.tier} حبة</span><span>${x.finishName}</span><span>${x.colorName || ''}</span></div>
+        <small class="muted">${money(x.unit)} للحبة</small>
+      </div>
+      <div class="cart-item__side">
+        <span class="cart-item__total num">${money(x.total * x.packs)}</span>
+        <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
+        <button class="remove" data-remove aria-label="حذف">${I.trash}</button>
+      </div>
+    </article>`;
+  }
+
+  function totals() {
+    const items = Cart.items(), sub = Cart.subtotal();
+    const ship = sub >= FREE || !items.length ? 0 : SHIP;
+    const gift = $('#gift').checked ? 15 : 0;
+    const disc = sub * discount;
+    const total = Math.max(0, sub + ship + gift - disc);
+    $('#s-sub').textContent = money(sub);
+    $('#s-ship').textContent = ship ? money(ship) : 'مجاني ✦';
+    $('#row-gift').hidden = !gift;
+    $('#row-disc').hidden = !disc; $('#s-disc').textContent = '− ' + money(disc);
+    $('#s-vat').textContent = money(total - total / 1.15);
+    const t = $('#s-total'); t.innerHTML = `<span class="roll">${money(total)}</span>`;
+    const pct = Math.min(100, sub / FREE * 100);
+    const s = $('#summary'); s.style.setProperty('--w', pct + '%');
+    $('.ship-bar__fill').style.width = pct + '%';
+    const truck = $('.ship-bar__truck'); truck.style.insetInlineStart = pct + '%'; truck.classList.add('drive'); setTimeout(() => truck.classList.remove('drive'), 1200);
+    $('#ship-msg').innerHTML = sub >= FREE ? '🎉 مبروك! حصلت على <b>شحن مجاني</b>' : `أضف <b>${money(FREE - sub)}</b> للحصول على شحن مجاني`;
+    $('#cart-sub').textContent = items.length ? `${items.length} منتج في سلتك` : '';
+    $('#checkout').classList.toggle('is-loading', false);
+  }
+
+  function render() {
+    const items = Cart.items();
+    $('#items').innerHTML = items.length ? items.map(row).join('') :
+      `<div class="empty"><div class="empty__box">${I.box}</div><h3>سلتك فارغة</h3><p>ابدأ بتصفح منتجاتنا واختر تغليفك المميز.</p><a href="category.html" class="btn">تسوّق الآن</a></div>`;
+    totals();
+  }
+
+  $('#items').addEventListener('click', (e) => {
+    const it = e.target.closest('.cart-item'); if (!it) return;
+    const key = it.dataset.key;
+    if (e.target.closest('[data-remove]')) {
+      it.style.maxHeight = it.offsetHeight + 'px'; void it.offsetWidth;
+      it.classList.add('is-removing');
+      setTimeout(() => { Cart.remove(key); if (!Cart.items().length) render(); else totals(); it.remove(); }, 650);
+      Breistol.$ && window.BreistolToast('حُذف المنتج من السلة');
+    }
+    const d = e.target.closest('[data-d]');
+    if (d) {
+      const x = Cart.items().find((y) => y.key === key);
+      Cart.setPacks(key, x.packs + +d.dataset.d);
+      const nx = Cart.items().find((y) => y.key === key);
+      $('input', it).value = nx.packs;
+      const tot = $('.cart-item__total', it); tot.innerHTML = `<span class="roll">${money(nx.total * nx.packs)}</span>`;
+      totals();
+    }
+  });
+  $('#gift').addEventListener('change', totals);
+  $('#coupon').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget, v = $('input', f).value.trim().toUpperCase();
+    if (v === 'BREISTOL10') { discount = .10; window.BreistolToast('تم تطبيق خصم 10% ✦'); window.BreistolConfetti(40); totals(); }
+    else { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); window.BreistolToast('الكود غير صحيح'); }
+  });
+  $('#checkout').addEventListener('click', () => { $('#checkout').classList.add('is-loading'); });
+
+  $('#upsell').innerHTML = ['card', 'closing-sticker', 'butter-paper', 'rapping-paper'].map((id, i) => card(D.byId(id), i)).join('');
+  render();
+  document.addEventListener('cart:change', () => { if (Cart.items().length !== $$('.cart-item:not(.is-removing)').length) render(); else totals(); });
+});
+</script>
