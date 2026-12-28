@@ -266,6 +266,7 @@ p { margin: 0 0 1em; }
 [data-reveal="tilt"] { opacity: 0; transform: perspective(900px) rotateX(28deg) translateY(60px); transform-origin: bottom; }
 [data-reveal="unwrap"] { clip-path: inset(0 0 100% 0 round var(--radius)); }
 [data-reveal="side"] { opacity: 0; transform: translateX(-80px); }
+@media (max-width: 880px) { [data-reveal="side"]:not(.is-in) { transform: translateY(40px); } } /* one column: coming from the side would widen the page */
 [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 [data-reveal="unwrap"].is-in { clip-path: inset(0 0 0 0 round var(--radius)); }
 
