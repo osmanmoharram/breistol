@@ -1002,3 +1002,20 @@ input:checked + .switch::after { transform: translateX(-20px); }
   #grid .price { flex-wrap: wrap; gap: 2px 6px; white-space: nowrap; }
 }
 @media (max-width: 345px) { .toolbar .pills button { min-width: 0; } }
+
+/* ---------- Footer on tablets: no empty side ---------- */
+@media (min-width: 740px) and (max-width: 1080px) {
+  .footer__grid { grid-template-columns: minmax(0, 420px) auto auto auto; gap: 40px clamp(22px, 3.4vw, 48px); }
+  .footer__grid > :first-child { grid-column: auto; }
+  .footer__grid > :not(:first-child) a { white-space: nowrap; }
+  .footer__big { margin-top: -50px; }
+}
+@media (min-width: 600px) and (max-width: 739px) {
+  .footer__grid { grid-template-columns: repeat(3, max-content); }
+  .footer__grid > :first-child { width: 0; min-width: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
+  .footer__grid > :first-child > :is(.logo, p, .socials) { grid-column: 1; }
+  .footer__grid > :first-child > .logo { justify-self: start; }
+  .footer__grid > :first-child > .socials { margin-top: 28px; }
+  .footer__grid > :first-child > .newsletter { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .footer__grid > :first-child > .pay { grid-column: 2; grid-row: 2; margin-block: 28px 0; }
+}
