@@ -182,7 +182,7 @@
       const row = foot.parentElement, qty = foot.firstElementChild, total = foot.lastElementChild;
       if (row.classList.contains('is-removing')) return;
       row.style.removeProperty('--fit'); row.style.removeProperty('--pic');
-      const room = () => foot.clientWidth - qty.offsetWidth - 9; // 8px between them, 1px for rounding
+      const room = () => foot.clientWidth - qty.offsetWidth - parseFloat(getComputedStyle(foot).columnGap) - 1; // 1px for rounding
       if (!foot.clientWidth || total.offsetWidth <= room()) return;
       const wide = total.offsetWidth, size = parseFloat(getComputedStyle(total).fontSize), small = Math.min(1, 13 / size);
       const over = wide * small - room();
