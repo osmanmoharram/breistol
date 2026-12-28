@@ -112,13 +112,12 @@ p { margin: 0 0 1em; }
 .btn--light::before { background: #fff; }
 .btn--block { width: 100%; }
 .btn--sm { padding: .6em 1.2em; font-size: .9rem; }
-.btn.is-loading { pointer-events: none; color: transparent; }
-.btn.is-loading::after {
-  content: ""; position: absolute; inset: 0; margin: auto; width: 20px; height: 20px;
-  border: 2px solid var(--cream); border-top-color: transparent; border-radius: 50%;
-  animation: spin .7s linear infinite;
-}
-.btn.is-done { --bg: var(--sage); }
+/* added to the cart: a maroon layer with a check mark and "تمت الإضافة" fades over the label, so the button is never blank */
+.btn__done { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: .45em; border-radius: inherit;
+  background: var(--maroon); color: var(--cream); font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .3s var(--ease-out); pointer-events: none; }
+.btn__done svg { width: 1.25em; height: 1.25em; flex: none; }
+.btn.is-done { pointer-events: none; }
+.btn.is-done .btn__done { opacity: 1; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .icon-btn {
@@ -136,8 +135,8 @@ p { margin: 0 0 1em; }
   transform: scale(0); transition: transform .4s var(--ease-spring);
 }
 .badge-count.has-items { transform: scale(1); }
-.badge-count.bump { animation: bump .6s var(--ease-spring); }
-@keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.6) rotate(-12deg); } 100% { transform: scale(1); } }
+.badge-count.bump { animation: bump .5s var(--ease-out); }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
 /* ---------- 4. Page loader & transitions ---------- */
 .loader {
@@ -1085,4 +1084,10 @@ input:checked + .switch::after { transform: translateX(-20px); }
 @media (max-width: 339px) {
   .header__in { gap: 6px; }
   .header .icon-btn { width: 40px; }
+}
+
+/* product page on phones: the add button gets its own full line instead of being squeezed */
+@media (max-width: 480px) {
+  .buy { flex-wrap: wrap; justify-content: space-between; }
+  .buy > .btn { flex: 1 0 100%; order: 3; min-height: 52px; }
 }

@@ -203,12 +203,13 @@
     const finish = D.finishes.find((f) => f.id === cfg.finish) || D.finishes[0];
     const color = D.colors.find((c) => c.id === cfg.color) || D.colors[0];
     const q = quote(p, cfg.tier, finish.id);
-    if (btn) { btn.classList.add('is-loading'); }
-    return new Promise((res) => setTimeout(res, 450)).then(() => {
-      Cart.add({ id: p.id, name: p.name, img: p.images[0], tier: +cfg.tier, finish: finish.id, finishName: finish.name, color: color.id, colorName: color.name, unit: q.unit, total: q.total, packs: cfg.packs || 1, note: cfg.note || '' });
-      if (btn) { btn.classList.remove('is-loading'); btn.classList.add('is-done'); setTimeout(() => btn.classList.remove('is-done'), 1600); }
-      return flyToCart(fromEl, p.images[0]);
-    }).then(() => toast(`أُضيف «${p.name}» إلى السلة`, p.images[0]));
+    Cart.add({ id: p.id, name: p.name, img: p.images[0], tier: +cfg.tier, finish: finish.id, finishName: finish.name, color: color.id, colorName: color.name, unit: q.unit, total: q.total, packs: cfg.packs || 1, note: cfg.note || '' });
+    if (btn) {
+      if (!$('.btn__done', btn)) btn.insertAdjacentHTML('beforeend', '<b class="btn__done" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>تمت الإضافة</b>');
+      void btn.offsetWidth; // so the first fade is seen too
+      btn.classList.add('is-done'); setTimeout(() => btn.classList.remove('is-done'), 1600);
+    }
+    return flyToCart(fromEl, p.images[0]).then(() => toast(`أُضيف «${p.name}» إلى السلة`, p.images[0]));
   }
   window.BreistolAdd = addConfigured;
 
