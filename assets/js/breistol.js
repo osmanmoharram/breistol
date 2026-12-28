@@ -341,12 +341,13 @@
   const TEXT = 'input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea';
   const LINK = 'a, button, summary, select, label, input, [role="button"], [role="option"], .upload, .stage-img';
   function dot() {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || !(CSS.supports('backdrop-filter', 'invert(1)') || CSS.supports('-webkit-backdrop-filter', 'invert(1)'))) return;
-    const el = document.createElement('div'); el.className = 'cursor-dot'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i></i>'; document.body.appendChild(el);
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const el = document.createElement('div'); el.className = 'cursor-dot'; el.setAttribute('aria-hidden', 'true');
+    const img = new Image(); img.alt = ''; img.src = 'assets/img/cursor/ribbon.svg'; el.appendChild(img); document.body.appendChild(el);
     const over = (t) => { if (!t || !t.closest) return; el.classList.toggle('is-on', !t.closest(TEXT)); el.classList.toggle('is-link', !!t.closest(LINK)); };
     addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      // the normal arrow is hidden only once the circle is in place, and the circle never lags behind the mouse
+      if (e.pointerType !== 'mouse' || !img.naturalWidth) return;
+      // the normal arrow is hidden only once the ribbon has loaded and is in place; its knot is the pointing spot
       el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; document.documentElement.classList.add('has-dot'); over(e.target);
     }, { passive: true });
     addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') el.classList.add('is-down'); else { el.classList.remove('is-on'); document.documentElement.classList.remove('has-dot'); } });

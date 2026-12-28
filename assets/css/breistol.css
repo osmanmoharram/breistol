@@ -917,13 +917,12 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .icon-btn { width: 40px; height: 40px; }
 }
 
-/* ---------- 24b. Circle cursor (mouse only): flips light and dark in whatever is under it ---------- */
+/* ---------- 24b. Ribbon cursor (mouse only): the knot is the pointing spot ---------- */
 .cursor-dot { position: fixed; top: 0; left: 0; z-index: 2000; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
-.cursor-dot i { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; transform: scale(.47); transition: transform .3s var(--ease-out);
-  -webkit-backdrop-filter: invert(1) hue-rotate(180deg) sepia(.45); backdrop-filter: invert(1) hue-rotate(180deg) sepia(.45); }
+.cursor-dot img { position: absolute; width: 78px; max-width: none; height: auto; left: -45.5px; top: -26px; transform-origin: 45.5px 26px; transition: transform .3s var(--ease-spring); }
 .cursor-dot.is-on { opacity: 1; }
-.cursor-dot.is-link i { transform: scale(1); }
-.cursor-dot.is-down i { transform: scale(.36); }
+.cursor-dot.is-link img { transform: scale(1.2) rotate(-6deg); }
+.cursor-dot.is-down img { transform: scale(.88); }
 .has-dot, .has-dot * { cursor: none !important; }
 .has-dot :is(input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea) { cursor: text !important; }
 
