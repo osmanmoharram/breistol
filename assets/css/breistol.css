@@ -1176,3 +1176,11 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 .receipt .mini:last-child { border-bottom: 0; } /* the total has its own line */
 .check-ring { display: block; } /* centred on its own line, with the small text centred below it */
 .thanks .eyebrow { display: flex; width: max-content; max-width: 100%; margin-inline: auto; }
+
+/* ---------- Product page: price and savings badge always share one row ---------- */
+.pdp__price { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 8px 12px; }
+.pdp__price > div { display: contents; }
+.pdp__price .total { font-size: calc(2.2rem * var(--fit, 1)); white-space: nowrap; } /* fitPrice() in product.html makes a long price fit */
+.pdp__price .save { white-space: nowrap; font-size: calc(.8rem * var(--bfit, 1)); }
+.pdp__price .unit { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 400px) { .pdp__price { padding: 16px; } }

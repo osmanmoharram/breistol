@@ -148,9 +148,20 @@ document.addEventListener('breistol:ready', () => {
     $('#p-unit').innerHTML = `${money(q.unit)} للحبة · ${cfg.tier * packs} حبة`;
     const save = (q.base - q.total) * packs;
     $('#p-save').innerHTML = `وفّرت ${money(save)}`; $('#p-save').classList.toggle('is-on', save > 0.01);
+    fitPrice();
     $('#s-total').innerHTML = `${money(total)} · ${cfg.tier * packs} حبة`;
   }
   $$('.qty button').forEach((b) => b.addEventListener('click', () => { const i = $('#packs'); i.value = Math.max(1, (+i.value || 1) + +b.dataset.step); i.animate([{ transform: 'translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }); sync(); }));
+  function fitPrice() { // price and savings badge on one row: shrink the price first, then both
+    const box = $('.pdp__price'), badge = $('#p-save'); box.style.removeProperty('--fit'); box.style.removeProperty('--bfit');
+    const st = getComputedStyle(box), room = box.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - parseFloat(st.columnGap) - 2;
+    const price = $('#p-total').firstElementChild.offsetWidth, save = badge.classList.contains('is-on') ? badge.offsetWidth : 0;
+    if (!price || price + save <= room) return;
+    const fit = Math.max(.62, (room - save) / price), both = Math.min(1, room / (price * fit + save));
+    box.style.setProperty('--fit', Math.floor(fit * both * 1000) / 1000); box.style.setProperty('--bfit', Math.floor(both * 1000) / 1000);
+  }
+  addEventListener('resize', fitPrice);
+  document.fonts && document.fonts.ready.then(fitPrice);
   $('#packs').addEventListener('input', sync);
   sync();
 
