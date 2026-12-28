@@ -582,6 +582,12 @@ p { margin: 0 0 1em; }
 .mini { display: grid; grid-template-columns: 70px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line);
   animation: slide-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes slide-in { from { opacity: 0; transform: translateX(-30px); } }
+.is-still .mini { animation: none; opacity: 1; transform: none; }
+.mini__side { display: grid; justify-items: end; gap: 6px; }
+.mini__side .remove { margin-inline-end: -10px; }
+.drawer__body { overflow-x: hidden; }
+@media (max-width: 359px) { .mini { grid-template-columns: 54px 1fr auto; gap: 10px; } .mini img { width: 54px !important; height: 64px !important; } }
+.mini.is-removing { animation: none; overflow: hidden; pointer-events: none; height: 0 !important; padding-block: 0; border-bottom-color: transparent; opacity: 0; transform: translateX(-40px); transition: height .45s cubic-bezier(.45,0,.2,1), padding .45s cubic-bezier(.45,0,.2,1), opacity .3s, transform .45s cubic-bezier(.45,0,.2,1); }
 .mini img { width: 70px; height: 80px; object-fit: cover; border-radius: 10px; }
 .mini b { display: block; font-family: var(--font-display); }
 .empty { text-align: center; padding: 50px 10px; color: var(--ink-soft); }

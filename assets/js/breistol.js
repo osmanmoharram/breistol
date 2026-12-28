@@ -153,22 +153,35 @@
     // drawer
     $$('[data-open-cart]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openDrawer(); }));
     $$('[data-close-cart]').forEach((b) => b.addEventListener('click', closeDrawer));
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-drawer-remove]'); if (b) drawerRemove(b); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); m && m.classList.remove('is-open'); document.body.classList.remove('is-locked'); } });
   }
   function openDrawer() { const d = $('.drawer'); if (!d) return; renderDrawer(); d.classList.add('is-open'); document.body.classList.add('is-locked'); }
   function closeDrawer() { const d = $('.drawer'); if (!d) return; d.classList.remove('is-open'); document.body.classList.remove('is-locked'); }
+  let leaving = 0;
   function renderDrawer() {
     const body = $('.drawer__body'), sub = $('[data-drawer-sub]');
     if (!body) return;
+    if (sub) sub.innerHTML = money(Cart.subtotal());
+    if (leaving) return; // an item is on its way out: the list catches up when it is gone
+    body.classList.toggle('is-still', $('.drawer').classList.contains('is-open')); // no entrance again while it is open
     const items = Cart.items();
     body.innerHTML = items.length ? items.map((x, i) => `
-      <div class="mini" style="--i:${i}">
+      <div class="mini" style="--i:${i}" data-key="${x.key}">
         <img src="${x.img}" alt="">
         <div><b>${x.name}</b><small class="muted">${x.tier} حبة × ${x.packs} · ${x.finishName}</small></div>
-        <span class="num">${money(x.total * x.packs)}</span>
+        <div class="mini__side"><span class="num">${money(x.total * x.packs)}</span><button class="remove" data-drawer-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button></div>
       </div>`).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
-    if (sub) sub.innerHTML = money(Cart.subtotal());
+  }
+  function drawerRemove(btn) {
+    const row = btn.closest('.mini'); if (!row || row.classList.contains('is-removing')) return;
+    const next = [...$$('.mini:not(.is-removing)')].filter((x) => x !== row).map((x) => $('.remove', x))[0] || $('.drawer__head button');
+    row.style.height = row.offsetHeight + 'px'; void row.offsetWidth;
+    row.classList.add('is-removing'); leaving++;
+    Cart.remove(row.dataset.key); // total and cart count change at once
+    if (next) next.focus({ preventScroll: true });
+    setTimeout(() => { row.remove(); leaving--; if (!leaving && (!Cart.items().length || $$('.mini').length !== Cart.items().length)) renderDrawer(); }, 480);
   }
 
   /* ---------- fly to cart + toast ---------- */
