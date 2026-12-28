@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231n">
-  <script src="assets/js/data.js?v=20261231n" defer></script>
-  <script src="assets/js/breistol.js?v=20261231n" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231o">
+  <script src="assets/js/data.js?v=20261231o" defer></script>
+  <script src="assets/js/breistol.js?v=20261231o" defer></script>
 </head>
 <body data-page="cart">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -127,17 +127,15 @@ document.addEventListener('breistol:ready', () => {
 
   function row(x, i) {
     return `<article class="cart-item" style="--i:${i}" data-key="${x.key}">
-      <a href="product.html?id=${x.id}"><img src="${x.img}" alt=""></a>
-      <div>
+      <a class="cart-item__img" href="product.html?id=${x.id}"><img src="${x.img}" alt=""></a>
+      <div class="cart-item__info">
         <h3><a href="product.html?id=${x.id}">${x.name}</a></h3>
         <div class="meta"><span>${x.tier} حبة</span><span>${x.finishName}</span><span>${x.colorName || ''}</span></div>
         <small class="muted">${money(x.unit)} للحبة</small>
       </div>
-      <div class="cart-item__side">
-        <span class="cart-item__total num">${money(x.total * x.packs)}</span>
-        <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
-        <button class="remove" data-remove aria-label="حذف">${I.trash}</button>
-      </div>
+      <button class="remove" data-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button>
+      <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
+      <span class="cart-item__total num">${money(x.total * x.packs)}</span>
     </article>`;
   }
 
@@ -181,9 +179,9 @@ document.addEventListener('breistol:ready', () => {
     const d = e.target.closest('[data-d]');
     if (d) {
       const x = Cart.items().find((y) => y.key === key);
+      $('input', it).value = Math.max(1, x.packs + +d.dataset.d); // first, so the list knows this change is its own
       Cart.setPacks(key, x.packs + +d.dataset.d);
       const nx = Cart.items().find((y) => y.key === key);
-      $('input', it).value = nx.packs;
       const tot = $('.cart-item__total', it); tot.innerHTML = `<span class="roll">${money(nx.total * nx.packs)}</span>`;
       totals();
     }
@@ -199,7 +197,7 @@ document.addEventListener('breistol:ready', () => {
 
   $('#upsell').innerHTML = ['card', 'closing-sticker', 'butter-paper', 'rapping-paper'].map((id, i) => card(D.byId(id), i)).join('');
   render();
-  document.addEventListener('cart:change', () => { if (Cart.items().length !== $$('.cart-item:not(.is-removing)').length) render(); else totals(); });
+  document.addEventListener('cart:change', () => { const now = Cart.items().map((x) => x.key + x.packs).join(), shown = $$('.cart-item:not(.is-removing)').map((x) => x.dataset.key + $('input', x).value).join(); if (now !== shown) { if (!$('.cart-item.is-removing')) render(); } else totals(); });
 });
 </script>
 </main>

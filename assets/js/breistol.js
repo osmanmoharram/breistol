@@ -153,26 +153,34 @@
     // drawer
     $$('[data-open-cart]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openDrawer(); }));
     $$('[data-close-cart]').forEach((b) => b.addEventListener('click', closeDrawer));
-    document.addEventListener('click', (e) => { const b = e.target.closest('[data-drawer-remove]'); if (b) drawerRemove(b); });
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-drawer-remove]'); if (b) drawerRemove(b); const d = e.target.closest('.drawer .qty button'); if (d) drawerCount(d); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDrawer(); m && m.classList.remove('is-open'); document.body.classList.remove('is-locked'); } });
   }
   function openDrawer() { const d = $('.drawer'); if (!d) return; renderDrawer(); d.classList.add('is-open'); document.body.classList.add('is-locked'); }
   function closeDrawer() { const d = $('.drawer'); if (!d) return; d.classList.remove('is-open'); document.body.classList.remove('is-locked'); }
-  let leaving = 0;
+  let leaving = 0, counting = false;
   function renderDrawer() {
     const body = $('.drawer__body'), sub = $('[data-drawer-sub]');
     if (!body) return;
     if (sub) sub.innerHTML = money(Cart.subtotal());
-    if (leaving) return; // an item is on its way out: the list catches up when it is gone
+    if (leaving || counting) return; // an item is on its way out: the list catches up when it is gone
     body.classList.toggle('is-still', $('.drawer').classList.contains('is-open')); // no entrance again while it is open
     const items = Cart.items();
     body.innerHTML = items.length ? items.map((x, i) => `
       <div class="mini" style="--i:${i}" data-key="${x.key}">
         <img src="${x.img}" alt="">
-        <div><b>${x.name}</b><small class="muted">${x.tier} حبة × ${x.packs} · ${x.finishName}</small></div>
-        <div class="mini__side"><span class="num">${money(x.total * x.packs)}</span><button class="remove" data-drawer-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button></div>
+        <div><b>${x.name}</b><small class="muted">${x.tier} حبة · ${x.finishName}</small></div>
+        <button class="remove" data-drawer-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button>
+        <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
+        <span class="mini__total num">${money(x.total * x.packs)}</span>
       </div>`).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
+  }
+  function drawerCount(btn) {
+    const row = btn.closest('.mini'), x = Cart.items().find((y) => y.key === row.dataset.key); if (!x || leaving) return;
+    const packs = Math.max(1, x.packs + +btn.dataset.d); if (packs === x.packs) return;
+    counting = true; Cart.setPacks(x.key, packs); counting = false; // only this row's numbers change, the list stays put
+    $('input', row).value = packs; $('.mini__total', row).innerHTML = `<span class="roll">${money(x.total * packs)}</span>`;
   }
   function drawerRemove(btn) {
     const row = btn.closest('.mini'); if (!row || row.classList.contains('is-removing')) return;
