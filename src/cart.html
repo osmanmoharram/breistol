@@ -61,8 +61,8 @@ document.addEventListener('breistol:ready', () => {
         <small class="muted">${money(x.unit)} للحبة</small>
       </div>
       <button class="remove" data-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button>
-      <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
-      <span class="cart-item__total num">${money(x.total * x.packs)}</span>
+      <div class="cart-item__foot"><div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
+      <span class="cart-item__total num">${money(x.total * x.packs)}</span></div>
     </article>`;
   }
 

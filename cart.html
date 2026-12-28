@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231v">
-  <script src="assets/js/data.js?v=20261231v" defer></script>
-  <script src="assets/js/breistol.js?v=20261231v" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231x">
+  <script src="assets/js/data.js?v=20261231x" defer></script>
+  <script src="assets/js/breistol.js?v=20261231x" defer></script>
 </head>
 <body data-page="cart">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -134,8 +134,8 @@ document.addEventListener('breistol:ready', () => {
         <small class="muted">${money(x.unit)} للحبة</small>
       </div>
       <button class="remove" data-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button>
-      <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
-      <span class="cart-item__total num">${money(x.total * x.packs)}</span>
+      <div class="cart-item__foot"><div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
+      <span class="cart-item__total num">${money(x.total * x.packs)}</span></div>
     </article>`;
   }
 
