@@ -1279,6 +1279,15 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   [dir="ltr"] .footer__grid a { white-space: normal; }
 }
 @media (max-width: 359px) { [dir="ltr"] #filters-btn { padding-inline: 12px; } }
+/* footer: email, payment logos and social buttons sit low in their column, close to the big word */
+@media (min-width: 740px) { .newsletter { margin-top: 96px; } .footer__big { margin-top: -133px; } }
+@media (min-width: 820px) { .footer__big { margin-top: -151px; } }
+@media (min-width: 950px) { .footer__big { margin-top: -182px; } }
+@media (min-width: 1024px) { .footer__big { margin-top: -193px; } }
+@media (min-width: 1081px) { .footer__big { margin-top: -208px; } }
+@media (min-width: 1180px) { .footer__big { margin-top: -231px; } }
+@media (min-width: 1280px) { .newsletter { margin-top: 108px; } .footer__big { margin-top: -243px; } }
+@media (min-width: 740px) { [dir="ltr"] .footer__big { margin-top: 12px; } }
 /* the buy bar on phones: name and price on one line each, in both languages */
 @media (max-width: 599px) {
   .sticky-buy .container { gap: 12px; }
