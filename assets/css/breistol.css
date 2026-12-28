@@ -982,3 +982,26 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .pills::-webkit-scrollbar { display: none; }
   .pills button { flex: none; }
 }
+
+/* ---------- Drop-down list (drawn by dropdowns() over select.select) ---------- */
+.toolbar { position: relative; z-index: 6; }
+.dd { position: relative; }
+.dd__btn { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 176px; height: 44px; padding: 0 18px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--cream); color: var(--maroon); font-size: .92rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.dd__btn svg { width: 18px; height: 18px; flex: none; transition: transform .45s var(--ease-spring); }
+.dd__btn:hover { border-color: var(--maroon); }
+.dd__btn:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+.dd.is-open .dd__btn { background: var(--maroon); border-color: var(--maroon); color: var(--cream); }
+.dd.is-open .dd__btn svg { transform: rotate(180deg); }
+.dd__list { position: absolute; top: calc(100% + 10px); inset-inline-start: 0; min-width: 100%; margin: 0; padding: 8px; list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-l);
+  visibility: hidden; opacity: 0; transform: translateY(-8px) scale(.97); transform-origin: top; transition: opacity .2s, transform .35s var(--ease-out), visibility 0s .2s; }
+.dd.is-open .dd__list { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.dd__list li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 14px; border-radius: 12px; font-size: .92rem; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.dd__list li + li { margin-top: 2px; }
+.dd__list li svg { width: 16px; height: 16px; flex: none; opacity: 0; }
+.dd__list li.is-at { background: var(--cream); color: var(--maroon); }
+.dd__list li[aria-selected="true"] { background: var(--maroon); color: var(--cream); }
+.dd__list li[aria-selected="true"] svg { opacity: 1; }
+@media (max-width: 599px) {
+  .dd__btn { min-width: 0; gap: 8px; padding-inline: 14px; font-size: .86rem; }
+  #grid .price { flex-wrap: wrap; gap: 2px 6px; white-space: nowrap; }
+}

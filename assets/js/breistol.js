@@ -276,6 +276,39 @@
   }
   window.BreistolReveal = reveal;
 
+  /* ---------- styled drop-down: draws over a native select.select, which keeps the value ---------- */
+  function dropdowns(root = document) {
+    $$('select.select', root).forEach((sel, n) => {
+      if (sel.dataset.ddDone) return; sel.dataset.ddDone = 1;
+      const id = `dd-${sel.id || n}`, box = document.createElement('div');
+      box.className = 'dd';
+      box.innerHTML = `<button type="button" class="dd__btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${sel.getAttribute('aria-label') || ''}"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="dd__list" role="listbox" id="${id}"></ul>`;
+      sel.after(box); sel.hidden = true;
+      const btn = $('.dd__btn', box), list = $('.dd__list', box);
+      list.innerHTML = [...sel.options].map((o, i) => `<li role="option" id="${id}-${i}"><span>${o.textContent}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></li>`).join('');
+      const items = [...list.children]; let at = sel.selectedIndex;
+      const paint = () => { $('span', btn).textContent = sel.options[sel.selectedIndex].textContent; items.forEach((li, i) => li.setAttribute('aria-selected', i === sel.selectedIndex)); };
+      const mark = (i) => { at = (i + items.length) % items.length; items.forEach((li, k) => li.classList.toggle('is-at', k === at)); btn.setAttribute('aria-activedescendant', items[at].id); };
+      const open = (on) => { box.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); if (on) mark(sel.selectedIndex); else btn.removeAttribute('aria-activedescendant'); };
+      const pick = (i) => { const changed = i !== sel.selectedIndex; sel.selectedIndex = i; paint(); open(false); if (changed) sel.dispatchEvent(new Event('change', { bubbles: true })); };
+      btn.addEventListener('click', () => open(!box.classList.contains('is-open')));
+      list.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus on the button
+      list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) pick(items.indexOf(li)); });
+      list.addEventListener('pointermove', (e) => { const li = e.target.closest('li'); if (li) mark(items.indexOf(li)); });
+      btn.addEventListener('keydown', (e) => {
+        const on = box.classList.contains('is-open'), k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (on) mark(at + (k === 'ArrowDown' ? 1 : -1)); else open(true); }
+        else if (on && (k === 'Home' || k === 'End')) { e.preventDefault(); mark(k === 'Home' ? 0 : items.length - 1); }
+        else if (on && (k === 'Enter' || k === ' ')) { e.preventDefault(); pick(at); }
+        else if (on && k === 'Escape') { e.preventDefault(); open(false); }
+      });
+      btn.addEventListener('blur', () => open(false));
+      document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) open(false); });
+      sel.addEventListener('change', paint);
+      paint();
+    });
+  }
+
   /* ---------- tilt + pointer glare ---------- */
   function tilt() {
     if (!fine || reduce) return;
@@ -306,7 +339,7 @@
 
   /* ---------- circle cursor ---------- */
   const TEXT = 'input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea';
-  const LINK = 'a, button, summary, select, label, input, [role="button"], .upload, .stage-img';
+  const LINK = 'a, button, summary, select, label, input, [role="button"], [role="option"], .upload, .stage-img';
   function dot() {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches || !(CSS.supports('backdrop-filter', 'invert(1)') || CSS.supports('-webkit-backdrop-filter', 'invert(1)'))) return;
     const el = document.createElement('div'); el.className = 'cursor-dot'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i></i>'; document.body.appendChild(el);
@@ -374,7 +407,7 @@
   window.Breistol = { $, $$, money, quote, card, reveal, ink, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
-    transitions(); header(); tilt(); magnetic(); dot(); counters(); updateBadges();
+    transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); counters(); updateBadges();
     document.dispatchEvent(new CustomEvent('breistol:ready'));
     reveal(); scrollFx();
     $$('[data-year]').forEach((y) => (y.textContent = new Date().getFullYear()));
