@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261229r">
-  <script src="assets/js/data.js?v=20261229r" defer></script>
-  <script src="assets/js/breistol.js?v=20261229r" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261229s">
+  <script src="assets/js/data.js?v=20261229s" defer></script>
+  <script src="assets/js/breistol.js?v=20261229s" defer></script>
 </head>
 <body data-page="category">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -79,7 +79,7 @@
     <h1 id="cat-title" data-split>كل المنتجات</h1>
     <p id="cat-blurb" data-reveal="up" style="--d:300">تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.</p>
   </div>
-  <img class="page-hero__img" id="cat-img" src="assets/img/custom-bag-8.jpg" alt="">
+  <div class="page-hero__img slides" id="cat-img" aria-hidden="true"><img src="assets/img/custom-bag-8.jpg" alt=""></div>
 </section>
 
 <section class="section" style="padding-top:50px">
@@ -126,7 +126,7 @@
       <p class="muted" id="result-count" style="margin-bottom:20px"></p>
       <div class="grid" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
       <div class="empty" id="no-results" hidden><div class="empty__box"></div><p>لا توجد منتجات بهذه الفلاتر.</p></div>
-      <nav class="pager" aria-label="الصفحات"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#">‹</a></nav>
+      <nav class="pager" aria-label="الصفحات"><a href="#" class="is-active">1</a><a href="#">2</a><a href="#" aria-label="الصفحة التالية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a></nav>
     </div>
   </div>
 </section>
@@ -145,6 +145,36 @@ document.addEventListener('breistol:ready', () => {
     `<label class="check"><input type="radio" name="fc" value="all"> الكل <em>${D.products.length}</em></label>`;
   $('#no-results .empty__box').innerHTML = I.box;
 
+  // banner picture: a slow carousel of the photos that fit the chosen category
+  const slides = (() => {
+    const box = $('#cat-img'), EVERY = 6000, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let list = [], at = 0, timer, run = 0;
+    const load = (src) => { const im = new Image(); im.alt = ''; im.src = src; return im.decode().then(() => im); };
+    const next = async () => {
+      const mine = run;
+      if (!document.hidden && box.offsetWidth) {
+        const to = (at + 1) % list.length, im = await load(list[to]).catch(() => null);
+        if (mine !== run) return; // another category was picked meanwhile
+        at = to;
+        if (im) {
+          const old = [...box.children], o = { duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
+          box.append(im);
+          im.animate([{ transform: 'translateX(-100%)' }, { transform: 'none' }], o);
+          old.forEach((e) => { e.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], o).onfinish = () => e.remove(); });
+        }
+      }
+      timer = setTimeout(next, EVERY);
+    };
+    return { play(photos) {
+      run++; clearTimeout(timer); list = photos; at = 0;
+      const im = new Image(); im.alt = ''; im.src = list[0]; box.replaceChildren(im);
+      if (!still) {
+        box.animate([{ opacity: 0, transform: 'scale(.8) rotate(-20deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+        if (list.length > 1) timer = setTimeout(next, EVERY);
+      }
+    } };
+  })();
+
   function head() {
     const c = D.catById(state.cat);
     const title = $('#cat-title');
@@ -152,8 +182,7 @@ document.addEventListener('breistol:ready', () => {
     delete title.dataset.splitDone; title.classList.remove('split', 'is-in');
     $('#cat-blurb').textContent = c ? c.blurb : 'تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.';
     $('#crumb').textContent = c ? c.name : 'المتجر';
-    const img = $('#cat-img'); img.animate([{ opacity: 0, transform: 'scale(.8) rotate(-20deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-    img.src = c ? c.cover : 'assets/img/custom-bag-8.jpg';
+    slides.play([...new Set(c ? [c.cover, ...D.products.filter((p) => p.cat === c.id).flatMap((p) => p.images)] : [...D.categories.map((x) => x.cover), ...D.products.map((p) => p.images[0])])]);
     $$('#pills button').forEach((b) => b.classList.toggle('is-active', b.dataset.cat === state.cat));
     $$('#f-cats input').forEach((r) => (r.checked = r.value === state.cat));
     ink(pills, $('.pills__ink'), 'button.is-active');
