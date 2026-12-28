@@ -184,7 +184,7 @@
       row.style.removeProperty('--fit'); row.style.removeProperty('--pic');
       const room = () => foot.clientWidth - qty.offsetWidth - parseFloat(getComputedStyle(foot).columnGap) - 1; // 1px for rounding
       if (!foot.clientWidth || total.offsetWidth <= room()) return;
-      const wide = total.offsetWidth, size = parseFloat(getComputedStyle(total).fontSize), small = Math.min(1, 13 / size);
+      const wide = total.offsetWidth, size = parseFloat(getComputedStyle(total).fontSize), small = Math.min(1, (row.matches('.cart-item') ? 14 : 13) / size);
       const over = wide * small - room();
       if (over > 0) row.style.setProperty('--pic', Math.max(56, parseFloat(getComputedStyle(row).getPropertyValue('--pic')) - Math.ceil(over)) + 'px');
       row.style.setProperty('--fit', Math.min(1, Math.floor(room() / wide * 1000) / 1000));
