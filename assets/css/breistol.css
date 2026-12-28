@@ -1254,14 +1254,24 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   [dir="ltr"] .footer__grid a { white-space: normal; }
 }
 @media (max-width: 359px) { [dir="ltr"] #filters-btn { padding-inline: 12px; } }
-/* footer on laptops: email, payment logos and social buttons sit low in their column, close to the big word */
-@media (min-width: 1081px) { .newsletter { margin-top: 76px; } .footer__big { margin-top: -188px; } }
-@media (min-width: 1180px) { .footer__big { margin-top: -211px; } }
-@media (min-width: 1280px) { .newsletter { margin-top: 88px; } .footer__big { margin-top: -223px; } }
-@media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 32px; } }
+/* footer on laptops: five columns, the last one holds the email box, payment logos and social buttons */
+@media (min-width: 1081px) {
+  .footer__grid { grid-template-columns: minmax(0, 300px) auto auto auto minmax(0, 340px); grid-template-rows: auto auto auto 1fr; justify-content: space-between; align-items: start; gap: 0 32px; }
+  .footer__grid > :first-child { display: contents; }
+  .footer__grid > :not(:first-child) { grid-row: 1 / 5; }
+  .footer__grid > :not(:first-child) a { white-space: nowrap; }
+  .footer__grid > :first-child > .logo { grid-column: 1; grid-row: 1; justify-self: start; }
+  .footer__grid > :first-child > p { grid-column: 1; grid-row: 2 / 5; }
+  .footer__grid > :first-child > .newsletter { grid-column: 5; grid-row: 1; margin-top: 0; }
+  .footer__grid > :first-child > .pay { grid-column: 5; grid-row: 2; margin-block: 36px 0; }
+  .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
+  .footer__big { margin-top: 10px; }
+  [dir="ltr"] .footer__big { margin-top: 34px; }
+}
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
 @media (min-width: 600px) and (max-width: 1080px), (min-width: 1081px) and (max-width: 1500px) and (pointer: coarse) {
-  .footer__grid { grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 64px 24px; }
+  .footer__grid { grid-template-columns: repeat(3, max-content); grid-template-rows: none; justify-content: space-between; align-items: stretch; gap: 64px 24px; }
+  .footer__grid > :not(:first-child) { grid-row: auto; }
   .footer__grid > :first-child { grid-column: 1 / -1; width: 0; min-width: 100%; display: grid; grid-template-columns: 1fr min(420px, 50% - 18px); grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
   .footer__grid > :not(:first-child) a { white-space: nowrap; }
   .footer__grid > :first-child > .logo { grid-column: 1; justify-self: start; }
