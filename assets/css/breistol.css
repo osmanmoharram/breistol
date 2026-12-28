@@ -956,3 +956,22 @@ input:checked + .switch::after { transform: translateX(-20px); }
 @media (min-width: 1281px) and (max-width: 1400px) {
   .hero h1 { font-size: 4.7vw; } /* keeps the first line whole */
 }
+/* small tablets (Galaxy Tab S9 upright): same arrangement, tighter */
+@media (min-width: 600px) and (max-width: 739px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 20px; min-height: 0; padding-block: 20px; }
+  .hero h1 { font-size: clamp(1.9rem, 5.2vw, 2.4rem); }
+  .hero__lead { font-size: 1rem; margin-bottom: 26px; }
+  .hero__cta { display: flex; flex-wrap: nowrap; gap: 8px; }
+  .hero__cta .btn { padding: 14px 14px; font-size: .88rem; gap: 6px; white-space: nowrap; }
+  .hero__meta { gap: 14px; margin-top: 30px; }
+  .hero__meta b { font-size: 1.7rem; }
+  .hero__meta span { font-size: .78rem; }
+  .features.features--hero { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; max-width: none; gap: 10px; }
+  .features--hero .feature { aspect-ratio: auto; min-width: 0; min-height: 160px; padding: 12px; }
+  .features--hero .feature__ico { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 10px; }
+  .features--hero .feature h3 { font-size: .95rem; }
+  .features--hero .feature p { font-size: .78rem; }
+}
+@media (min-width: 600px) and (max-width: 800px) {
+  .gallery { columns: 3; column-gap: 12px; }
+}
