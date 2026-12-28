@@ -240,19 +240,19 @@ p { margin: 0 0 1em; }
 .menu-toggle { display: none; }
 
 /* mobile drawer nav */
-.mnav { position: fixed; inset: 0; z-index: 90; visibility: hidden; }
+.mnav { position: fixed; inset: 0; z-index: 90; visibility: hidden; pointer-events: none; transition: visibility 0s .7s; }
 .mnav__bg { position: absolute; inset: 0; background: rgba(42,27,24,.5); opacity: 0; transition: opacity .5s; }
 .mnav__panel {
   position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: min(360px, 86vw);
   background: var(--maroon); color: var(--cream); padding: 28px;
-  transform: translateX(100%); transition: transform .7s var(--ease-out);
+  transform: translateX(100%); transition: transform .6s cubic-bezier(.45,0,.2,1);
   display: flex; flex-direction: column; gap: 8px;
 }
 .mnav a { font-family: var(--font-display); font-size: 1.6rem; padding: 6px 0;
   opacity: 0; transform: translateX(40px); transition: .6s var(--ease-out); }
-.mnav.is-open { visibility: visible; }
+.mnav.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .mnav.is-open .mnav__bg { opacity: 1; }
-.mnav.is-open .mnav__panel { transform: none; }
+.mnav.is-open .mnav__panel { transform: none; transition: transform .7s var(--ease-out); }
 .mnav.is-open a { opacity: 1; transform: none; }
 .mnav.is-open a:nth-child(2) { transition-delay: .1s; } .mnav.is-open a:nth-child(3) { transition-delay: .15s; }
 .mnav.is-open a:nth-child(4) { transition-delay: .2s; } .mnav.is-open a:nth-child(5) { transition-delay: .25s; }
@@ -567,13 +567,14 @@ p { margin: 0 0 1em; }
 .socials svg { width: 18px; height: 18px; }
 
 /* ---------- 18. Cart drawer + toast ---------- */
-.drawer { position: fixed; inset: 0; z-index: 95; visibility: hidden; }
+/* hidden only after the closing slide has finished */
+.drawer { position: fixed; inset: 0; z-index: 95; visibility: hidden; pointer-events: none; transition: visibility 0s .7s; }
 .drawer__bg { position: absolute; inset: 0; background: rgba(42,27,24,.45); opacity: 0; transition: opacity .5s; backdrop-filter: blur(3px); }
 .drawer__panel { position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: min(420px, 92vw); background: var(--paper);
-  display: flex; flex-direction: column; transform: translateX(-100%); transition: transform .7s var(--ease-out); box-shadow: var(--shadow-l); }
-.drawer.is-open { visibility: visible; }
+  display: flex; flex-direction: column; transform: translateX(-100%); transition: transform .6s cubic-bezier(.45,0,.2,1); box-shadow: var(--shadow-l); }
+.drawer.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .drawer.is-open .drawer__bg { opacity: 1; }
-.drawer.is-open .drawer__panel { transform: none; }
+.drawer.is-open .drawer__panel { transform: none; transition: transform .7s var(--ease-out); }
 .drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
 .drawer__head h3 { margin: 0; }
 .drawer__body { flex: 1; overflow: auto; padding: 16px 24px; }
