@@ -792,7 +792,7 @@ input:checked + .switch::after { transform: translateX(-20px); }
 .order { padding: 24px; border-radius: var(--radius-l); border: 1px solid var(--line); margin-bottom: 16px; background: var(--paper); transition: box-shadow .4s, transform .5s var(--ease-out); }
 .order:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
 .order__head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-bottom: 18px; }
-.order__head > .status { justify-self: end; }
+.order__head > .num { justify-self: end; }
 .status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 5px 14px; border-radius: 99px; font-size: .8rem; font-weight: 600; background: var(--cream); color: var(--maroon); }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .status.done { background: #e4efe6; color: var(--sage); }
