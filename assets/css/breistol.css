@@ -961,10 +961,12 @@ input:checked + .switch::after { transform: translateX(-20px); }
 
 /* ---------- 24b. Ribbon cursor (mouse only): the knot is the pointing spot, the top leans back ---------- */
 .cursor-dot { position: fixed; top: 0; left: 0; z-index: 2000; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
-.cursor-dot img { position: absolute; width: 36px; max-width: none; height: auto; left: -21.4px; top: -12.9px; transform-origin: 21.4px 12.9px; transform: rotate(-6deg) perspective(80px) rotateX(32deg); transition: transform .3s var(--ease-spring); }
+.cursor-dot img { position: absolute; width: 36px; max-width: none; height: auto; left: -21.4px; top: -12.9px; transform-origin: 21.4px 12.9px; transform: rotate(-20deg) perspective(80px) rotateX(32deg); transition: transform .3s var(--ease-spring); }
 .cursor-dot.is-on { opacity: 1; }
-.cursor-dot.is-link img { transform: scale(1.2) rotate(-20deg) perspective(80px) rotateX(32deg); }
-.cursor-dot.is-down img { transform: scale(.88) rotate(-6deg) perspective(80px) rotateX(32deg); }
+.cursor-dot.is-link img { transform: scale(1.25) rotate(-20deg) perspective(80px) rotateX(32deg); animation: ribbon-sway .7s ease-out; } /* over links and buttons: grows and sways once, like a tugged ribbon */
+@keyframes ribbon-sway { 0%, 100% { rotate: 0deg; } 25% { rotate: 20deg; } 50% { rotate: -13deg; } 75% { rotate: 6deg; } }
+@media (prefers-reduced-motion: reduce) { .cursor-dot.is-link img { animation: none; } }
+.cursor-dot.is-down img { transform: scale(.88) rotate(-20deg) perspective(80px) rotateX(32deg); }
 .has-dot, .has-dot * { cursor: none !important; }
 .has-dot :is(input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea) { cursor: text !important; }
 
