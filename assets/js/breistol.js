@@ -121,6 +121,42 @@
     addEventListener('pageshow', (e) => { if (e.persisted && curtain) curtain.classList.remove('is-active'); });
   }
 
+  /* ---------- search ---------- */
+  // other words shoppers use for each product (written without hamza, tashkeel or ة)
+  const BAG = 'اكياس كيس شنطه شنط حقيبه bags', BOX = 'علب علبه صندوق صناديق بوكس بوكسات boxes', PAPER = 'ورق اوراق تغليف لف wrapping', LABEL = 'ليبل ليبلات لابل ليبيل تيكت ملصق ملصقات labels tag';
+  const WORDS = { bags: BAG, boxes: BOX, paper: PAPER, labels: LABEL, 'box-with-bag': BAG, 'cubcake-box': 'كبكيك كيك كيكه حلا مخبز مخابز cake', card: 'بطاقات كرت كروت كارت شكرا cards thanks', 'closing-sticker': 'ستيكرات ستكر ستكرات استيكر ملصق ملصقات stickers' };
+  const words = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036F]/g, '').replace(/ة/g, 'ه').replace(/ى/g, 'ي').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/^(وال|بال|ال|لل)/, '') : w));
+  let index;
+  function find(q) {
+    const ask = words(q); if (!ask.length) return [];
+    index = index || D.products.map((p) => ({ p, in: [words(p.name + ' ' + p.en), words((WORDS[p.cat] || '') + ' ' + (WORDS[p.id] || '')), words(p.desc)] }));
+    // every word must be found; the name counts most, whole words before beginnings; descriptions are used only when nothing else fits
+    return index.map(({ p, in: sets }) => { let score = 0, deep = false; for (const w of ask) { const at = sets.findIndex((set) => set.some((x) => x.startsWith(w))); if (at < 0) return null; if (at === 2) deep = true; score += 3 - at + (sets[at].includes(w) ? .5 : 0); } return { p, score, deep }; })
+      .filter(Boolean).filter((x, i, l) => !x.deep || l.every((y) => y.deep)).sort((a, b) => b.score - a.score || b.p.reviews - a.p.reviews).map((x) => x.p);
+  }
+  function searchBox(s) {
+    const btn = $('.icon-btn', s), input = $('input', s), list = $('.search__list', s), menu = s.classList.contains('search--menu');
+    const open = (on) => { if (!menu) { s.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); input.tabIndex = on ? 0 : -1; } if (!on) list.hidden = true; };
+    const all = () => { const q = input.value.trim(); if (q) location.href = 'category.html?q=' + encodeURIComponent(q); };
+    const show = () => {
+      const q = input.value.trim(); list.hidden = !q; if (!q) return;
+      const hits = find(q);
+      list.innerHTML = hits.slice(0, 5).map((p) => `<a href="product.html?id=${p.id}"><img src="${p.images[0]}" alt=""><span>${p.name}<small>${money(p.price)} للحبة</small></span></a>`).join('')
+        + (hits.length ? `<a class="search__all" href="category.html?q=${encodeURIComponent(q)}">عرض كل النتائج (${hits.length})</a>` : '<p></p><a class="search__all" href="category.html">تصفح كل المنتجات</a>');
+      if (!hits.length) $('p', list).textContent = `لا توجد نتائج لـ «${q}»`;
+    };
+    open(false);
+    btn.addEventListener('click', () => { if (menu || s.classList.contains('is-open')) { if (input.value.trim()) return all(); if (!menu) return open(false); } else open(true); input.focus(); });
+    input.addEventListener('input', show);
+    input.addEventListener('focus', show);
+    s.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu) { open(false); btn.focus(); }
+      if (e.key === 'Enter' && e.target === input) all();
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const f = [input, ...$$('a', list)], i = f.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); f[(i + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length].focus(); }
+    });
+    if (!menu) document.addEventListener('pointerdown', (e) => { if (!s.contains(e.target)) open(false); });
+  }
+
   /* ---------- header ---------- */
   function header() {
     const h = $('.header');
@@ -141,11 +177,7 @@
     $$('.nav a, .mnav a').forEach((a) => { if (a.dataset.nav === page) a.classList.add('is-active'); });
 
     // search
-    const s = $('.search');
-    if (s) {
-      $('.icon-btn', s).addEventListener('click', () => { s.classList.toggle('is-open'); if (s.classList.contains('is-open')) $('input', s).focus(); });
-      $('input', s).addEventListener('keydown', (e) => { if (e.key === 'Escape') s.classList.remove('is-open'); if (e.key === 'Enter') location.href = 'category.html?q=' + encodeURIComponent(e.target.value); });
-    }
+    $$('.search').forEach(searchBox);
     // mobile nav
     const m = $('.mnav');
     $$('[data-open-menu]').forEach((b) => b.addEventListener('click', () => { m.classList.add('is-open'); document.body.classList.add('is-locked'); }));
@@ -475,7 +507,7 @@
   };
 
   /* ---------- init ---------- */
-  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, catIcon, fitRows, Cart, Wish, I, D };
+  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, catIcon, find, fitRows, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
     transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();

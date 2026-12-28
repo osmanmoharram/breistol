@@ -66,7 +66,7 @@
 
 <script>
 document.addEventListener('breistol:ready', () => {
-  const { D, $, $$, card, reveal, catIcon, money, I } = Breistol;
+  const { D, $, $$, card, reveal, catIcon, money, I, find } = Breistol;
   const params = new URLSearchParams(location.search);
   let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
 
@@ -118,17 +118,17 @@ document.addEventListener('breistol:ready', () => {
   }
 
   function render(animate = true) {
-    let list = D.products.filter((p) => (state.cat === 'all' || p.cat === state.cat) && p.price <= state.max && (!state.q || (p.name + p.en + p.desc).toLowerCase().includes(state.q.toLowerCase())));
+    let list = (state.q ? find(state.q) : [...D.products]).filter((p) => (state.cat === 'all' || p.cat === state.cat) && p.price <= state.max);
     if (state.sort === 'low') list.sort((a, b) => a.price - b.price);
     if (state.sort === 'high') list.sort((a, b) => b.price - a.price);
     if (state.sort === 'rate') list.sort((a, b) => b.rating - a.rating);
-    if (state.sort === 'pop') list.sort((a, b) => b.reviews - a.reviews);
+    if (state.sort === 'pop' && !state.q) list.sort((a, b) => b.reviews - a.reviews);
     const grid = $('#grid');
     const draw = () => {
       grid.innerHTML = list.map((p, i) => card(p, i)).join('');
       $('#result-count').innerHTML = `<b>${state.cat === 'all' ? 'الكل' : D.catById(state.cat).name}</b> · ${list.length} منتج`;
       $('#f-show').textContent = list.length ? `عرض المنتجات (${list.length})` : 'لا توجد نتائج';
-      $('#no-results').hidden = list.length > 0;
+      $('#no-results').hidden = list.length > 0; $('#no-results p').textContent = state.q ? `لا توجد منتجات تطابق «${state.q}».` : 'لا توجد منتجات بهذه الفلاتر.';
       reveal(grid);
     };
     if (animate && grid.children.length) { $$('.pcard', grid).forEach((c, i) => { c.style.transitionDelay = i * 25 + 'ms'; c.classList.add('is-out'); }); setTimeout(draw, 380); } else draw();

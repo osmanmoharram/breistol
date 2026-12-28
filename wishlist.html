@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231zzh">
-  <script src="assets/js/data.js?v=20261231zzh" defer></script>
-  <script src="assets/js/breistol.js?v=20261231zzh" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231zzk">
+  <script src="assets/js/data.js?v=20261231zzk" defer></script>
+  <script src="assets/js/breistol.js?v=20261231zzk" defer></script>
 </head>
 <body data-page="wishlist">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -40,7 +40,7 @@
       <a href="about.html" data-nav="about">من نحن</a>
     </nav>
     <div class="header__tools">
-      <div class="search"><button class="icon-btn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="ابحث عن كيس، علبة، ليبل…"></div>
+      <div class="search" role="search"><button class="icon-btn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="ابحث عن كيس، علبة، ليبل…" aria-label="ابحث في المتجر" autocomplete="off" enterkeyhint="search"><div class="search__list" aria-live="polite" hidden></div></div>
       <a href="account.html" class="icon-btn" aria-label="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
       <a href="wishlist.html" class="icon-btn" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg><span class="badge-count" data-wish-count>0</span></a>
       <a href="cart.html" class="icon-btn" data-open-cart aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge-count" data-cart-count>0</span></a>
@@ -51,6 +51,7 @@
   <div class="mnav__bg" data-close-menu></div>
   <nav class="mnav__panel">
     <button class="icon-btn" data-close-menu aria-label="إغلاق" style="color:var(--cream);margin-bottom:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="search search--menu" role="search"><button class="icon-btn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="ابحث عن كيس، علبة، ليبل…" aria-label="ابحث في المتجر" autocomplete="off" enterkeyhint="search"><div class="search__list" aria-live="polite" hidden></div></div>
     <a href="index.html" data-nav="home">الرئيسية</a>
     <a href="category.html" data-nav="category">المتجر</a>
     <a href="category.html?cat=bags">الأكياس</a>
