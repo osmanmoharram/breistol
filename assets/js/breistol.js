@@ -478,21 +478,32 @@
   function ink(group, inkEl, activeSel = '.is-active') {
     const a = $(activeSel, group); if (!a || !inkEl) return;
     inkEl.style.left = a.offsetLeft + 'px'; inkEl.style.width = a.offsetWidth + 'px'; inkEl.style.top = a.offsetTop + 'px';
-    if (inkEl.classList.contains('pills__ink')) inkEl.style.height = a.offsetHeight + 'px'; // the pills wrap onto two rows on phones
   }
   window.BreistolInk = ink;
 
   /* ---------- category bar: a line icon before each name ---------- */
-  const CAT_ICONS = {
-    all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
-    bags: '<path d="M5.5 8.5h13l1 12h-15l1-12z"/><path d="M9 11.5V7a3 3 0 0 1 6 0v4.5"/>',
-    boxes: '<path d="m12 3 8 4.3v9.4L12 21l-8-4.3V7.3L12 3z"/><path d="m4 7.3 8 4.4 8-4.4M12 11.7V21"/>',
-    paper: '<path d="M7 4h11.5v13"/><path d="M7 4a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M4.5 17a3 3 0 0 0 3 3h11a3 3 0 0 1-3-3h-11z"/><path d="M9 8.5h6M9 12h6"/>',
-    print: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V14l-6 6H6.5A2.5 2.5 0 0 1 4 17.5v-11z"/><path d="M20 14h-3.5a2.5 2.5 0 0 0-2.5 2.5V20"/>',
-    labels: '<path d="M12.5 4H20v7.5l-8.6 8.6a1.6 1.6 0 0 1-2.3 0l-5.2-5.2a1.6 1.6 0 0 1 0-2.3L12.5 4z"/><circle cx="16" cy="8" r="1.4"/>'
-  };
-  const catIcon = (id) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICONS[id] || ''}</svg>`;
-  const catPills = () => [{ id: 'all', name: 'الكل' }, ...D.categories].map((c) => `<button data-cat="${c.id}">${catIcon(c.id)}${c.name}</button>`).join('');
+  // the categories filter of the store and favorites pages; on phones and tablets it opens as a modal
+  const catRows = (items, on) => [{ id: 'all', name: 'الكل' }, ...D.categories].map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}"${c.id === on ? ' checked' : ''}> ${c.name} <em>${items.filter((p) => c.id === 'all' || p.cat === c.id).length}</em></label>`).join('');
+  function filterModal() {
+    const fb = $('#filters-btn'), fm = $('#filters'), fp = $('#filters-panel');
+    const modal = (on) => {
+      if (on === fm.classList.contains('is-open')) return;
+      fm.classList.toggle('is-open', on); document.body.classList.toggle('is-locked', on); fb.setAttribute('aria-expanded', on);
+      if (on) { fp.setAttribute('role', 'dialog'); fp.setAttribute('aria-modal', 'true'); fp.focus({ preventScroll: true }); }
+      else { fp.removeAttribute('role'); fp.removeAttribute('aria-modal'); fb.focus({ preventScroll: true }); }
+    };
+    fb.addEventListener('click', () => modal(true));
+    $$('[data-close-filters]').forEach((b) => b.addEventListener('click', () => modal(false)));
+    addEventListener('keydown', (e) => {
+      if (!fm.classList.contains('is-open')) return;
+      if (e.key === 'Escape') modal(false);
+      if (e.key === 'Tab') { // keep the keyboard inside the modal
+        const f = $$('button, input, a[href]', fp).filter((x) => x.offsetParent), first = f[0], last = f[f.length - 1], at = document.activeElement;
+        if (e.shiftKey && (at === first || at === fp)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    matchMedia('(min-width: 881px)').addEventListener('change', (e) => { if (e.matches) modal(false); });
+  }
 
   /* ---------- confetti ---------- */
   window.BreistolConfetti = function (n = 120) {
@@ -507,7 +518,7 @@
   };
 
   /* ---------- init ---------- */
-  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, catIcon, find, fitRows, Cart, Wish, I, D };
+  window.Breistol = { $, $$, money, quote, card, reveal, ink, catRows, filterModal, find, fitRows, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
     transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();

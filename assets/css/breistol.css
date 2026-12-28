@@ -625,14 +625,8 @@ p { margin: 0 0 1em; }
 .check em { margin-inline-start: auto; font-style: normal; font-size: .8rem; color: var(--ink-soft); }
 .range { width: 100%; accent-color: var(--maroon); }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
-.pills { position: relative; display: flex; gap: 4px; background: var(--cream); padding: 5px; border-radius: 99px; flex-wrap: wrap; }
-.pills button { position: relative; z-index: 1; padding: 8px 16px; border-radius: 99px; font-size: .9rem; transition: color .4s; }
-.pills button:has(svg) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-inline: 12px; }
-.pills button svg { width: 17px; height: 17px; flex: none; }
-.pills button.is-active { color: var(--cream); }
-.pills__ink { position: absolute; top: 5px; height: calc(100% - 10px); border-radius: 99px; background: var(--maroon); transition: left .55s var(--ease-spring), width .55s var(--ease-spring), top .55s var(--ease-spring); }
 .select { padding: 10px 40px 10px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); }
-.toolbar[hidden] { display: none; }
+.toolbar[hidden], .listing[hidden] { display: none; }
 /* store and favorites: the grid/stack switch always sits at the far left, also when this group drops to its own line */
 .toolbar__side { display: flex; gap: 10px; align-items: center; }
 .toolbar__side .view-toggle { margin-inline-start: auto; }
@@ -906,7 +900,6 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
   .steps, .features, .form, .assure { grid-template-columns: 1fr; }
   .quote { flex-basis: 100%; }
-  .pills { border-radius: 26px; }
   .hero__meta { gap: 20px; }
   .hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .hero__cta .btn { justify-content: center; padding-inline: 10px; white-space: nowrap; }
@@ -1018,9 +1011,6 @@ input:checked + .switch::after { transform: translateX(-20px); }
 /* store page on phones: two products per row */
 @media (max-width: 599px) {
   #grid:not(.is-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
-  /* every section stays in sight: two full rows instead of one row that runs off the side */
-  .toolbar .pills { width: 100%; border-radius: 26px; }
-  .toolbar .pills button { flex: 1 1 auto; min-width: min(22%, 78px); padding: 8px 10px; white-space: nowrap; }
 }
 
 /* ---------- Drop-down list (drawn by dropdowns() over select.select) ---------- */
@@ -1045,7 +1035,6 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .dd__btn { min-width: 0; gap: 8px; padding-inline: 14px; font-size: .86rem; }
   #grid .price { flex-wrap: wrap; gap: 2px 6px; white-space: nowrap; }
 }
-@media (max-width: 345px) { .toolbar .pills button { min-width: 0; } }
 
 /* ---------- Footer on tablets: no empty side ---------- */
 @media (min-width: 740px) and (max-width: 1080px) {
