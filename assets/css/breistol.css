@@ -1157,7 +1157,7 @@ input:checked + .switch::after { transform: translateX(-20px); }
 main { overflow-x: clip; } /* parts that slide in never widen the page */
 
 /* ---------- Cart page: everything in the product card a step larger ---------- */
-@media (min-width: 641px) {
+@media (min-width: 600px) { /* tablets and computers only: phones keep their size */
   .cart-item { --pic: 220px; --ts: 1.5rem; padding: 24px; column-gap: 20px; }
   .cart-item__img { min-height: 176px; }
   .cart-item h3 { font-size: 1.35rem; margin-bottom: 6px; }
@@ -1166,12 +1166,3 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .cart-item .qty { min-width: 108px; } .cart-item .qty button { flex-basis: 38px; width: 38px; height: 38px; font-size: 1.2rem; } .cart-item .qty input { font-size: 1.1rem; }
   .cart-item .remove { width: 44px; height: 44px; } .cart-item .remove svg { width: 24px; height: 24px; }
 }
-@media (max-width: 640px) { /* phones: tighter gaps leave the room for larger parts */
-  .cart-item { --pic: 138px; --ts: 1.25rem; padding: 12px; column-gap: 12px; }
-  .cart-item__img { min-height: 160px; } .cart-item__foot { gap: 14px; }
-  .cart-item h3 { font-size: 1.22rem; }
-  .cart-item .meta { font-size: .86rem; } .cart-item small { font-size: .92rem; }
-  .cart-item .qty { min-width: 84px; } .cart-item .qty button { flex-basis: 30px; width: 30px; height: 32px; font-size: 1.1rem; } .cart-item .qty input { font-size: 1rem; }
-  .cart-item .remove svg { width: 22px; height: 22px; }
-}
-@media (max-width: 359px) { .cart-item { --pic: 106px; --ts: 1.1rem; } .cart-item__foot { gap: 10px; } .cart-item .qty { min-width: 72px; } .cart-item .qty button { flex-basis: 26px; width: 26px; } }
