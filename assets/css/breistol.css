@@ -1134,21 +1134,23 @@ input:checked + .switch::after { transform: translateX(-20px); }
 .cart-item, .drawer .mini { grid-template-columns: var(--pic) 1fr auto; grid-template-areas: "img info trash" "qty total total"; column-gap: 16px; row-gap: 10px; align-items: start; }
 .cart-item { --pic: 116px; max-height: 420px; }
 .drawer .mini { --pic: 104px; padding: 16px 0; grid-template-areas: "img info trash" "img foot foot"; grid-template-rows: 1fr auto; }
-.mini__foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mini__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } /* a very long price moves under the counter instead of squeezing it */
+.mini__foot .mini__total { flex: none; margin-inline-start: auto; }
+.mini__foot .qty { margin-inline: auto; }
 .cart-item__img, .drawer .mini > img { grid-area: img; }
 .cart-item__info, .drawer .mini__info { grid-area: info; min-width: 0; }
 .cart-item .remove, .drawer .mini .remove { grid-area: trash; margin-block-start: -8px; margin-inline-end: -10px; }
-.cart-item .qty { grid-area: qty; width: var(--pic); }
-.drawer .mini .qty { width: 78px; margin-inline: auto; overflow: visible; }
+.cart-item .qty { grid-area: qty; min-width: var(--pic); width: max-content; }
+.drawer .mini .qty { flex: none; min-width: 78px; width: max-content; margin-inline: auto; overflow: visible; }
 .cart-item .qty button, .drawer .mini .qty button { flex: 0 0 34px; width: 34px; height: 36px; }
 .drawer .mini .qty button { flex-basis: 28px; width: 28px; height: 28px; font-size: 1rem; border-radius: 50%; position: relative; }
 .drawer .mini .qty button::after { content: ""; position: absolute; inset: -9px -4px; } /* small to look at, easy to tap */
 .drawer .mini .qty input { font-size: .88rem; }
-.cart-item .qty input, .drawer .mini .qty input { flex: 1; width: 0; min-width: 0; padding: 0; }
+.cart-item .qty input, .drawer .mini .qty input { flex: 1 0 auto; width: calc(var(--n, 1) * 1ch + 6px); padding: 0; } /* as wide as its number, so it is never cut */
 .cart-item__total, .mini__total { grid-area: total; justify-self: end; align-self: center; }
 .cart-item__img img { display: block; width: 100%; height: 130px; }
 .drawer .mini > img { width: 100%; height: 100%; min-height: 132px; }
 .mini__total { color: var(--maroon); font-size: 1.1rem; }
 @media (max-width: 640px) { .cart-item { --pic: 104px; column-gap: 14px; } .cart-item__img img { height: 116px; } }
 @media (min-width: 390px) { .mini__total { min-width: 78px; text-align: end; } } /* counters line up from item to item */
-@media (max-width: 359px) { .drawer .mini { --pic: 84px; column-gap: 12px; } .drawer .mini .qty { width: 68px; } .drawer .mini .qty button { flex-basis: 24px; width: 24px; } .mini__total { font-size: 1rem; } }
+@media (max-width: 359px) { .drawer .mini { --pic: 84px; column-gap: 12px; } .drawer .mini .qty { min-width: 68px; } .drawer .mini .qty button { flex-basis: 24px; width: 24px; } .mini__total { font-size: 1rem; } }

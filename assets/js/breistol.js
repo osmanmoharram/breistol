@@ -171,7 +171,7 @@
         <img src="${x.img}" alt="">
         <div class="mini__info"><b>${x.name}</b><small class="muted">${x.tier} حبة · ${x.finishName}</small></div>
         <button class="remove" data-drawer-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button>
-        <div class="mini__foot"><div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div><span class="mini__total num">${money(x.total * x.packs)}</span></div>
+        <div class="mini__foot"><div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div><span class="mini__total num">${money(x.total * x.packs)}</span></div>
       </div>`).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
   }
@@ -179,7 +179,7 @@
     const row = btn.closest('.mini'), x = Cart.items().find((y) => y.key === row.dataset.key); if (!x || leaving) return;
     const packs = Math.max(1, x.packs + +btn.dataset.d); if (packs === x.packs) return;
     counting = true; Cart.setPacks(x.key, packs); counting = false; // only this row's numbers change, the list stays put
-    $('input', row).value = packs; $('.mini__total', row).innerHTML = `<span class="roll">${money(x.total * packs)}</span>`;
+    const n = $('input', row); n.value = packs; n.style.setProperty('--n', String(packs).length); $('.mini__total', row).innerHTML = `<span class="roll">${money(x.total * packs)}</span>`;
   }
   function drawerRemove(btn) {
     const row = btn.closest('.mini'); if (!row || row.classList.contains('is-removing')) return;
