@@ -623,7 +623,6 @@ p { margin: 0 0 1em; }
 .pills button.is-active { color: var(--cream); }
 .pills__ink { position: absolute; top: 5px; height: calc(100% - 10px); border-radius: 99px; background: var(--maroon); transition: left .55s var(--ease-spring), width .55s var(--ease-spring), top .55s var(--ease-spring); }
 .select { padding: 10px 40px 10px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); }
-.toolbar--end { justify-content: flex-end; }
 .toolbar[hidden] { display: none; }
 #wgrid { transition: opacity .25s; }
 .view-toggle { display: flex; gap: 4px; }

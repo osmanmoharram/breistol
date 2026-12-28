@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261230t">
-  <script src="assets/js/data.js?v=20261230t" defer></script>
-  <script src="assets/js/breistol.js?v=20261230t" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261230u">
+  <script src="assets/js/data.js?v=20261230u" defer></script>
+  <script src="assets/js/breistol.js?v=20261230u" defer></script>
 </head>
 <body data-page="wishlist">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -82,13 +82,23 @@
 </section>
 <section class="section" style="padding-top:60px">
   <div class="container">
-    <div class="toolbar toolbar--end" id="wbar">
-      <div class="view-toggle">
+    <div class="toolbar" id="wbar">
+      <div class="pills" id="wpills"><span class="pills__ink"></span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <select class="select" id="wsort" aria-label="ترتيب">
+          <option value="new">الأحدث إضافة</option>
+          <option value="low">السعر: من الأقل</option>
+          <option value="high">السعر: من الأعلى</option>
+          <option value="rate">الأعلى تقييمًا</option>
+        </select>
+        <div class="view-toggle">
         <button class="is-active" data-view="grid" aria-label="عرض شبكي"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
         <button data-view="list" aria-label="عرض قائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="2"/><rect x="3" y="10" width="18" height="4" rx="2"/><rect x="3" y="16" width="18" height="4" rx="2"/></svg></button>
       </div>
+      </div>
     </div>
     <div class="grid" id="wgrid"></div>
+    <div class="empty" id="wnone" hidden><div class="empty__box"></div><h3 id="wnone-t"></h3><p>اختر قسمًا آخر أو اعرض كل المفضلة.</p><button class="btn btn--sm" id="wall">عرض كل المفضلة</button></div>
     <div class="empty" id="wempty" hidden>
       <div class="empty__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg></div>
       <h3>لا توجد منتجات في المفضلة بعد</h3><p>اضغط على ♡ في أي منتج لحفظه هنا.</p><a href="category.html" class="btn">تصفح المنتجات</a>
@@ -97,18 +107,39 @@
 </section>
 <script>
 document.addEventListener('breistol:ready', () => {
-  const { D, $, $$, card, reveal, Wish } = Breistol;
+  const { D, $, $$, card, reveal, ink, I, Wish } = Breistol;
   if (!Wish.all().length && !BreistolSS.get('b-wseed')) { BreistolSS.set('b-wseed', 1); ['custom-box', 'fabric-label', 'cubcake-box'].forEach((id) => Wish.toggle(id)); }
+  const state = { cat: 'all', sort: 'new' }, pills = $('#wpills'), grid = $('#wgrid');
+  pills.insertAdjacentHTML('beforeend', `<button data-cat="all">الكل</button>` + D.categories.map((c) => `<button data-cat="${c.id}">${c.name}</button>`).join(''));
+  $('#wnone .empty__box').innerHTML = I.box;
+  const slide = () => ink(pills, $('.pills__ink', pills), 'button.is-active');
+  const sorts = { new: null, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, rate: (a, b) => b.rating - a.rating };
   function render() {
-    const list = Wish.all().map(D.byId).filter(Boolean);
-    $('#wgrid').innerHTML = list.map(card).join('');
-    $('#wempty').hidden = list.length > 0;
-    $('#wbar').hidden = !list.length;
-    $('#w-sub').textContent = list.length ? `${list.length} منتج محفوظ` : '';
-    reveal($('#wgrid'));
+    const all = Wish.all().map(D.byId).filter(Boolean).reverse(); // last added first
+    const list = all.filter((p) => state.cat === 'all' || p.cat === state.cat);
+    if (sorts[state.sort]) list.sort(sorts[state.sort]);
+    grid.innerHTML = list.map(card).join('');
+    $('#wempty').hidden = all.length > 0;
+    $('#wbar').hidden = !all.length;
+    $('#wnone').hidden = !all.length || list.length > 0;
+    if (state.cat !== 'all') $('#wnone-t').textContent = `لا توجد منتجات من قسم ${D.catById(state.cat).name} في مفضلتك`;
+    $('#w-sub').textContent = all.length ? `${all.length} منتج محفوظ` : '';
+    $$('button', pills).forEach((b) => b.classList.toggle('is-active', b.dataset.cat === state.cat));
+    slide();
+    reveal(grid);
   }
+  const change = (next) => {
+    Object.assign(state, next);
+    $$('.pcard', grid).forEach((c, i) => { c.style.transitionDelay = i * 25 + 'ms'; c.classList.add('is-out'); });
+    setTimeout(render, grid.children.length ? 380 : 0);
+  };
+  pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.cat !== state.cat) change({ cat: b.dataset.cat }); });
+  $('#wall').addEventListener('click', () => change({ cat: 'all' }));
+  $('#wsort').addEventListener('change', (e) => change({ sort: e.target.value }));
+  addEventListener('resize', slide);
+  document.fonts && document.fonts.ready.then(slide);
   document.addEventListener('wish:change', () => {
-    $$('#wgrid .pcard').forEach((c) => { if (!Wish.has(c.dataset.id)) { c.classList.add('is-out'); setTimeout(render, 450); } });
+    $$('.pcard', grid).forEach((c) => { if (!Wish.has(c.dataset.id)) { c.classList.add('is-out'); setTimeout(render, 450); } });
   });
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => {
     $$('[data-view]').forEach((x) => x.classList.toggle('is-active', x === b));
