@@ -1288,6 +1288,11 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 @media (min-width: 1180px) { .footer__big { margin-top: -211px; } }
 @media (min-width: 1280px) { .newsletter { margin-top: 88px; } .footer__big { margin-top: -223px; } }
 @media (min-width: 740px) { [dir="ltr"] .footer__big { margin-top: 32px; } }
+/* small tablets (Galaxy Tab S9 upright): the social buttons stay with the email and payment logos */
+@media (min-width: 600px) and (max-width: 739px) {
+  .footer__grid > :first-child > p { grid-row: 2 / 4; }
+  .footer__grid > :first-child > .socials { grid-column: 2; grid-row: 3; margin-top: 32px; }
+}
 /* the buy bar on phones: name and price on one line each, in both languages */
 @media (max-width: 599px) {
   .sticky-buy .container { gap: 12px; }
