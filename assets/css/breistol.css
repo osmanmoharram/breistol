@@ -1072,7 +1072,10 @@ input:checked + .switch::after { transform: translateX(-20px); }
 }
 
 /* ---------- Official Saudi riyal symbol: left of the number, takes the text's colour and size ---------- */
-.sar { white-space: nowrap; unicode-bidi: isolate; }
+/* every price in the store uses the number font of the cart sidebar */
+.sar { white-space: nowrap; unicode-bidi: isolate; font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.pcard .price .sar, .cart-item small .sar, #p-unit .sar { font-family: inherit; font-variant-numeric: inherit; } /* prices per piece (للحبة) keep their own font */
+.pdp__price .total .sar, .cart-item__total .sar, #f-price-v .sar, .summary__row.total .sar { font-weight: 700; }
 .sar i { display: inline-block; width: .74em; height: .83em; margin-right: .24em; vertical-align: -.07em; background: currentColor; -webkit-mask: url(../img/riyal.svg) center / contain no-repeat; mask: url(../img/riyal.svg) center / contain no-repeat; }
 .sar__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
