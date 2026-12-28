@@ -413,6 +413,18 @@
   }
   window.BreistolInk = ink;
 
+  /* ---------- category bar: a line icon before each name ---------- */
+  const CAT_ICONS = {
+    all: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+    bags: '<path d="M5.5 8.5h13l1 12h-15l1-12z"/><path d="M9 11.5V7a3 3 0 0 1 6 0v4.5"/>',
+    boxes: '<path d="m12 3 8 4.3v9.4L12 21l-8-4.3V7.3L12 3z"/><path d="m4 7.3 8 4.4 8-4.4M12 11.7V21"/>',
+    paper: '<path d="M7 4h11.5v13"/><path d="M7 4a2.5 2.5 0 0 0-2.5 2.5V17"/><path d="M4.5 17a3 3 0 0 0 3 3h11a3 3 0 0 1-3-3h-11z"/><path d="M9 8.5h6M9 12h6"/>',
+    print: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V14l-6 6H6.5A2.5 2.5 0 0 1 4 17.5v-11z"/><path d="M20 14h-3.5a2.5 2.5 0 0 0-2.5 2.5V20"/>',
+    labels: '<path d="M12.5 4H20v7.5l-8.6 8.6a1.6 1.6 0 0 1-2.3 0l-5.2-5.2a1.6 1.6 0 0 1 0-2.3L12.5 4z"/><circle cx="16" cy="8" r="1.4"/>'
+  };
+  const catIcon = (id) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICONS[id] || ''}</svg>`;
+  const catPills = () => [{ id: 'all', name: 'الكل' }, ...D.categories].map((c) => `<button data-cat="${c.id}">${catIcon(c.id)}${c.name}</button>`).join('');
+
   /* ---------- confetti ---------- */
   window.BreistolConfetti = function (n = 120) {
     if (reduce) return;
@@ -426,7 +438,7 @@
   };
 
   /* ---------- init ---------- */
-  window.Breistol = { $, $$, money, quote, card, reveal, ink, Cart, Wish, I, D };
+  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
     transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();

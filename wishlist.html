@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231b">
-  <script src="assets/js/data.js?v=20261231b" defer></script>
-  <script src="assets/js/breistol.js?v=20261231b" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231e">
+  <script src="assets/js/data.js?v=20261231e" defer></script>
+  <script src="assets/js/breistol.js?v=20261231e" defer></script>
 </head>
 <body data-page="wishlist">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -107,10 +107,10 @@
 </section>
 <script>
 document.addEventListener('breistol:ready', () => {
-  const { D, $, $$, card, reveal, ink, I, Wish } = Breistol;
+  const { D, $, $$, card, reveal, ink, catPills, I, Wish } = Breistol;
   if (!Wish.all().length && !BreistolSS.get('b-wseed')) { BreistolSS.set('b-wseed', 1); ['custom-box', 'fabric-label', 'cubcake-box'].forEach((id) => Wish.toggle(id)); }
   const state = { cat: 'all', sort: 'new' }, pills = $('#wpills'), grid = $('#wgrid');
-  pills.insertAdjacentHTML('beforeend', `<button data-cat="all">الكل</button>` + D.categories.map((c) => `<button data-cat="${c.id}">${c.name}</button>`).join(''));
+  pills.insertAdjacentHTML('beforeend', catPills());
   $('#wnone .empty__box').innerHTML = I.box;
   const slide = () => ink(pills, $('.pills__ink', pills), 'button.is-active');
   const sorts = { new: null, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, rate: (a, b) => b.rating - a.rating };
