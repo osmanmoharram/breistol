@@ -789,7 +789,7 @@ input:checked + .switch::after { transform: translateX(-20px); }
 .side-nav svg { width: 20px; height: 20px; }
 .panel { display: none; }
 /* title of a section in the profile page; reuse for any new section */
-.panel__title { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: .82rem; /* a step below the order number in the cards */ }
+.panel__title { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: .82rem; color: var(--maroon); /* a step below the order number in the cards */ }
 .panel__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .panel.is-active { display: block; animation: fade-up .6s var(--ease-out); }
 .order { padding: 24px; border-radius: var(--radius-l); border: 1px solid var(--line); margin-bottom: 16px; background: var(--paper); transition: box-shadow .4s, transform .5s var(--ease-out); }
