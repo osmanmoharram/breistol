@@ -169,9 +169,10 @@
     body.innerHTML = items.length ? items.map((x, i) => `
       <div class="mini" style="--i:${i}" data-key="${x.key}">
         <img src="${x.img}" alt="">
-        <div class="mini__info"><b>${x.name}</b><small class="muted">${x.tier} حبة · ${x.finishName}</small></div>
+        <div><b>${x.name}</b><small class="muted">${x.tier} حبة · ${x.finishName}</small></div>
         <button class="remove" data-drawer-remove aria-label="حذف ${x.name} من السلة">${I.trash}</button>
-        <div class="mini__foot"><div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div><span class="mini__total num">${money(x.total * x.packs)}</span></div>
+        <div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div>
+        <span class="mini__total num">${money(x.total * x.packs)}</span>
       </div>`).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
   }
