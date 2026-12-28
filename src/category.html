@@ -66,13 +66,13 @@
 
 <script>
 document.addEventListener('breistol:ready', () => {
-  const { D, $, $$, card, reveal, catIcon, money, I, find } = Breistol;
+  const { D, $, $$, card, reveal, money, I, find } = Breistol;
   const params = new URLSearchParams(location.search);
   let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
 
   if (state.cat !== 'all') document.querySelector(`.nav a[data-nav="${state.cat}"]`)?.classList.add('is-active');
 
-  $('#f-cats').innerHTML = [{ id: 'all', name: 'الكل' }, ...D.categories].map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}">${catIcon(c.id)} ${c.name} <em>${D.products.filter((p) => c.id === 'all' || p.cat === c.id).length}</em></label>`).join('');
+  $('#f-cats').innerHTML = [{ id: 'all', name: 'الكل' }, ...D.categories].map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}">${c.name} <em>${D.products.filter((p) => c.id === 'all' || p.cat === c.id).length}</em></label>`).join('');
   $('#no-results .empty__box').innerHTML = I.box;
 
   // banner picture: a slow carousel of the photos that fit the chosen category

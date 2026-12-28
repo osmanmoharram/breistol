@@ -638,7 +638,6 @@ p { margin: 0 0 1em; }
 .toolbar__side .view-toggle { margin-inline-start: auto; }
 @media (max-width: 1023px) { .toolbar__side { width: 100%; } }
 .toolbar__side--store { width: 100%; }
-#f-cats .check svg { width: 18px; height: 18px; flex: none; color: var(--maroon); }
 #f-cats .check { transition: color .3s; }
 #f-cats .check:has(:checked) { color: var(--maroon); font-weight: 600; }
 #result-count b { color: var(--maroon); font-weight: 600; }
