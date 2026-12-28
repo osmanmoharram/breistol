@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css">
-  <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/breistol.js" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261229l">
+  <script src="assets/js/data.js?v=20261229l" defer></script>
+  <script src="assets/js/breistol.js?v=20261229l" defer></script>
 </head>
 <body data-page="home">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -27,7 +27,7 @@
 </div>
 <header class="header">
   <div class="container header__in">
-    <button class="icon-btn menu-toggle" data-open-menu aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
+    <button class="icon-btn menu-toggle" data-open-menu aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 12h10M4 17h16"/></svg></button>
     <a href="index.html" class="logo" aria-label="بريستول — الرئيسية">
       <span class="logo__disc"><i></i></span>
       <span><span class="logo__ar">بريستول</span><br><span class="logo__en en">Breistol</span></span>
@@ -78,7 +78,7 @@
   <div class="container hero__grid">
     <div>
       <span class="eyebrow" data-reveal="fade">مطبعة تغليف فاخر · السعودية</span>
-      <h1 data-split>تغليفٌ يحمل <span class="accent">هويتك</span><br>من أول لمسة</h1>
+      <h1 data-split>تغليفٌ يحمل <span class="accent">هويتك</span><br>من أول نظرة</h1>
       <p class="hero__lead" data-reveal="up" style="--d:500">أكياس، علب، ورق تغليف، بطاقات وليبلات مطبوعة بشعارك. اختر المنتج، ارفع شعارك، ونحن نتولى الباقي.</p>
       <div class="hero__cta" data-reveal="up" style="--d:650">
         <a href="category.html" class="btn" data-magnetic>تسوّق المنتجات <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -88,35 +88,40 @@
       <div class="hero__meta" data-reveal="up" style="--d:800">
         <div><b data-count="1200" data-suffix="+">0</b><span>علامة تجارية وثقت بنا</span></div>
         <div><b data-count="13">0</b><span>منتج قابل للتخصيص</span></div>
-        <div><b data-count="100">0</b><span>أقل كمية للطلب</span></div>
+        <div><b data-count="5">0</b><span>أقسام تغليف</span></div>
       </div>
-      <small class="muted" style="display:block;margin-top:10px;font-size:.8rem">أرقام تجريبية للتصميم</small>
     </div>
 
-    <div class="stage" data-stage>
-      <div class="stage__layer" data-depth="-18" style="inset:0">
-        <figure class="polaroid polaroid--1"><img src="assets/img/custom-box-2.jpg" alt="علبة مخصصة خضراء"><figcaption>علب مخصصة</figcaption></figure>
-        <figure class="polaroid polaroid--2"><img src="assets/img/box-with-bag-3.jpg" alt="علبة مع كيس"><figcaption>علبة + كيس</figcaption></figure>
-        <figure class="polaroid polaroid--3"><img src="assets/img/custom-bag-8.jpg" alt="كيس مطبوع"><figcaption>أكياس مطبوعة</figcaption></figure>
-      </div>
-      <div class="stage__layer" data-depth="30" style="inset:0;pointer-events:none">
-        <div class="gift-shadow"></div>
-        <div class="gift" aria-hidden="true">
-          <div class="gift__body">
-            <i class="gift__face gift__face--front"></i><i class="gift__face gift__face--back"></i>
-            <i class="gift__face gift__face--right"></i><i class="gift__face gift__face--left"></i>
-            <i class="gift__face gift__face--bottom"></i>
-            <div class="gift__lid"><i class="gift__face gift__face--top"></i><span class="gift__bow"></span></div>
-          </div>
-        </div>
-        <div class="sticker" style="top:2%;left:10%">
-          <svg viewBox="0 0 118 118"><defs><path id="c" d="M59 59 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text><textPath href="#c">BREISTOL · PRINT · WRAP · GIFT · </textPath></text></svg>
-          <span>ذهبي<br>لامع</span>
-        </div>
-      </div>
+    <div class="features features--hero" data-reveal="up" style="--d:500">
+      <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/></svg></div><h3>معاينة قبل الطباعة</h3><p>نرسل لك بروفة رقمية لاعتمادها.</p></div>
+      <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>شحن لكل المدن</h3><p>توصيل لجميع مناطق المملكة.</p></div>
+      <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg></div><h3>خامات فاخرة</h3><p>ورق مقوى، ساتان، وطباعة ذهبي وفضي.</p></div>
+      <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>دفع آمن ومرن</h3><p>مدى، Apple Pay، وتقسيط عبر تابي.</p></div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><i></i>مرّر</div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS (kraft) ============ -->
+<section class="section section--best kraft kraft--drift">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-reveal="fade" style="color:var(--maroon-deep)">الأكثر طلبًا</span><h2 class="title" data-split>منتجات يحبها <em>عملاؤنا</em></h2></div>
+      <a href="category.html" class="btn btn--ghost btn--sm" data-reveal="up" data-magnetic>عرض كل المنتجات</a>
+    </div>
+    <div class="grid grid--small" id="featured"></div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-reveal="fade">الأقسام</span><h2 class="title" data-split>كل ما يحتاجه <em>تغليفك</em></h2></div>
+      <p data-reveal="up">من الكيس الذي يحمله عميلك، إلى الليبل المخيط داخل القطعة. كل تفصيلة تحمل هوية متجرك.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
 </section>
 
 <!-- ============ RIBBONS ============ -->
@@ -130,28 +135,6 @@
     <div aria-hidden="true"><span class="en">Custom Packaging</span><span>✦</span><span class="en">Gold Foil</span><span>✦</span><span class="en">Made for Brands</span><span>✦</span><span class="en">Custom Packaging</span><span>✦</span><span class="en">Gold Foil</span><span>✦</span><span class="en">Made for Brands</span><span>✦</span></div>
   </div></div>
 </div>
-
-<!-- ============ CATEGORIES ============ -->
-<section class="section">
-  <div class="container">
-    <div class="sec-head">
-      <div><span class="eyebrow" data-reveal="fade">الأقسام</span><h2 class="title" data-split>كل ما يحتاجه <em>تغليفك</em></h2></div>
-      <p data-reveal="up">من الكيس الذي يحمله عميلك، إلى الليبل المخيط داخل القطعة. كل تفصيلة تحمل اسمك.</p>
-    </div>
-    <div class="cats" id="cats"></div>
-  </div>
-</section>
-
-<!-- ============ FEATURED PRODUCTS (kraft) ============ -->
-<section class="section kraft kraft--drift">
-  <div class="container">
-    <div class="sec-head">
-      <div><span class="eyebrow" data-reveal="fade" style="color:var(--maroon-deep)">الأكثر طلبًا</span><h2 class="title" data-split>منتجات يحبها <em>عملاؤنا</em></h2></div>
-      <a href="category.html" class="btn btn--light" data-reveal="up" data-magnetic>عرض كل المنتجات</a>
-    </div>
-    <div class="grid" id="featured"></div>
-  </div>
-</section>
 
 <!-- ============ PROCESS ============ -->
 <section class="section process" data-scroll-progress>
@@ -179,7 +162,7 @@
   <div class="showcase" data-reveal="unwrap">
     <div class="showcase__bg" data-parallax="120"><img src="assets/img/custom-box-3.jpg" alt="علبة درج خضراء مطبوعة"></div>
     <div class="showcase__body">
-      <span class="eyebrow" style="color:var(--gold)">تجربة فتح لا تُنسى</span>
+      <span class="eyebrow" style="color:var(--beige)">تجربة فتح لا تُنسى</span>
       <h2 data-split>علبة درج بلون هويتك</h2>
       <p>ورق مقوى فاخر، طباعة فضية أو ذهبية، وشريط سحب أنيق. صُممت لتُصوَّر وتُشارك.</p>
       <div class="chips"><span>مقاسات حسب الطلب</span><span>ذهبي · فضي</span><span>ورق زبدة داخلي</span><span>كيس مطابق</span></div>
@@ -208,16 +191,6 @@
   </div>
 </section>
 
-<!-- ============ FEATURES ============ -->
-<section class="container">
-  <div class="features" data-reveal="up">
-    <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/></svg></div><h3>معاينة قبل الطباعة</h3><p>نرسل لك بروفة رقمية لاعتمادها.</p></div>
-    <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>شحن لكل المدن</h3><p>توصيل لجميع مناطق المملكة.</p></div>
-    <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg></div><h3>خامات فاخرة</h3><p>ورق مقوى، ساتان، وطباعة ذهبي وفضي.</p></div>
-    <div class="feature"><div class="feature__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>دفع آمن ومرن</h3><p>مدى، Apple Pay، وتقسيط عبر تابي.</p></div>
-  </div>
-</section>
-
 <!-- ============ TESTIMONIALS (sample text — Salla reviews replace this) ============ -->
 <section class="section">
   <div class="container">
@@ -225,7 +198,6 @@
       <div><span class="eyebrow" data-reveal="fade">آراء العملاء</span><h2 class="title" data-split>قالوا عن <em>بريستول</em></h2></div>
       <div class="quotes__nav" data-reveal="up"><button data-q="prev" aria-label="السابق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><button data-q="next" aria-label="التالي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button></div>
     </div>
-    <p class="muted" style="font-size:.85rem;margin:-30px 0 24px">نصوص تجريبية للتصميم فقط، تُستبدل بتقييمات العملاء الحقيقية من سلة.</p>
     <div class="quotes" data-reveal="up">
       <div class="quotes__track">
         <blockquote class="quote"><span class="stars" style="--r:5">★★★★★</span><p>الأكياس وصلت بنفس جودة البروفة تمامًا، والطباعة الذهبية رائعة.</p><footer><span class="quote__av">ن</span><div><b>متجر عبايات</b><br><small class="muted">أكياس مطبوعة</small></div></footer></blockquote>
@@ -259,7 +231,7 @@ document.addEventListener('breistol:ready', () => {
       <span class="cat__go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
       <div class="cat__body"><span class="cat__count en">${c.en} · ${counts(c.id)}</span><h3>${c.name}</h3><p>${c.blurb}</p></div>
     </a>`).join('');
-  $('#featured').innerHTML = ['custom-bag', 'custom-box', 'cubcake-box', 'fabric-label', 'box-with-bag', 'rapping-paper', 'card', 'lether-label'].map((id, i) => card(D.byId(id), i)).join('');
+  $('#featured').innerHTML = ['custom-bag', 'custom-box', 'cubcake-box', 'fabric-label'].map((id, i) => card(D.byId(id), i)).join('');
 
   // testimonials slider
   const track = $('.quotes__track'); let qi = 0;
@@ -274,8 +246,9 @@ document.addEventListener('breistol:ready', () => {
   <div class="container footer__grid">
     <div>
       <a href="index.html" class="logo"><span class="logo__disc"><i></i></span><span><span class="logo__ar" style="color:var(--cream)">بريستول</span><br><span class="logo__en en" style="color:rgba(247,240,230,.6)">Breistol</span></span></a>
-      <p style="margin-top:18px;max-width:340px">نحوّل هوية علامتك إلى تغليف يُحكى عنه: أكياس، علب، ورق تغليف، بطاقات وليبلات مطبوعة بعناية.</p>
+      <p style="margin-top:24px;max-width:340px">نحوّل هوية علامتك إلى تغليف يُحكى عنه: أكياس، علب، ورق تغليف، بطاقات وليبلات مطبوعة بعناية.</p>
       <form class="newsletter" onsubmit="event.preventDefault();BreistolToast('شكرًا! سنرسل لك جديدنا')"><input type="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني"><button class="btn btn--sm btn--light">اشترك</button></form>
+      <ul class="pay" aria-label="طرق الدفع"><li><img src="assets/img/pay/mada.svg" alt="مدى"></li><li><img src="assets/img/pay/visa.svg" alt="Visa"></li><li><img src="assets/img/pay/apple-pay.svg" alt="Apple Pay"></li><li><img src="assets/img/pay/stc-pay.svg" alt="STC Pay"></li><li><img src="assets/img/pay/tabby.svg" alt="Tabby تابي"></li></ul>
       <div class="socials">
         <a href="#" aria-label="انستقرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         <a href="#" aria-label="سناب شات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 0 5 2.2 5 5v3l2 1-2 1c-.5 2-2 3-2 3l2 2c-2 0-3 1-5 1s-3-1-5-1l2-2s-1.5-1-2-3l-2-1 2-1V8c0-2.8 2-5 5-5z"/></svg></a>
@@ -290,7 +263,6 @@ document.addEventListener('breistol:ready', () => {
   <div class="footer__big" aria-hidden="true"><i></i></div>
   <div class="container footer__bottom">
     <span>© <span data-year></span> بريستول. جميع الحقوق محفوظة.</span>
-    <div class="pay"><span>mada</span><span>VISA</span><span>Apple Pay</span><span>STC Pay</span><span>Tabby</span></div>
   </div>
 </footer>
 </body>

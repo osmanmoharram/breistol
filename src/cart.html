@@ -3,7 +3,7 @@
   <div class="container">
     <nav class="crumbs" data-reveal="fade"><a href="index.html">الرئيسية</a><span>السلة</span></nav>
     <h1 data-split>سلة التسوق</h1>
-    <p class="muted" id="cart-sub" data-reveal="up"></p>
+    <p class="muted" id="cart-sub"></p>
   </div>
 </section>
 
@@ -23,10 +23,10 @@
       <div class="summary__row" id="row-gift" hidden><span>تغليف هدية</span><span class="num">15.00 ر.س</span></div>
       <div class="summary__row" id="row-disc" hidden><span>الخصم</span><span class="num" id="s-disc"></span></div>
       <div class="summary__row"><span>الضريبة (15%) مشمولة</span><span class="num" id="s-vat"></span></div>
-      <form class="coupon" id="coupon"><input placeholder="كود الخصم (جرّب: BREISTOL10)" aria-label="كود الخصم"><button class="btn btn--sm">تطبيق</button></form>
+      <form class="coupon" id="coupon"><input placeholder="كود الخصم" aria-label="كود الخصم"><button class="btn btn--sm">تطبيق</button></form>
       <div class="summary__row total"><span>الإجمالي</span><b class="num" id="s-total"></b></div>
       <a href="thank-you.html" class="btn btn--block" id="checkout" style="margin-top:14px" data-magnetic>إتمام الطلب</a>
-      <div class="pay" style="justify-content:center;margin-top:16px;color:var(--maroon-deep)"><span style="background:rgba(255,255,255,.5)">mada</span><span style="background:rgba(255,255,255,.5)">VISA</span><span style="background:rgba(255,255,255,.5)">Apple Pay</span><span style="background:rgba(255,255,255,.5)">Tabby</span></div>
+      <ul class="pay" style="justify-content:center;margin-top:16px" aria-label="طرق الدفع"><li><img src="assets/img/pay/mada.svg" alt="مدى"></li><li><img src="assets/img/pay/visa.svg" alt="Visa"></li><li><img src="assets/img/pay/apple-pay.svg" alt="Apple Pay"></li><li><img src="assets/img/pay/tabby.svg" alt="Tabby تابي"></li></ul>
     </aside>
   </div>
 </section>

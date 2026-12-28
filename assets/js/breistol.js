@@ -237,7 +237,7 @@
     for (let i = 0; i < 8; i++) {
       const s = document.createElement('span');
       s.textContent = '♥';
-      Object.assign(s.style, { position: 'fixed', left: r.left + r.width / 2 + 'px', top: r.top + r.height / 2 + 'px', color: i % 2 ? '#5D2121' : '#C9A04B', fontSize: '12px', zIndex: 300, pointerEvents: 'none' });
+      Object.assign(s.style, { position: 'fixed', left: r.left + r.width / 2 + 'px', top: r.top + r.height / 2 + 'px', color: i % 2 ? '#5D2121' : '#DFCBA9', fontSize: '12px', zIndex: 300, pointerEvents: 'none' });
       document.body.appendChild(s);
       const ang = (i / 8) * Math.PI * 2, d = 30 + Math.random() * 20;
       s.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(${Math.cos(ang) * d - 6}px, ${Math.sin(ang) * d - 6}px) scale(1.2)`, opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }).finished.then(() => s.remove());
@@ -271,8 +271,8 @@
   let io;
   function reveal(root = document) {
     split();
-    if (!io) io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-    $$('[data-reveal]:not(.is-in), .split:not(.is-in), [data-observe]:not(.is-in)', root).forEach((el) => io.observe(el));
+    if (!io) io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); $$(':scope > [data-reveal="unwrap"]', en.target).forEach((c) => c.classList.add('is-in')); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    $$('[data-reveal]:not(.is-in), .split:not(.is-in), [data-observe]:not(.is-in)', root).forEach((el) => io.observe(el.dataset.reveal === 'unwrap' ? el.parentElement : el)); // a fully clipped element never counts as visible, so watch its parent
   }
   window.BreistolReveal = reveal;
 
@@ -288,7 +288,6 @@
       el.classList.add('is-tilting');
       el.style.setProperty('--ry', ((px - .5) * max * 2).toFixed(2) + 'deg');
       el.style.setProperty('--rx', ((.5 - py) * max * 2).toFixed(2) + 'deg');
-      el.style.setProperty('--gx', px * 100 + '%'); el.style.setProperty('--gy', py * 100 + '%');
       el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
     }, { passive: true });
   }
@@ -305,14 +304,30 @@
     });
   }
 
+  /* ---------- circle cursor ---------- */
+  const TEXT = 'input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea';
+  const LINK = 'a, button, summary, select, label, input, [role="button"], .upload, .stage-img';
+  function dot() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || !(CSS.supports('backdrop-filter', 'invert(1)') || CSS.supports('-webkit-backdrop-filter', 'invert(1)'))) return;
+    const el = document.createElement('div'); el.className = 'cursor-dot'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i></i>'; document.body.appendChild(el);
+    const over = (t) => { if (!t || !t.closest) return; el.classList.toggle('is-on', !t.closest(TEXT)); el.classList.toggle('is-link', !!t.closest(LINK)); };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      // the normal arrow is hidden only once the circle is in place, and the circle never lags behind the mouse
+      el.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; document.documentElement.classList.add('has-dot'); over(e.target);
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') el.classList.add('is-down'); else { el.classList.remove('is-on'); document.documentElement.classList.remove('has-dot'); } });
+    addEventListener('pointerup', () => el.classList.remove('is-down')); addEventListener('pointercancel', () => el.classList.remove('is-down')); addEventListener('dragend', () => el.classList.remove('is-down'));
+    document.documentElement.addEventListener('mouseleave', () => el.classList.remove('is-on'));
+  }
+
   /* ---------- parallax & scroll-linked ---------- */
   function scrollFx() {
-    const par = $$('[data-parallax]'), prog = $$('[data-scroll-progress]'), foot = $('.footer__big i'), stage = $('[data-stage]');
+    const par = $$('[data-parallax]'), prog = $$('[data-scroll-progress]'), stage = $('[data-stage]');
     const run = () => {
       const vh = innerHeight;
       par.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; const c = (r.top + r.height / 2 - vh / 2) / vh; el.style.setProperty('--py', (c * (+el.dataset.parallax || 60)).toFixed(1) + 'px'); });
       prog.forEach((el) => { const r = el.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height * .9))); el.style.setProperty('--p', p.toFixed(3)); });
-      if (foot) { const r = foot.parentElement.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (vh - r.top) / r.height)); foot.style.setProperty('--fy', (40 - p * 40) + '%'); }
     };
     if (!reduce) { addEventListener('scroll', () => requestAnimationFrame(run), { passive: true }); run(); }
     // hero stage: layers follow pointer
@@ -339,13 +354,14 @@
   function ink(group, inkEl, activeSel = '.is-active') {
     const a = $(activeSel, group); if (!a || !inkEl) return;
     inkEl.style.left = a.offsetLeft + 'px'; inkEl.style.width = a.offsetWidth + 'px'; inkEl.style.top = a.offsetTop + 'px';
+    if (inkEl.classList.contains('pills__ink')) inkEl.style.height = a.offsetHeight + 'px'; // the pills wrap onto two rows on phones
   }
   window.BreistolInk = ink;
 
   /* ---------- confetti ---------- */
   window.BreistolConfetti = function (n = 120) {
     if (reduce) return;
-    const colors = ['#5D2121', '#C9A04B', '#E9C6C2', '#C49A6C', '#4C6A55', '#fff'];
+    const colors = ['#5D2121', '#DFCBA9', '#8A3E3B', '#E7D7BD', '#F7F0E6', '#fff'];
     for (let i = 0; i < n; i++) {
       const c = document.createElement('i'); c.className = 'confetti';
       Object.assign(c.style, { left: Math.random() * 100 + 'vw', background: colors[i % colors.length], animationDuration: 2.5 + Math.random() * 2.5 + 's', animationDelay: Math.random() * .8 + 's', borderRadius: i % 3 ? '2px' : '50%' });
@@ -358,7 +374,7 @@
   window.Breistol = { $, $$, money, quote, card, reveal, ink, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
-    transitions(); header(); tilt(); magnetic(); counters(); updateBadges();
+    transitions(); header(); tilt(); magnetic(); dot(); counters(); updateBadges();
     document.dispatchEvent(new CustomEvent('breistol:ready'));
     reveal(); scrollFx();
     $$('[data-year]').forEach((y) => (y.textContent = new Date().getFullYear()));
