@@ -145,10 +145,10 @@ document.addEventListener('breistol:ready', () => {
       const t = $('#p-total'); t.innerHTML = `<span class="roll">${money(total)}</span>`;
       lastTotal = total;
     }
-    $('#p-unit').textContent = `${money(q.unit)} للحبة · ${cfg.tier * packs} حبة`;
+    $('#p-unit').innerHTML = `${money(q.unit)} للحبة · ${cfg.tier * packs} حبة`;
     const save = (q.base - q.total) * packs;
-    $('#p-save').textContent = `وفّرت ${money(save)}`; $('#p-save').classList.toggle('is-on', save > 0.01);
-    $('#s-total').textContent = `${money(total)} · ${cfg.tier * packs} حبة`;
+    $('#p-save').innerHTML = `وفّرت ${money(save)}`; $('#p-save').classList.toggle('is-on', save > 0.01);
+    $('#s-total').innerHTML = `${money(total)} · ${cfg.tier * packs} حبة`;
   }
   $$('.qty button').forEach((b) => b.addEventListener('click', () => { const i = $('#packs'); i.value = Math.max(1, (+i.value || 1) + +b.dataset.step); i.animate([{ transform: 'translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }); sync(); }));
   $('#packs').addEventListener('input', sync);

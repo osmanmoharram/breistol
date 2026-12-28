@@ -101,6 +101,7 @@ The pages carry no "sample" labels, so this list is the only record of what is m
 | Best sellers | custom-bag, custom-box, cubcake-box, fabric-label | `src/index.html`, featured section |
 | Delivery time | 7 to 10 working days | `src/product.html`, `src/about.html` |
 | Paper weight and other specs | 250 to 350 g | `src/product.html` |
+| Riyal symbol | Official symbol (`assets/img/riyal.svg`, the shape published by the Saudi Central Bank, taken from the Wikimedia Commons copy). It always goes to the left of the number with a space. Prices come from `money()` in `breistol.js`, which returns markup, or use the same `.sar` markup by hand | `assets/js/breistol.js`, `src/cart.html`, `src/account.html` |
 | Shipping | Free from 500 SAR, otherwise 35 SAR | `src/cart.html` |
 | Gift wrap | 15 SAR | `src/cart.html` |
 | Coupon | BREISTOL10 | `src/cart.html` |

@@ -20,7 +20,7 @@ document.addEventListener('breistol:ready', () => {
   const { $, money, Cart } = Breistol;
   const items = Cart.items();
   $('#rlist').innerHTML = items.map((x) => `<div class="mini" style="grid-template-columns:56px 1fr auto"><img src="${x.img}" alt="" style="width:56px;height:64px"><div><b>${x.name}</b><small class="muted">${x.tier} حبة × ${x.packs}</small></div><span class="num">${money(x.total * x.packs)}</span></div>`).join('') || '<p class="muted">—</p>';
-  $('#rtotal').textContent = money(Cart.subtotal());
+  $('#rtotal').innerHTML = money(Cart.subtotal());
   setTimeout(() => window.BreistolConfetti(160), 1400);
   // demo only: empty the cart after "checkout"
   setTimeout(() => Cart.save([]), 2500);

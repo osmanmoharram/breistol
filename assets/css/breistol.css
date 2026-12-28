@@ -1054,3 +1054,16 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .footer__grid > :first-child > .newsletter { grid-column: 2; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 2; grid-row: 2; margin-block: 28px 0; }
 }
+
+/* ---------- Official Saudi riyal symbol: left of the number, takes the text's colour and size ---------- */
+.sar { white-space: nowrap; unicode-bidi: isolate; }
+.sar i { display: inline-block; width: .74em; height: .83em; margin-right: .24em; vertical-align: -.07em; background: currentColor; -webkit-mask: url(../img/riyal.svg) center / contain no-repeat; mask: url(../img/riyal.svg) center / contain no-repeat; }
+.sar__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* order cards: the price leads, everything else steps back */
+.order__head > .num { font-size: 1.85rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.order__head > div > b { font-size: .95rem; font-weight: 600; }
+.order__head > .status { font-size: .74rem; padding: 4px 12px; }
+@media (max-width: 640px) {
+  .order__head > .num { font-size: 1.5rem; }
+}

@@ -10,7 +10,8 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  const money = (n) => `${(Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;
+  // returns markup (official riyal symbol, always left of the number), so write it with innerHTML
+  const money = (n) => `<span class="sar" dir="ltr"><i></i>${(Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<span class="sar__t"> ريال</span></span>`;
 
   /* ---------- icons ---------- */
   const I = {
@@ -167,7 +168,7 @@
         <span class="num">${money(x.total * x.packs)}</span>
       </div>`).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
-    if (sub) sub.textContent = money(Cart.subtotal());
+    if (sub) sub.innerHTML = money(Cart.subtotal());
   }
 
   /* ---------- fly to cart + toast ---------- */

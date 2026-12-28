@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261230k">
-  <script src="assets/js/data.js?v=20261230k" defer></script>
-  <script src="assets/js/breistol.js?v=20261230k" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261230l">
+  <script src="assets/js/data.js?v=20261230l" defer></script>
+  <script src="assets/js/breistol.js?v=20261230l" defer></script>
 </head>
 <body data-page="cart">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -90,10 +90,10 @@
         <small id="ship-msg"></small>
         <div class="ship-bar__track"><span class="ship-bar__fill"></span><span class="ship-bar__truck">🚚</span></div>
       </div>
-      <label class="gift-toggle"><input type="checkbox" id="gift" hidden><span class="switch"></span><span><b>غلّفها كهدية</b><br><small>بطاقة إهداء وشريط ساتان · 15 ر.س</small></span></label>
+      <label class="gift-toggle"><input type="checkbox" id="gift" hidden><span class="switch"></span><span><b>غلّفها كهدية</b><br><small>بطاقة إهداء وشريط ساتان · <span class="sar" dir="ltr"><i></i>15<span class="sar__t"> ريال</span></span></small></span></label>
       <div class="summary__row"><span>المجموع الفرعي</span><span class="num" id="s-sub"></span></div>
       <div class="summary__row"><span>الشحن</span><span class="num" id="s-ship"></span></div>
-      <div class="summary__row" id="row-gift" hidden><span>تغليف هدية</span><span class="num">15.00 ر.س</span></div>
+      <div class="summary__row" id="row-gift" hidden><span>تغليف هدية</span><span class="num"><span class="sar" dir="ltr"><i></i>15.00<span class="sar__t"> ريال</span></span></span></div>
       <div class="summary__row" id="row-disc" hidden><span>الخصم</span><span class="num" id="s-disc"></span></div>
       <div class="summary__row"><span>الضريبة (15%) مشمولة</span><span class="num" id="s-vat"></span></div>
       <form class="coupon" id="coupon"><input placeholder="كود الخصم" aria-label="كود الخصم"><button class="btn btn--sm">تطبيق</button></form>
@@ -147,11 +147,11 @@ document.addEventListener('breistol:ready', () => {
     const gift = $('#gift').checked ? 15 : 0;
     const disc = sub * discount;
     const total = Math.max(0, sub + ship + gift - disc);
-    $('#s-sub').textContent = money(sub);
-    $('#s-ship').textContent = ship ? money(ship) : 'مجاني ✦';
+    $('#s-sub').innerHTML = money(sub);
+    $('#s-ship').innerHTML = ship ? money(ship) : 'مجاني ✦';
     $('#row-gift').hidden = !gift;
-    $('#row-disc').hidden = !disc; $('#s-disc').textContent = '− ' + money(disc);
-    $('#s-vat').textContent = money(total - total / 1.15);
+    $('#row-disc').hidden = !disc; $('#s-disc').innerHTML = '− ' + money(disc);
+    $('#s-vat').innerHTML = money(total - total / 1.15);
     const t = $('#s-total'); t.innerHTML = `<span class="roll">${money(total)}</span>`;
     const pct = Math.min(100, sub / FREE * 100);
     const s = $('#summary'); s.style.setProperty('--w', pct + '%');

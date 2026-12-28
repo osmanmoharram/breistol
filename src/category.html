@@ -133,7 +133,7 @@ document.addEventListener('breistol:ready', () => {
 
   pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.cat = b.dataset.cat; state.q = ''; history.replaceState(null, '', state.cat === 'all' ? 'category.html' : `?cat=${state.cat}`); head(); render(); });
   $('#f-cats').addEventListener('change', (e) => { state.cat = e.target.value; head(); render(); });
-  const pr = $('#f-price'); const pv = () => ($('#f-price-v').textContent = money(+pr.value));
+  const pr = $('#f-price'); const pv = () => ($('#f-price-v').innerHTML = money(+pr.value));
   pr.addEventListener('input', () => { state.max = +pr.value; pv(); clearTimeout(pr.t); pr.t = setTimeout(render, 220); }); pv();
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => { $$('[data-view]').forEach((x) => x.classList.toggle('is-active', x === b)); const g = $('#grid'); g.style.opacity = 0; setTimeout(() => { g.classList.toggle('is-list', b.dataset.view === 'list'); g.style.opacity = 1; }, 250); }));
