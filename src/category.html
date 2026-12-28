@@ -139,7 +139,21 @@ document.addEventListener('breistol:ready', () => {
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => { $$('[data-view]').forEach((x) => x.classList.toggle('is-active', x === b)); const g = $('#grid'); g.style.opacity = 0; setTimeout(() => { g.classList.toggle('is-list', b.dataset.view === 'list'); g.style.opacity = 1; }, 250); }));
   $('#grid').style.transition = 'opacity .25s';
   const fb = $('#filters-btn'); if (innerWidth <= 880) fb.style.display = 'inline-flex';
-  fb.addEventListener('click', () => $('#filters').classList.toggle('is-open'));
+  const fp = $('#filters'); let run = null;
+  fb.setAttribute('aria-controls', 'filters'); fb.setAttribute('aria-expanded', 'false');
+  fb.addEventListener('click', () => {
+    const opening = fb.getAttribute('aria-expanded') !== 'true';
+    fb.setAttribute('aria-expanded', opening);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fp.classList.toggle('is-open', opening); return; }
+    // start from what is on screen now, so a quick second tap turns back smoothly; the margin closes the gap under the panel too
+    const gap = -parseFloat(getComputedStyle(fp.parentElement).rowGap) + 'px', shut = { height: '0px', marginBottom: gap, opacity: 0 };
+    const now = () => { const s = getComputedStyle(fp); return { height: fp.offsetHeight + 'px', marginBottom: s.marginBottom, opacity: s.opacity }; };
+    const from = fp.classList.contains('is-open') ? now() : shut;
+    if (run) run.cancel();
+    fp.classList.add('is-open'); fp.style.overflow = 'hidden';
+    run = fp.animate([from, opening ? now() : shut], { duration: 550, easing: 'cubic-bezier(.45,0,.2,1)' });
+    run.onfinish = () => { run = null; fp.style.overflow = ''; fp.classList.toggle('is-open', opening); };
+  });
   addEventListener('resize', () => ink(pills, $('.pills__ink'), 'button.is-active'));
   document.fonts && document.fonts.ready.then(() => ink(pills, $('.pills__ink'), 'button.is-active'));
 
