@@ -921,7 +921,7 @@ input:checked + .switch::after { transform: translateX(-20px); }
 
 /* ---------- 24b. Ribbon cursor (mouse only): the knot is the pointing spot ---------- */
 .cursor-dot { position: fixed; top: 0; left: 0; z-index: 2000; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
-.cursor-dot img { position: absolute; width: 78px; max-width: none; height: auto; left: -45.5px; top: -26px; transform-origin: 45.5px 26px; transition: transform .3s var(--ease-spring); }
+.cursor-dot img { position: absolute; width: 36px; max-width: none; height: auto; left: -21.4px; top: -12.9px; transform-origin: 21.4px 12.9px; transition: transform .3s var(--ease-spring); }
 .cursor-dot.is-on { opacity: 1; }
 .cursor-dot.is-link img { transform: scale(1.2) rotate(-6deg); }
 .cursor-dot.is-down img { transform: scale(.88); }
