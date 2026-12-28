@@ -87,6 +87,8 @@
         <div class="pcard__cat">${cat.name} · <span class="stars" style="--r:${p.rating}">★★★★★</span></div>
         <h3 class="pcard__name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
         <div class="price">${money(p.price)} <small>/ للحبة</small> ${p.old ? `<del>${money(p.old)}</del>` : ''}</div>
+        <p class="pcard__desc">${p.desc || ''}</p>
+        <button class="btn btn--sm pcard__row-add" data-quick-add="${p.id}">${I.bag} أضف 100 حبة<span> · ${money(q.total)}</span></button>
       </div>
     </article>`;
   }
