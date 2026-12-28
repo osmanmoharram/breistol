@@ -338,7 +338,7 @@
 
   /* ---------- circle cursor ---------- */
   const TEXT = 'input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea';
-  const LINK = 'a, button, summary, select, label, input, [role="button"], [role="option"], .upload, .stage-img';
+  const LINK = 'a, button, summary, select, label, input, [role="button"], [role="option"], .upload, .stage-img, .pcard, .cat, .feature, .step, .quote';
   function dot() {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const el = document.createElement('div'); el.className = 'cursor-dot'; el.setAttribute('aria-hidden', 'true');
