@@ -1215,3 +1215,12 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 .search--menu .search__list { position: static; width: 100%; margin-top: 10px; }
 .mnav .search__list a { font-family: inherit; font-size: 1rem; padding: 8px; opacity: 1; transform: none; transition: background .2s; }
 .mnav__panel:has(.search__list:not([hidden])) > a { display: none; }
+
+/* ---------- Product cards beside the filter: as many as fit at a comfortable size; the add button stays on one line ---------- */
+@media (min-width: 881px) { .listing:not(.is-plain) #wgrid:not(.is-list) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); } }
+.pcard__media { container-type: inline-size; }
+.pcard__add { white-space: nowrap; }
+@container (max-width: 255px) { .grid:not(.grid--small) .pcard__add-price { display: none; } }
+@container (max-width: 230px) { .pcard__add-price { display: none; } }
+@media (max-width: 359px) { .pcard .pcard__add { padding-inline: .4em; font-size: .7rem; } #wgrid:not(.is-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 881px) and (max-width: 979px) { .nav { gap: 0; } .nav a { padding-inline: 10px; white-space: nowrap; } }
