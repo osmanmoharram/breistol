@@ -174,12 +174,29 @@
         <div class="mini__foot"><div class="qty"><button data-d="1" aria-label="زيادة">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="عدد الطلبات" readonly><button data-d="-1" aria-label="إنقاص">−</button></div><span class="mini__total num">${money(x.total * x.packs)}</span></div>
       </div>`).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><p>سلتك فارغة… لنملأها بشيء جميل</p><a class="btn btn--sm" href="category.html">تسوق الآن</a></div>`;
+    fitRows();
   }
+  // counter and price share one row at any amount: a long price first gets smaller, then the image gives it some room
+  function fitRows() {
+    $$('.cart-item__foot, .mini__foot').forEach((foot) => {
+      const row = foot.parentElement, qty = foot.firstElementChild, total = foot.lastElementChild;
+      if (row.classList.contains('is-removing')) return;
+      row.style.removeProperty('--fit'); row.style.removeProperty('--pic');
+      const room = () => foot.clientWidth - qty.offsetWidth - 9; // 8px between them, 1px for rounding
+      if (!foot.clientWidth || total.offsetWidth <= room()) return;
+      const wide = total.offsetWidth, size = parseFloat(getComputedStyle(total).fontSize), small = Math.min(1, 13 / size);
+      const over = wide * small - room();
+      if (over > 0) row.style.setProperty('--pic', Math.max(56, parseFloat(getComputedStyle(row).getPropertyValue('--pic')) - Math.ceil(over)) + 'px');
+      row.style.setProperty('--fit', Math.min(1, Math.floor(room() / wide * 1000) / 1000));
+    });
+  }
+  addEventListener('resize', fitRows);
+  document.fonts && document.fonts.ready.then(fitRows);
   function drawerCount(btn) {
     const row = btn.closest('.mini'), x = Cart.items().find((y) => y.key === row.dataset.key); if (!x || leaving) return;
     const packs = Math.max(1, x.packs + +btn.dataset.d); if (packs === x.packs) return;
     counting = true; Cart.setPacks(x.key, packs); counting = false; // only this row's numbers change, the list stays put
-    const n = $('input', row); n.value = packs; n.style.setProperty('--n', String(packs).length); $('.mini__total', row).innerHTML = `<span class="roll">${money(x.total * packs)}</span>`;
+    const n = $('input', row); n.value = packs; n.style.setProperty('--n', String(packs).length); $('.mini__total', row).innerHTML = `<span class="roll">${money(x.total * packs)}</span>`; fitRows();
   }
   function drawerRemove(btn) {
     const row = btn.closest('.mini'); if (!row || row.classList.contains('is-removing')) return;
@@ -458,7 +475,7 @@
   };
 
   /* ---------- init ---------- */
-  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, catIcon, Cart, Wish, I, D };
+  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, catIcon, fitRows, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
     transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();

@@ -91,6 +91,7 @@ document.addEventListener('breistol:ready', () => {
     const items = Cart.items();
     $('#items').innerHTML = items.length ? items.map(row).join('') :
       `<div class="empty"><div class="empty__box">${I.box}</div><h3>سلتك فارغة</h3><p>ابدأ بتصفح منتجاتنا واختر تغليفك المميز.</p><a href="category.html" class="btn">تسوّق الآن</a></div>`;
+    Breistol.fitRows();
     totals();
   }
 
@@ -109,7 +110,7 @@ document.addEventListener('breistol:ready', () => {
       const n = $('input', it); n.value = Math.max(1, x.packs + +d.dataset.d); n.style.setProperty('--n', n.value.length); // first, so the list knows this change is its own
       Cart.setPacks(key, x.packs + +d.dataset.d);
       const nx = Cart.items().find((y) => y.key === key);
-      const tot = $('.cart-item__total', it); tot.innerHTML = `<span class="roll">${money(nx.total * nx.packs)}</span>`;
+      const tot = $('.cart-item__total', it); tot.innerHTML = `<span class="roll">${money(nx.total * nx.packs)}</span>`; Breistol.fitRows();
       totals();
     }
   });
