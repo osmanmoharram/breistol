@@ -1188,4 +1188,12 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 /* ---------- Footer: the calligraphy word spans the whole footer ---------- */
 .footer__big i { width: min(100vw - 40px, 1240px); }
 @media (max-width: 640px) { .footer__big i { width: calc(100vw - 16px); } }
-@media (min-width: 820px) { .footer__big { margin-top: -115px; } } /* its tall letter rises into the space under the links */
+/* the word sits right under the content: its tall letter rises between the link columns, about 18px clear of any text */
+.footer__big { margin-top: -26px; }
+@media (min-width: 600px) { .footer__big { margin-top: -44px; } }
+@media (min-width: 700px) { .footer__big { margin-top: -138px; } }
+@media (min-width: 740px) { .footer__big { margin-top: -162px; } }
+@media (min-width: 820px) { .footer__big { margin-top: -184px; } }
+@media (min-width: 1024px) { .footer__big { margin-top: -222px; } }
+@media (min-width: 1180px) { .footer__big { margin-top: -277px; } }
+@media (min-width: 1280px) { .footer__big { margin-top: -296px; } }
