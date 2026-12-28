@@ -1174,3 +1174,5 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   -webkit-mask: var(--m); mask: var(--m); }
 .receipt::after { content: none; }
 .receipt .mini:last-child { border-bottom: 0; } /* the total has its own line */
+.check-ring { display: block; } /* centred on its own line, with the small text centred below it */
+.thanks .eyebrow { display: flex; width: max-content; max-width: 100%; margin-inline: auto; }
