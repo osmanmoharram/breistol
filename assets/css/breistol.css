@@ -789,7 +789,7 @@ input:checked + .switch::after { transform: translateX(-20px); }
 .side-nav svg { width: 20px; height: 20px; }
 .panel { display: none; }
 /* title of a section in the profile page; reuse for any new section */
-.panel__title { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: .95rem; /* same size as the order number in the cards */ }
+.panel__title { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: .82rem; /* a step below the order number in the cards */ }
 .panel__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .panel.is-active { display: block; animation: fade-up .6s var(--ease-out); }
 .order { padding: 24px; border-radius: var(--radius-l); border: 1px solid var(--line); margin-bottom: 16px; background: var(--paper); transition: box-shadow .4s, transform .5s var(--ease-out); }
@@ -1067,7 +1067,8 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .order__head { display: contents; }
   .order__head > * { grid-row: 1; grid-column: 1; }
   .order__head > div { padding: 18px 18px 0; }
-  .order__head > div > b, .panel__title { font-size: 1.05rem; }
+  .order__head > div > b { font-size: 1.05rem; }
+  .panel__title { font-size: .88rem; }
   .order__head > .status { justify-self: end; align-self: start; margin: 17px 18px 0; }
   .order .timeline { grid-row: 2; margin: 20px 8px 18px; font-size: .75rem; }
   .order .timeline::before, .order .timeline::after { top: 10px; height: 2px; }
