@@ -34,7 +34,6 @@
 
     <div>
       <div class="toolbar" data-reveal="up">
-        <div class="pills" id="pills"><span class="pills__ink"></span></div>
         <div class="toolbar__side toolbar__side--store">
           <button class="btn btn--sm btn--ghost menu-toggle" style="display:none" id="filters-btn">الفلاتر</button>
           <select class="select" id="sort" aria-label="ترتيب">
@@ -59,16 +58,13 @@
 
 <script>
 document.addEventListener('breistol:ready', () => {
-  const { D, $, $$, card, reveal, ink, catPills, money, I } = Breistol;
+  const { D, $, $$, card, reveal, catIcon, money, I } = Breistol;
   const params = new URLSearchParams(location.search);
   let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
 
   if (state.cat !== 'all') document.querySelector(`.nav a[data-nav="${state.cat}"]`)?.classList.add('is-active');
 
-  const pills = $('#pills');
-  pills.insertAdjacentHTML('beforeend', catPills());
-  $('#f-cats').innerHTML = D.categories.map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}"> ${c.name} <em>${D.products.filter((p) => p.cat === c.id).length}</em></label>`).join('') +
-    `<label class="check"><input type="radio" name="fc" value="all"> الكل <em>${D.products.length}</em></label>`;
+  $('#f-cats').innerHTML = [{ id: 'all', name: 'الكل' }, ...D.categories].map((c) => `<label class="check"><input type="radio" name="fc" value="${c.id}">${catIcon(c.id)} ${c.name} <em>${D.products.filter((p) => c.id === 'all' || p.cat === c.id).length}</em></label>`).join('');
   $('#no-results .empty__box').innerHTML = I.box;
 
   // banner picture: a slow carousel of the photos that fit the chosen category
@@ -109,9 +105,7 @@ document.addEventListener('breistol:ready', () => {
     $('#cat-blurb').textContent = c ? c.blurb : 'تصفح منتجات التغليف المطبوعة، واختر ما يناسب علامتك.';
     $('#crumb').textContent = c ? c.name : 'المتجر';
     slides.play([...new Set(c ? [c.cover, ...D.products.filter((p) => p.cat === c.id).flatMap((p) => p.images)] : [...D.categories.map((x) => x.cover), ...D.products.map((p) => p.images[0])])]);
-    $$('#pills button').forEach((b) => b.classList.toggle('is-active', b.dataset.cat === state.cat));
     $$('#f-cats input').forEach((r) => (r.checked = r.value === state.cat));
-    ink(pills, $('.pills__ink'), 'button.is-active');
     reveal();
   }
 
@@ -124,15 +118,19 @@ document.addEventListener('breistol:ready', () => {
     const grid = $('#grid');
     const draw = () => {
       grid.innerHTML = list.map((p, i) => card(p, i)).join('');
-      $('#result-count').textContent = `${list.length} منتج`;
+      $('#result-count').innerHTML = `<b>${state.cat === 'all' ? 'الكل' : D.catById(state.cat).name}</b> · ${list.length} منتج`;
       $('#no-results').hidden = list.length > 0;
       reveal(grid);
     };
     if (animate && grid.children.length) { $$('.pcard', grid).forEach((c, i) => { c.style.transitionDelay = i * 25 + 'ms'; c.classList.add('is-out'); }); setTimeout(draw, 380); } else draw();
   }
 
-  pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.cat = b.dataset.cat; state.q = ''; history.replaceState(null, '', state.cat === 'all' ? 'category.html' : `?cat=${state.cat}`); head(); render(); });
-  $('#f-cats').addEventListener('change', (e) => { state.cat = e.target.value; head(); render(); });
+  $('#f-cats').addEventListener('change', (e) => {
+    state.cat = e.target.value; state.q = '';
+    history.replaceState(null, '', state.cat === 'all' ? 'category.html' : `?cat=${state.cat}`);
+    head(); render();
+    if (fb.offsetParent && fb.getAttribute('aria-expanded') === 'true') setTimeout(() => fb.click(), 250); // phones and tablets: the panel closes to show the products
+  });
   const pr = $('#f-price'); const pv = () => ($('#f-price-v').innerHTML = money(+pr.value));
   pr.addEventListener('input', () => { state.max = +pr.value; pv(); clearTimeout(pr.t); pr.t = setTimeout(render, 220); }); pv();
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
@@ -154,8 +152,6 @@ document.addEventListener('breistol:ready', () => {
     run = fp.animate([from, opening ? now() : shut], { duration: 550, easing: 'cubic-bezier(.45,0,.2,1)' });
     run.onfinish = () => { run = null; fp.style.overflow = ''; fp.classList.toggle('is-open', opening); };
   });
-  addEventListener('resize', () => ink(pills, $('.pills__ink'), 'button.is-active'));
-  document.fonts && document.fonts.ready.then(() => ink(pills, $('.pills__ink'), 'button.is-active'));
 
   head(); render(false);
 });

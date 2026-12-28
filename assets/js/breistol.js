@@ -438,7 +438,7 @@
   };
 
   /* ---------- init ---------- */
-  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, Cart, Wish, I, D };
+  window.Breistol = { $, $$, money, quote, card, reveal, ink, catPills, catIcon, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
     transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();

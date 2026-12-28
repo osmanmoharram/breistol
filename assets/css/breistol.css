@@ -630,7 +630,11 @@ p { margin: 0 0 1em; }
 .toolbar__side { display: flex; gap: 10px; align-items: center; }
 .toolbar__side .view-toggle { margin-inline-start: auto; }
 @media (max-width: 1023px) { .toolbar__side { width: 100%; } }
-@media (max-width: 1279px) { .toolbar__side--store { width: 100%; } } /* the side filters leave less room here */
+.toolbar__side--store { width: 100%; }
+#f-cats .check svg { width: 18px; height: 18px; flex: none; color: var(--maroon); }
+#f-cats .check { transition: color .3s; }
+#f-cats .check:has(:checked) { color: var(--maroon); font-weight: 600; }
+#result-count b { color: var(--maroon); font-weight: 600; }
 #wgrid { transition: opacity .25s; }
 .view-toggle { display: flex; gap: 4px; }
 .view-toggle button { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; transition: .3s; }
