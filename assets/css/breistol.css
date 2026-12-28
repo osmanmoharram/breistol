@@ -608,7 +608,10 @@ p { margin: 0 0 1em; }
 
 /* ---------- 20. Category (listing) page ---------- */
 .listing { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: start; }
-.filters { position: sticky; top: 100px; display: grid; gap: 26px; }
+.fmodal { display: contents; }
+.fmodal__bg, .filters__head, .filters__foot, #filters-btn { display: none; }
+.filters { position: sticky; top: 100px; outline: 0; }
+.filters__body { display: grid; gap: 26px; }
 .filters h4 { font-size: 1rem; margin-bottom: 10px; }
 .check { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
 .check input { appearance: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line); display: grid; place-items: center; transition: .3s; flex: none; }
@@ -886,8 +889,6 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .gallery-main { grid-template-columns: 1fr; }
   .thumbs { grid-template-columns: repeat(5, 1fr); order: 2; }
   .page-hero__img { display: none; }
-  .filters { display: none; }
-  .filters.is-open { display: grid; }
 }
 @media (max-width: 640px) {
   .stage { height: 400px; }
@@ -1102,4 +1103,27 @@ input:checked + .switch::after { transform: translateX(-20px); }
 @media (max-width: 480px) {
   .buy { flex-wrap: wrap; justify-content: space-between; }
   .buy > .btn { flex: 1 0 100%; order: 3; min-height: 52px; }
+}
+
+/* ---------- Store filters as a modal on phones and tablets ---------- */
+@media (max-width: 880px) {
+  #filters-btn { display: inline-flex; }
+  .fmodal { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 24px; visibility: hidden; pointer-events: none; transition: visibility 0s .6s; }
+  .fmodal.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .fmodal__bg { display: block; position: absolute; inset: 0; background: rgba(42,27,24,.45); backdrop-filter: blur(3px); opacity: 0; transition: opacity .5s; }
+  .fmodal.is-open .fmodal__bg { opacity: 1; }
+  .fmodal .filters { position: relative; top: 0; display: flex; flex-direction: column; width: min(520px, 100%); max-height: min(86vh, 860px); max-height: min(86dvh, 860px); overflow: hidden;
+    background: var(--paper); border-radius: 28px; box-shadow: var(--shadow-l); opacity: 0; transform: translateY(60px) scale(.96); transition: transform .5s cubic-bezier(.45,0,.2,1), opacity .4s; }
+  .fmodal.is-open .filters { opacity: 1; transform: none; transition: transform .6s var(--ease-out), opacity .35s; }
+  .filters__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+  .filters__head h3 { margin: 0; }
+  .filters__body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px 24px; }
+  .filters__body[data-reveal] { opacity: 1; transform: none; }
+  .filters__foot { display: flex; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--line); }
+  .filters__foot .btn { flex: 1; min-height: 46px; padding-inline: 12px; white-space: nowrap; }
+}
+@media (max-width: 599px) { /* phones: the modal rises from the bottom, within reach of the thumb */
+  .fmodal { padding: 0; place-items: end stretch; }
+  .fmodal .filters { width: 100%; border-radius: 28px 28px 0 0; opacity: 1; transform: translateY(100%); }
+  .filters__foot { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 }

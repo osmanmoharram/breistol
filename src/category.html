@@ -10,7 +10,12 @@
 
 <section class="section" style="padding-top:50px">
   <div class="container listing">
-    <aside class="filters" id="filters" data-reveal="side">
+    <!-- computers: a sidebar. phones and tablets: the same filters in a modal, opened by the الفلاتر button -->
+    <div class="fmodal" id="filters">
+      <div class="fmodal__bg" data-close-filters></div>
+      <aside class="filters" id="filters-panel" aria-labelledby="filters-title" tabindex="-1">
+        <div class="filters__head"><h3 id="filters-title">الفلاتر</h3><button class="icon-btn" data-close-filters aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="filters__body" data-reveal="side">
       <div>
         <h4>الأقسام</h4>
         <div id="f-cats"></div>
@@ -30,12 +35,15 @@
         <p style="font-size:.9rem;margin:6px 0 12px">اطلب عرض سعر خاص للكميات فوق 5000 حبة.</p>
         <a href="https://wa.me/" class="btn btn--sm">اطلب عرض سعر</a>
       </div>
-    </aside>
+        </div>
+        <div class="filters__foot"><button class="btn btn--sm" id="f-show" data-close-filters>عرض المنتجات</button><button class="btn btn--sm btn--ghost" id="f-clear">مسح الفلاتر</button></div>
+      </aside>
+    </div>
 
     <div>
       <div class="toolbar" data-reveal="up">
         <div class="toolbar__side toolbar__side--store">
-          <button class="btn btn--sm btn--ghost menu-toggle" style="display:none" id="filters-btn">الفلاتر</button>
+          <button class="btn btn--sm btn--ghost" id="filters-btn" aria-haspopup="dialog" aria-controls="filters-panel" aria-expanded="false">الفلاتر</button>
           <select class="select" id="sort" aria-label="ترتيب">
             <option value="pop">الأكثر طلبًا</option>
             <option value="low">السعر: من الأقل</option>
@@ -119,6 +127,7 @@ document.addEventListener('breistol:ready', () => {
     const draw = () => {
       grid.innerHTML = list.map((p, i) => card(p, i)).join('');
       $('#result-count').innerHTML = `<b>${state.cat === 'all' ? 'الكل' : D.catById(state.cat).name}</b> · ${list.length} منتج`;
+      $('#f-show').textContent = list.length ? `عرض المنتجات (${list.length})` : 'لا توجد نتائج';
       $('#no-results').hidden = list.length > 0;
       reveal(grid);
     };
@@ -129,28 +138,36 @@ document.addEventListener('breistol:ready', () => {
     state.cat = e.target.value; state.q = '';
     history.replaceState(null, '', state.cat === 'all' ? 'category.html' : `?cat=${state.cat}`);
     head(); render();
-    if (fb.offsetParent && fb.getAttribute('aria-expanded') === 'true') setTimeout(() => fb.click(), 250); // phones and tablets: the panel closes to show the products
   });
   const pr = $('#f-price'); const pv = () => ($('#f-price-v').innerHTML = money(+pr.value));
   pr.addEventListener('input', () => { state.max = +pr.value; pv(); clearTimeout(pr.t); pr.t = setTimeout(render, 220); }); pv();
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
   $$('[data-view]').forEach((b) => b.addEventListener('click', () => { $$('[data-view]').forEach((x) => x.classList.toggle('is-active', x === b)); const g = $('#grid'); g.style.opacity = 0; setTimeout(() => { g.classList.toggle('is-list', b.dataset.view === 'list'); g.style.opacity = 1; }, 250); }));
   $('#grid').style.transition = 'opacity .25s';
-  const fb = $('#filters-btn'); if (innerWidth <= 880) fb.style.display = 'inline-flex';
-  const fp = $('#filters'); let run = null;
-  fb.setAttribute('aria-controls', 'filters'); fb.setAttribute('aria-expanded', 'false');
-  fb.addEventListener('click', () => {
-    const opening = fb.getAttribute('aria-expanded') !== 'true';
-    fb.setAttribute('aria-expanded', opening);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fp.classList.toggle('is-open', opening); return; }
-    // start from what is on screen now, so a quick second tap turns back smoothly; the margin closes the gap under the panel too
-    const gap = -parseFloat(getComputedStyle(fp.parentElement).rowGap) + 'px', shut = { height: '0px', marginBottom: gap, opacity: 0 };
-    const now = () => { const s = getComputedStyle(fp); return { height: fp.offsetHeight + 'px', marginBottom: s.marginBottom, opacity: s.opacity }; };
-    const from = fp.classList.contains('is-open') ? now() : shut;
-    if (run) run.cancel();
-    fp.classList.add('is-open'); fp.style.overflow = 'hidden';
-    run = fp.animate([from, opening ? now() : shut], { duration: 550, easing: 'cubic-bezier(.45,0,.2,1)' });
-    run.onfinish = () => { run = null; fp.style.overflow = ''; fp.classList.toggle('is-open', opening); };
+
+  // filters modal on phones and tablets
+  const fb = $('#filters-btn'), fm = $('#filters'), fp = $('#filters-panel');
+  const modal = (on) => {
+    if (on === fm.classList.contains('is-open')) return;
+    fm.classList.toggle('is-open', on); document.body.classList.toggle('is-locked', on); fb.setAttribute('aria-expanded', on);
+    if (on) { fp.setAttribute('role', 'dialog'); fp.setAttribute('aria-modal', 'true'); fp.focus({ preventScroll: true }); }
+    else { fp.removeAttribute('role'); fp.removeAttribute('aria-modal'); fb.focus({ preventScroll: true }); }
+  };
+  fb.addEventListener('click', () => modal(true));
+  $$('[data-close-filters]').forEach((b) => b.addEventListener('click', () => modal(false)));
+  addEventListener('keydown', (e) => {
+    if (!fm.classList.contains('is-open')) return;
+    if (e.key === 'Escape') modal(false);
+    if (e.key === 'Tab') { // keep the keyboard inside the modal
+      const f = $$('button, input, a[href]', fp).filter((x) => x.offsetParent), first = f[0], last = f[f.length - 1], at = document.activeElement;
+      if (e.shiftKey && (at === first || at === fp)) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  matchMedia('(min-width: 881px)').addEventListener('change', (e) => { if (e.matches) modal(false); });
+  $('#f-clear').addEventListener('click', () => {
+    Object.assign(state, { cat: 'all', max: 16, q: '' }); pr.value = 16; pv();
+    $$('input[type=checkbox]', fp).forEach((x) => (x.checked = x.defaultChecked));
+    history.replaceState(null, '', 'category.html'); head(); render();
   });
 
   head(); render(false);
