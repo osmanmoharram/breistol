@@ -736,9 +736,9 @@ p { margin: 0 0 1em; }
 .accordion summary i { width: 14px; height: 14px; position: relative; transition: transform .5s var(--ease-spring); }
 .accordion summary i::before, .accordion summary i::after { content: ""; position: absolute; top: 6px; left: 0; width: 14px; height: 2px; background: var(--maroon); }
 .accordion summary i::after { transform: rotate(90deg); transition: transform .4s; }
-.accordion details[open] summary i { transform: rotate(180deg); }
-.accordion details[open] summary i::after { transform: rotate(0); }
-.accordion details > div { overflow: hidden; color: var(--ink-soft); padding-bottom: 18px; animation: fade-up .5s var(--ease-out); }
+.accordion details[open]:not(.is-closing) summary i { transform: rotate(180deg); }
+.accordion details[open]:not(.is-closing) summary i::after { transform: rotate(0); }
+.accordion details > div { overflow: hidden; color: var(--ink-soft); padding-bottom: 18px; }
 
 /* ---------- 22. Cart page ---------- */
 .cart { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }

@@ -278,6 +278,24 @@
   window.BreistolReveal = reveal;
 
   /* ---------- styled drop-down: draws over a native select.select, which keeps the value ---------- */
+  /* ---------- questions: slide open and closed ---------- */
+  function accordions() {
+    if (reduce) return;
+    $$('.accordion details').forEach((d) => {
+      const s = $('summary', d), box = $('div', d); let run = null;
+      s.addEventListener('click', (e) => {
+        e.preventDefault();
+        const opening = !d.open || d.classList.contains('is-closing');
+        // start from what is on screen now, so a quick second click turns back smoothly
+        const from = d.open ? { height: box.offsetHeight + 'px', paddingBottom: getComputedStyle(box).paddingBottom, opacity: getComputedStyle(box).opacity } : { height: '0px', paddingBottom: '0px', opacity: 0 };
+        if (run) run.cancel();
+        d.open = true; d.classList.toggle('is-closing', !opening);
+        const to = opening ? { height: box.offsetHeight + 'px', paddingBottom: getComputedStyle(box).paddingBottom, opacity: 1 } : { height: '0px', paddingBottom: '0px', opacity: 0 };
+        run = box.animate([from, to], { duration: 420, easing: 'cubic-bezier(.22,.8,.3,1)' });
+        run.onfinish = () => { run = null; if (!opening) { d.open = false; d.classList.remove('is-closing'); } };
+      });
+    });
+  }
   function dropdowns(root = document) {
     $$('select.select', root).forEach((sel, n) => {
       if (sel.dataset.ddDone) return; sel.dataset.ddDone = 1;
@@ -409,7 +427,7 @@
   window.Breistol = { $, $$, money, quote, card, reveal, ink, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
-    transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); counters(); updateBadges();
+    transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();
     document.dispatchEvent(new CustomEvent('breistol:ready'));
     reveal(); scrollFx();
     $$('[data-year]').forEach((y) => (y.textContent = new Date().getFullYear()));
