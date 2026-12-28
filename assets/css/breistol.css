@@ -627,6 +627,8 @@ p { margin: 0 0 1em; }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
 .select { padding: 10px 40px 10px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); }
 .toolbar[hidden], .listing[hidden] { display: none; }
+.listing.is-plain { grid-template-columns: 1fr; } /* favorites with fewer than ten products: no filter */
+.listing.is-plain :is(#filters, #filters-btn) { display: none; }
 /* store and favorites: the grid/stack switch always sits at the far left, also when this group drops to its own line */
 .toolbar__side { display: flex; gap: 10px; align-items: center; }
 .toolbar__side .view-toggle { margin-inline-start: auto; }

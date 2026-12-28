@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231zzo">
-  <script src="assets/js/data.js?v=20261231zzo" defer></script>
-  <script src="assets/js/breistol.js?v=20261231zzo" defer></script>
+  <link rel="stylesheet" href="assets/css/breistol.css?v=20261231zzp">
+  <script src="assets/js/data.js?v=20261231zzp" defer></script>
+  <script src="assets/js/breistol.js?v=20261231zzp" defer></script>
 </head>
 <body data-page="wishlist">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -128,6 +128,9 @@ document.addEventListener('breistol:ready', () => {
   const sorts = { new: null, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, rate: (a, b) => b.rating - a.rating };
   function render() {
     const all = Wish.all().map(D.byId).filter(Boolean).reverse(); // last added first
+    const few = all.length < 10; // the filter only helps once there is a lot to sort through
+    if (few) state.cat = 'all';
+    $('#wlist').classList.toggle('is-plain', few);
     const list = all.filter((p) => state.cat === 'all' || p.cat === state.cat);
     if (sorts[state.sort]) list.sort(sorts[state.sort]);
     grid.innerHTML = list.map(card).join('');

@@ -54,6 +54,9 @@ document.addEventListener('breistol:ready', () => {
   const sorts = { new: null, low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, rate: (a, b) => b.rating - a.rating };
   function render() {
     const all = Wish.all().map(D.byId).filter(Boolean).reverse(); // last added first
+    const few = all.length < 10; // the filter only helps once there is a lot to sort through
+    if (few) state.cat = 'all';
+    $('#wlist').classList.toggle('is-plain', few);
     const list = all.filter((p) => state.cat === 'all' || p.cat === state.cat);
     if (sorts[state.sort]) list.sort(sorts[state.sort]);
     grid.innerHTML = list.map(card).join('');
