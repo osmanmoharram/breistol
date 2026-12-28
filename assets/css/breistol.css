@@ -623,13 +623,16 @@ p { margin: 0 0 1em; }
 .pills button.is-active { color: var(--cream); }
 .pills__ink { position: absolute; top: 5px; height: calc(100% - 10px); border-radius: 99px; background: var(--maroon); transition: left .55s var(--ease-spring), width .55s var(--ease-spring), top .55s var(--ease-spring); }
 .select { padding: 10px 40px 10px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); }
+.toolbar--end { justify-content: flex-end; }
+.toolbar[hidden] { display: none; }
+#wgrid { transition: opacity .25s; }
 .view-toggle { display: flex; gap: 4px; }
 .view-toggle button { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; transition: .3s; }
 .view-toggle button.is-active { background: var(--maroon); color: #fff; }
 #grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 /* stack view: one product per row, photo beside its details */
 .pcard__desc, .pcard__row-add { display: none; }
-#grid.is-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#grid.is-list, #wgrid.is-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .is-list .pcard { flex-direction: row; align-items: stretch; gap: 24px; padding: 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) + 8px); background: var(--paper); }
 .is-list .pcard__media { width: 190px; flex: none; aspect-ratio: 1; }
 .is-list .pcard__add { display: none; }
