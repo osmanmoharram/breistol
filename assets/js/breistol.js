@@ -120,7 +120,7 @@
 
   /* ---------- header ---------- */
   function header() {
-    const h = $('.header'), bar = $('.progress');
+    const h = $('.header');
     let last = scrollY, ticking = false;
     const onScroll = () => {
       const y = scrollY;
@@ -128,7 +128,6 @@
         h.classList.toggle('is-scrolled', y > 40);
         h.classList.toggle('is-hidden', y > 400 && y > last && !document.body.classList.contains('is-locked'));
       }
-      if (bar) bar.style.setProperty('--p', y / Math.max(1, document.documentElement.scrollHeight - innerHeight));
       last = y; ticking = false;
     };
     addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
