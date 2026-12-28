@@ -1184,3 +1184,8 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 .pdp__price .save { white-space: nowrap; font-size: calc(.8rem * var(--bfit, 1)); }
 .pdp__price .unit { grid-column: 1 / -1; grid-row: 2; }
 @media (max-width: 400px) { .pdp__price { padding: 16px; } }
+
+/* ---------- Footer: the calligraphy word spans the whole footer ---------- */
+.footer__big i { width: min(100vw - 40px, 1240px); }
+@media (max-width: 640px) { .footer__big i { width: calc(100vw - 16px); } }
+@media (min-width: 820px) { .footer__big { margin-top: -115px; } } /* its tall letter rises into the space under the links */
