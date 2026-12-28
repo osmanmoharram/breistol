@@ -1192,8 +1192,12 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 .footer__big { margin-top: -26px; }
 @media (min-width: 600px) { .footer__big { margin-top: -44px; } }
 @media (min-width: 700px) { .footer__big { margin-top: -138px; } }
-@media (min-width: 740px) { .footer__big { margin-top: -162px; } }
-@media (min-width: 820px) { .footer__big { margin-top: -184px; } }
-@media (min-width: 1024px) { .footer__big { margin-top: -222px; } }
-@media (min-width: 1180px) { .footer__big { margin-top: -277px; } }
-@media (min-width: 1280px) { .footer__big { margin-top: -296px; } }
+@media (min-width: 740px) { .footer__big { margin-top: -131px; } }
+@media (min-width: 820px) { .footer__big { margin-top: -132px; } }
+@media (min-width: 1024px) { .footer__big { margin-top: -170px; } }
+@media (min-width: 1180px) { .footer__big { margin-top: -231px; } }
+@media (min-width: 1280px) { .footer__big { margin-top: -244px; } }
+
+/* ---------- Footer: email box, payment logos and social buttons closer together ---------- */
+.footer .pay { margin-block: 22px; }
+@media (min-width: 600px) and (max-width: 739px) { .footer__grid > :first-child > .pay { margin-block: 20px 0; } }
