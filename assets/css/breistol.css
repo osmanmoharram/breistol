@@ -979,9 +979,9 @@ input:checked + .switch::after { transform: translateX(-20px); }
 /* store page on phones: two products per row */
 @media (max-width: 599px) {
   #grid:not(.is-list) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 22px 12px; }
-  .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
-  .pills::-webkit-scrollbar { display: none; }
-  .pills button { flex: none; }
+  /* every section stays in sight: two full rows instead of one row that runs off the side */
+  .toolbar .pills { width: 100%; border-radius: 26px; }
+  .toolbar .pills button { flex: 1 1 auto; min-width: min(22%, 78px); padding: 8px 10px; white-space: nowrap; }
 }
 
 /* ---------- Drop-down list (drawn by dropdowns() over select.select) ---------- */
@@ -1006,3 +1006,4 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .dd__btn { min-width: 0; gap: 8px; padding-inline: 14px; font-size: .86rem; }
   #grid .price { flex-wrap: wrap; gap: 2px 6px; white-space: nowrap; }
 }
+@media (max-width: 345px) { .toolbar .pills button { min-width: 0; } }

@@ -343,7 +343,7 @@
   function dot() {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const el = document.createElement('div'); el.className = 'cursor-dot'; el.setAttribute('aria-hidden', 'true');
-    const img = new Image(); img.alt = ''; img.src = 'assets/img/cursor/ribbon.svg?v=2'; el.appendChild(img); document.body.appendChild(el);
+    const img = new Image(); img.alt = ''; img.src = 'assets/img/cursor/ribbon.svg?v=3'; el.appendChild(img); document.body.appendChild(el);
     const over = (t) => { if (!t || !t.closest) return; el.classList.toggle('is-on', !t.closest(TEXT)); el.classList.toggle('is-link', !!t.closest(LINK)); };
     addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse' || !img.naturalWidth) return;
