@@ -1186,17 +1186,16 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 @media (max-width: 400px) { .pdp__price { padding: 16px; } }
 
 /* ---------- Footer: the calligraphy word spans the whole footer ---------- */
-.footer__big i { width: calc(.8 * min(100vw - 40px, 1240px)); }
-/* the word sits right under the content: at 80% of the layout width, about 18px clear of any text */
+.footer__big i { width: calc(.9 * min(100vw - 40px, 1240px)); }
+/* the word sits right under the content: at 90% of the layout width, about 18px clear of any text */
 .footer__big { margin-top: -26px; }
-@media (min-width: 520px) { .footer__big { margin-top: -74px; } }
-@media (min-width: 600px) { .footer__big { margin-top: -90px; } }
-@media (min-width: 700px) { .footer__big { margin-top: -108px; } }
-@media (min-width: 740px) { .footer__big { margin-top: -127px; } }
-@media (min-width: 820px) { .footer__big { margin-top: -143px; } }
+@media (min-width: 600px) { .footer__big { margin-top: -44px; } }
+@media (min-width: 700px) { .footer__big { margin-top: -123px; } }
+@media (min-width: 740px) { .footer__big { margin-top: -145px; } }
+@media (min-width: 820px) { .footer__big { margin-top: -160px; } }
 @media (min-width: 1024px) { .footer__big { margin-top: -161px; } }
 @media (min-width: 1081px) { .footer__big { margin-top: -198px; } }
-@media (min-width: 1180px) { .footer__big { margin-top: -211px; } }
+@media (min-width: 1180px) { .footer__big { margin-top: -199px; } }
 
 /* ---------- Footer: email box, payment logos and social buttons closer together ---------- */
 .footer .pay { margin-block: 36px; }
