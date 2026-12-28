@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product details | Breistol</title>
+  <meta name="claude:search" content="A clickable Arabic, right-to-left online store design for Breistol, a maker of custom printed gift bags, boxes, wrapping paper, cards and labels. Browse categories, configure a product with quantity, finish and a logo upload, and try the cart, wishlist, account and thank-you pages. Maroon and kraft-paper styling with heavy animation, like a Salla store theme mockup.">
+  <meta name="description" content="Breistol: bags, boxes, wrapping paper and labels printed with your brand.">
+  <link rel="alternate" hreflang="ar" href="../product.html">
+  <link rel="alternate" hreflang="en" href="product.html">
+  <meta name="theme-color" content="#5D2121">
+  <link rel="icon" href="../assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/breistol.css?v=20261231zzv">
+  <script src="assets/js/data.js?v=20261231zzv" defer></script>
+  <script src="assets/js/breistol.js?v=20261231zzv" defer></script>
+</head>
+<body data-page="product">
+<div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
+<div class="curtain" aria-hidden="true"><i class="curtain__mark"></i></div>
+<div class="announce" aria-label="Announcements">
+  <div class="marquee">
+    <div><span>Delivery to every city in Saudi Arabia</span><i class="dot"></i><span>Free artwork check before printing</span><i class="dot"></i><span>Up to 25% off orders of 1,000 pieces</span><i class="dot"></i><span>Shiny gold and silver foil printing</span><i class="dot"></i></div>
+    <div aria-hidden="true"><span>Delivery to every city in Saudi Arabia</span><i class="dot"></i><span>Free artwork check before printing</span><i class="dot"></i><span>Up to 25% off orders of 1,000 pieces</span><i class="dot"></i><span>Shiny gold and silver foil printing</span><i class="dot"></i></div>
+  </div>
+</div>
+<header class="header">
+  <div class="container header__in">
+    <button class="icon-btn menu-toggle" data-open-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 12h10M4 17h16"/></svg></button>
+    <a href="index.html" class="logo" aria-label="Breistol home">
+      <span class="logo__disc"><i></i></span>
+      <span><span class="logo__ar">Breistol</span></span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="category.html" data-nav="category">Store</a>
+      <a href="category.html?cat=bags" data-nav="bags">Bags</a>
+      <a href="category.html?cat=boxes" data-nav="boxes">Boxes</a>
+      <a href="category.html?cat=labels" data-nav="labels">Labels</a>
+      <a href="about.html" data-nav="about">About us</a>
+    </nav>
+    <div class="header__tools">
+      <a href="../product.html" class="lang" data-lang lang="ar" hreflang="ar" aria-label="العربية">عربي</a>
+      <div class="search" role="search"><button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search bags, boxes, labels…" aria-label="Search the store" autocomplete="off" enterkeyhint="search"><div class="search__list" aria-live="polite" hidden></div></div>
+      <a href="account.html" class="icon-btn" aria-label="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a href="wishlist.html" class="icon-btn" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg><span class="badge-count" data-wish-count>0</span></a>
+      <a href="cart.html" class="icon-btn" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+<div class="mnav" aria-hidden="true">
+  <div class="mnav__bg" data-close-menu></div>
+  <nav class="mnav__panel">
+    <button class="icon-btn" data-close-menu aria-label="Close" style="color:var(--cream);margin-bottom:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="search search--menu" role="search"><button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search bags, boxes, labels…" aria-label="Search the store" autocomplete="off" enterkeyhint="search"><div class="search__list" aria-live="polite" hidden></div></div>
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="category.html" data-nav="category">Store</a>
+    <a href="category.html?cat=bags">Bags</a>
+    <a href="category.html?cat=boxes">Boxes</a>
+    <a href="category.html?cat=labels">Labels</a>
+    <a href="about.html" data-nav="about">About us</a>
+    <a href="../product.html" class="lang lang--menu" data-lang lang="ar" hreflang="ar" aria-label="العربية">العربية</a>
+  </nav>
+</div>
+<div class="drawer" aria-label="Shopping cart">
+  <div class="drawer__bg" data-close-cart></div>
+  <aside class="drawer__panel">
+    <div class="drawer__head"><h3>Your cart</h3><button class="icon-btn" data-close-cart aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="summary__row"><span>Subtotal</span><b class="num" data-drawer-sub>0</b></div>
+      <a href="cart.html" class="btn btn--block">View cart and check out</a>
+      <button class="btn btn--ghost btn--block" data-close-cart>Continue shopping</button>
+    </div>
+  </aside>
+</div>
+<main>
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">Home</a><span><a id="crumb-cat" href="category.html">Store</a></span><span id="crumb-name"></span></nav>
+
+    <div class="pdp">
+      <div class="gallery-main" data-reveal="fade">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="stage-img" id="stage">
+          <img id="main-img" src="" alt="">
+          <img class="stage-img__logo" id="logo-preview" alt="Your logo preview">
+        </div>
+      </div>
+
+      <div class="pdp__info">
+        <span class="eyebrow" id="p-cat" data-reveal="fade"></span>
+        <h1 id="p-name" data-split></h1>
+        <div class="pdp__rating" data-reveal="up" style="--d:200"><span class="stars" id="p-stars">★★★★★</span><span id="p-reviews"></span></div>
+        <p class="muted" id="p-desc" data-reveal="up" style="--d:300;margin-top:14px"></p>
+
+        <div class="pdp__price" data-reveal="up" style="--d:350">
+          <div><div class="total num" id="p-total"></div><div class="unit" id="p-unit"></div></div>
+          <span class="save" id="p-save"></span>
+        </div>
+
+        <div class="opt" data-reveal="up" style="--d:400">
+          <div class="opt__label">Quantity <span>More pieces, lower price</span></div>
+          <div class="choices" id="o-tier"></div>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:450">
+          <div class="opt__label">Print finish <span id="o-finish-v"></span></div>
+          <div class="choices" id="o-finish"></div>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:500">
+          <div class="opt__label">Product color <span id="o-color-v"></span></div>
+          <div class="choices" id="o-color"></div>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:550">
+          <div class="opt__label">Your logo <span>PNG, SVG or PDF</span></div>
+          <label class="upload" id="upload">
+            <input type="file" accept="image/*,.pdf,.svg" id="logo-file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <b id="upload-t">Drag your logo here or click to upload</b>
+            <small class="muted">You’ll see it on the product right away</small>
+          </label>
+        </div>
+        <div class="opt" data-reveal="up" style="--d:600">
+          <div class="opt__label">Notes <span>Optional</span></div>
+          <textarea class="textarea" id="o-note" placeholder="Example: logo in the center, black satin handle…"></textarea>
+        </div>
+
+        <div class="buy" id="buy" data-reveal="up" style="--d:650">
+          <div class="qty" aria-label="Number of orders"><button data-step="1" aria-label="Increase">+</button><input id="packs" type="number" value="1" min="1"><button data-step="-1" aria-label="Decrease">−</button></div>
+          <button class="btn" id="add">Add to cart</button>
+          <button class="icon-btn pcard__fav" style="position:static;opacity:1;transform:none;width:52px;height:52px;border:1.5px solid var(--line)" id="fav" aria-label="Favorites"></button>
+        </div>
+
+        <div class="assure" data-reveal="up" style="--d:700">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m4 15 5-5 4 4 3-3 4 4"/></svg>Proof before printing</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ready in 7–10 business days</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Shipping to every city</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" data-reveal="up">
+      <div class="tabs__nav" id="tabs"><button class="is-active" data-tab="desc">Description</button><button data-tab="spec">Specifications</button><button data-tab="faq">FAQ</button><span class="tabs__ink"></span></div>
+      <div class="tabs__panel is-active" data-panel="desc"><p id="p-long"></p><p class="muted">Every order goes through a design check, and we send you a digital proof to approve before printing starts.</p></div>
+      <div class="tabs__panel" data-panel="spec">
+        <table class="spec"><tr><td>Minimum quantity</td><td>100 pcs</td></tr><tr><td>Material</td><td>Premium heavy paper, 250–350 gsm</td></tr><tr><td>Printing</td><td>Digital / offset / gold or silver foil</td></tr><tr><td>Sizes</td><td>Standard or custom</td></tr><tr><td>Production time</td><td>7–10 business days after you approve the proof</td></tr></table>
+      </div>
+      <div class="tabs__panel accordion" data-panel="faq">
+        <details open><summary>Can I see the design before printing?<i></i></summary><div>Yes. We send you a digital proof, and printing only starts once you approve it.</div></details>
+        <details><summary>What is the minimum order?<i></i></summary><div>The minimum is 100 pieces for most products.</div></details>
+        <details><summary>I don’t have a logo yet. Can you help?<i></i></summary><div>Contact us and we’ll suggest something that suits your brand.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section kraft" style="padding-top:70px">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow" style="color:var(--maroon-deep)">Complete your order</span><h2 class="title" data-split>Similar <em>products</em></h2></div></div>
+    <div class="grid" id="related"></div>
+  </div>
+</section>
+
+<div class="sticky-buy" id="sticky">
+  <div class="container">
+    <img id="s-img" src="" alt="">
+    <div style="flex:1;min-width:0"><b id="s-name" style="font-family:var(--font-display)"></b><div class="price num" id="s-total"></div></div>
+    <button class="btn" id="s-add">Add to cart</button>
+  </div>
+</div>
+
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, money, quote, card, reveal, ink, Wish, I } = Breistol;
+  const p = D.byId(new URLSearchParams(location.search).get('id')) || D.products[0];
+  const cat = D.catById(p.cat);
+  const cfg = { tier: 100, finish: 'print', color: 'white' };
+  document.title = `${p.name} | Breistol`;
+
+  $('#crumb-cat').textContent = cat.name; $('#crumb-cat').href = `category.html?cat=${cat.id}`;
+  $('#crumb-name').textContent = p.name;
+  $('#p-cat').textContent = cat.name; $('#p-name').textContent = p.name;
+  $('#p-stars').style.setProperty('--r', p.rating);
+  $('#p-reviews').textContent = `${p.rating} · ${p.reviews} reviews`;
+  $('#p-desc').textContent = p.desc; $('#p-long').textContent = p.desc;
+  $('#s-img').src = p.images[0]; $('#s-name').textContent = p.name;
+  $('#fav').innerHTML = I.heart; $('#fav').dataset.wish = p.id; $('#fav').classList.toggle('is-on', Wish.has(p.id));
+
+  // gallery
+  const main = $('#main-img');
+  main.src = p.images[0]; main.alt = p.name;
+  $('#thumbs').innerHTML = p.images.slice(0, 5).map((src, i) => `<button class="${i ? '' : 'is-active'}" data-i="${i}"><img src="${src}" alt=""></button>`).join('');
+  $('#thumbs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#thumbs button').forEach((x) => x.classList.toggle('is-active', x === b));
+    main.classList.remove('enter'); void main.offsetWidth; main.src = p.images[b.dataset.i]; main.classList.add('enter');
+  });
+  const stage = $('#stage');
+  stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); main.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; });
+  stage.addEventListener('click', () => stage.classList.toggle('is-zoom'));
+  stage.addEventListener('pointerleave', () => stage.classList.remove('is-zoom'));
+
+  // options
+  $('#o-tier').innerHTML = D.tiers.map((t) => `<button class="choice" data-v="${t.qty}">${t.label}<small>${t.mult < 1 ? `Save ${Math.round((1 - t.mult) * 100)}%` : 'Base price'}</small></button>`).join('');
+  $('#o-finish').innerHTML = D.finishes.map((f) => `<button class="choice" data-v="${f.id}">${f.name}</button>`).join('');
+  $('#o-color').innerHTML = D.colors.map((c) => `<button class="swatch" style="--c:${c.hex}" data-v="${c.id}" title="${c.name}" aria-label="${c.name}"></button>`).join('');
+  const bind = (sel, key) => $(sel).addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; cfg[key] = isNaN(b.dataset.v) ? b.dataset.v : +b.dataset.v; sync(); });
+  bind('#o-tier', 'tier'); bind('#o-finish', 'finish'); bind('#o-color', 'color');
+
+  let lastTotal = null;
+  function sync() {
+    $$('#o-tier [data-v]').forEach((b) => b.classList.toggle('is-active', +b.dataset.v === cfg.tier));
+    $$('#o-finish [data-v]').forEach((b) => b.classList.toggle('is-active', b.dataset.v === cfg.finish));
+    $$('#o-color [data-v]').forEach((b) => b.classList.toggle('is-active', b.dataset.v === cfg.color));
+    $('#o-finish-v').textContent = D.finishes.find((f) => f.id === cfg.finish).name;
+    $('#o-color-v').textContent = D.colors.find((c) => c.id === cfg.color).name;
+    const packs = Math.max(1, +$('#packs').value || 1);
+    const q = quote(p, cfg.tier, cfg.finish);
+    const total = q.total * packs;
+    if (total !== lastTotal) {
+      const t = $('#p-total'); t.innerHTML = `<span class="roll">${money(total)}</span>`;
+      lastTotal = total;
+    }
+    $('#p-unit').innerHTML = `${money(q.unit)} per piece · ${cfg.tier * packs} pcs`;
+    const save = (q.base - q.total) * packs;
+    $('#p-save').innerHTML = `You save ${money(save)}`; $('#p-save').classList.toggle('is-on', save > 0.01);
+    fitPrice();
+    $('#s-total').innerHTML = `${money(total)} · ${cfg.tier * packs} pcs`;
+  }
+  $$('.qty button').forEach((b) => b.addEventListener('click', () => { const i = $('#packs'); i.value = Math.max(1, (+i.value || 1) + +b.dataset.step); i.animate([{ transform: 'translateY(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }); sync(); }));
+  function fitPrice() { // price and savings badge on one row: shrink the price first, then both
+    const box = $('.pdp__price'), badge = $('#p-save'); box.style.removeProperty('--fit'); box.style.removeProperty('--bfit');
+    const st = getComputedStyle(box), room = box.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - parseFloat(st.columnGap) - 2;
+    const price = $('#p-total').firstElementChild.offsetWidth, save = badge.classList.contains('is-on') ? badge.offsetWidth : 0;
+    if (!price || price + save <= room) return;
+    const fit = Math.max(.62, (room - save) / price), both = Math.min(1, room / (price * fit + save));
+    box.style.setProperty('--fit', Math.floor(fit * both * 1000) / 1000); box.style.setProperty('--bfit', Math.floor(both * 1000) / 1000);
+  }
+  addEventListener('resize', fitPrice);
+  document.fonts && document.fonts.ready.then(fitPrice);
+  $('#packs').addEventListener('input', sync);
+  sync();
+
+  // logo upload -> live preview on the product photo
+  const up = $('#upload'), file = $('#logo-file'), prev = $('#logo-preview');
+  ['dragenter', 'dragover'].forEach((ev) => up.addEventListener(ev, (e) => { e.preventDefault(); up.classList.add('is-drag'); }));
+  ['dragleave', 'drop'].forEach((ev) => up.addEventListener(ev, () => up.classList.remove('is-drag')));
+  file.addEventListener('change', () => {
+    const f = file.files[0]; if (!f) return;
+    up.classList.add('has-file'); $('#upload-t').textContent = `✓ ${f.name}`;
+    if (f.type.startsWith('image/')) {
+      const r = new FileReader();
+      r.onload = () => { prev.classList.remove('is-on'); prev.src = r.result; requestAnimationFrame(() => requestAnimationFrame(() => prev.classList.add('is-on'))); stage.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      r.readAsDataURL(f);
+    }
+  });
+
+  // add to cart
+  const add = (btn) => Breistol.Cart && window.BreistolAdd(p, { ...cfg, packs: Math.max(1, +$('#packs').value || 1), note: $('#o-note').value }, stage, btn);
+  $('#add').addEventListener('click', (e) => add(e.currentTarget));
+  $('#s-add').addEventListener('click', (e) => add(e.currentTarget));
+
+  // sticky bar when main buy row leaves viewport
+  new IntersectionObserver(([en]) => $('#sticky').classList.toggle('is-on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#buy'));
+
+  // tabs
+  const tabs = $('#tabs'), tink = $('.tabs__ink', tabs);
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; $$('[data-tab]').forEach((x) => x.classList.toggle('is-active', x === b)); $$('[data-panel]').forEach((x) => x.classList.toggle('is-active', x.dataset.panel === b.dataset.tab)); ink(tabs, tink, 'button.is-active'); });
+  setTimeout(() => ink(tabs, tink, 'button.is-active'), 300);
+  document.fonts && document.fonts.ready.then(() => ink(tabs, tink, 'button.is-active'));
+
+  // related
+  const rel = D.products.filter((x) => x.id !== p.id && x.cat === p.cat).concat(D.products.filter((x) => x.cat !== p.cat)).slice(0, 4);
+  $('#related').innerHTML = rel.map((x, i) => card(x, i)).join('');
+  reveal();
+});
+</script>
+</main>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="index.html" class="logo"><span class="logo__disc"><i></i></span><span><span class="logo__ar" style="color:var(--cream)">Breistol</span></span></a>
+      <p style="margin-top:24px;max-width:340px">We turn your brand into packaging people talk about: bags, boxes, wrapping paper, cards and labels, printed with care.</p>
+      <form class="newsletter" onsubmit="event.preventDefault();BreistolToast('Thank you! We’ll send you our latest')"><input type="email" placeholder="Your email" required aria-label="Email"><button class="btn btn--sm btn--light">Subscribe</button></form>
+      <ul class="pay" aria-label="Payment methods"><li><img src="../assets/img/pay/mada.svg" alt="mada"></li><li><img src="../assets/img/pay/visa.svg" alt="Visa"></li><li><img src="../assets/img/pay/apple-pay.svg" alt="Apple Pay"></li><li><img src="../assets/img/pay/stc-pay.svg" alt="STC Pay"></li><li><img src="../assets/img/pay/tabby.svg" alt="Tabby"></li></ul>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 0 5 2.2 5 5v3l2 1-2 1c-.5 2-2 3-2 3l2 2c-2 0-3 1-5 1s-3-1-5-1l2-2s-1.5-1-2-3l-2-1 2-1V8c0-2.8 2-5 5-5z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Shop</h4><a href="category.html?cat=bags">Bags</a><a href="category.html?cat=boxes">Boxes</a><a href="category.html?cat=paper">Wrapping paper</a><a href="category.html?cat=print">Cards & stickers</a><a href="category.html?cat=labels">Labels</a></div>
+    <div><h4>Help</h4><a href="about.html">About us</a><a href="about.html#faq">FAQ</a><a href="#">Exchanges</a><a href="#">Shipping</a><a href="#">Contact us</a></div>
+    <div><h4>My account</h4><a href="account.html">My orders</a><a href="wishlist.html">Favorites</a><a href="cart.html">Cart</a><a href="account.html#profile">My details</a></div>
+  </div>
+  <div class="footer__big" aria-hidden="true"><i></i></div>
+  <div class="container footer__bottom">
+    <span>© <span data-year></span> Breistol. All rights reserved.</span>
+  </div>
+</footer>
+</body>
+</html>

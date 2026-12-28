@@ -9,6 +9,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rtl = document.documentElement.dir === 'rtl';
   const fine = matchMedia('(pointer: fine)').matches;
   // returns markup (official riyal symbol, always left of the number), so write it with innerHTML
   const money = (n) => `<span class="sar" dir="ltr"><i></i>${(Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<span class="sar__t"> ريال</span></span>`;
@@ -32,7 +33,13 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; } }
   };
   const Cart = {
-    items() { return store.get('breistol-cart', []); },
+    // the cart is shared by the Arabic and English pages, so names and image paths always come from the current catalogue
+    items() {
+      return store.get('breistol-cart', []).map((x) => {
+        const p = D.byId(x.id), name = (list, id, was) => (list.find((o) => o.id === id) || { name: was }).name;
+        return p ? { ...x, name: p.name, img: p.images[0], finishName: name(D.finishes, x.finish, x.finishName), colorName: name(D.colors, x.color, x.colorName) } : x;
+      });
+    },
     save(items) { store.set('breistol-cart', items); updateBadges(); document.dispatchEvent(new CustomEvent('cart:change')); },
     add(item) {
       const items = Cart.items();
@@ -122,14 +129,14 @@
   }
 
   /* ---------- search ---------- */
-  // other words shoppers use for each product (written without hamza, tashkeel or ة)
-  const BAG = 'اكياس كيس شنطه شنط حقيبه bags', BOX = 'علب علبه صندوق صناديق بوكس بوكسات boxes', PAPER = 'ورق اوراق تغليف لف wrapping', LABEL = 'ليبل ليبلات لابل ليبيل تيكت ملصق ملصقات labels tag';
-  const WORDS = { bags: BAG, boxes: BOX, paper: PAPER, labels: LABEL, 'box-with-bag': BAG, 'cubcake-box': 'كبكيك كيك كيكه حلا مخبز مخابز cake', card: 'بطاقات كرت كروت كارت شكرا cards thanks', 'closing-sticker': 'ستيكرات ستكر ستكرات استيكر ملصق ملصقات stickers' };
-  const words = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036F]/g, '').replace(/ة/g, 'ه').replace(/ى/g, 'ي').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/^(وال|بال|ال|لل)/, '') : w));
+  // other words shoppers use for each product (without hamza or tashkeel) [any language]
+  const BAG = 'اكياس كيس شنطه شنط حقيبه bags pouch sack', BOX = 'علب علبه صندوق صناديق بوكس بوكسات boxes case', PAPER = 'ورق اوراق تغليف لف wrapping wrap tissue', LABEL = 'ليبل ليبلات لابل ليبيل تيكت ملصق ملصقات labels tags patches'; // [any language];
+  const WORDS = { bags: BAG, boxes: BOX, paper: PAPER, labels: LABEL, 'box-with-bag': BAG, 'cubcake-box': 'كبكيك كيك كيكه حلا مخبز مخابز cakes cupcakes bakery bakeries', card: 'بطاقات كرت كروت كارت شكرا cards thanks', 'closing-sticker': 'ستيكرات ستكر ستكرات استيكر ملصق ملصقات stickers seal' }; // [any language]
+  const words = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036F]/g, '').replace(/ة/g, 'ه').replace(/ى/g, 'ي').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/^(وال|بال|ال|لل)/, '') : w)); // [any language]
   let index;
   function find(q) {
     const ask = words(q); if (!ask.length) return [];
-    index = index || D.products.map((p) => ({ p, in: [words(p.name + ' ' + p.en), words((WORDS[p.cat] || '') + ' ' + (WORDS[p.id] || '')), words(p.desc)] }));
+    index = index || D.products.map((p) => ({ p, in: [words([p.name, p.en, p.ar].join(' ')), words((WORDS[p.cat] || '') + ' ' + (WORDS[p.id] || '')), words(p.desc)] }));
     // every word must be found; the name counts most, whole words before beginnings; descriptions are used only when nothing else fits
     return index.map(({ p, in: sets }) => { let score = 0, deep = false; for (const w of ask) { const at = sets.findIndex((set) => set.some((x) => x.startsWith(w))); if (at < 0) return null; if (at === 2) deep = true; score += 3 - at + (sets[at].includes(w) ? .5 : 0); } return { p, score, deep }; })
       .filter(Boolean).filter((x, i, l) => !x.deep || l.every((y) => y.deep)).sort((a, b) => b.score - a.score || b.p.reviews - a.p.reviews).map((x) => x.p);
@@ -176,6 +183,8 @@
     const page = document.body.dataset.page;
     $$('.nav a, .mnav a').forEach((a) => { if (a.dataset.nav === page) a.classList.add('is-active'); });
 
+    // language: the same page (product, category, search) in the other language
+    $$('[data-lang]').forEach((a) => a.addEventListener('click', () => a.setAttribute('href', a.getAttribute('href').split(/[?#]/)[0] + location.search + location.hash), true));
     // search
     $$('.search').forEach(searchBox);
     // mobile nav
@@ -518,7 +527,7 @@
   };
 
   /* ---------- init ---------- */
-  window.Breistol = { $, $$, money, quote, card, reveal, ink, catRows, filterModal, find, fitRows, Cart, Wish, I, D };
+  window.Breistol = { rtl, $, $$, money, quote, card, reveal, ink, catRows, filterModal, find, fitRows, Cart, Wish, I, D };
   boot();
   document.addEventListener('DOMContentLoaded', () => {
     transitions(); header(); tilt(); magnetic(); dot(); dropdowns(); accordions(); counters(); updateBadges();

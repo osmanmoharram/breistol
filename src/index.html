@@ -162,7 +162,7 @@ document.addEventListener('breistol:ready', () => {
   // testimonials slider
   const track = $('.quotes__track'); let qi = 0;
   const per = () => innerWidth < 640 ? 1 : innerWidth < 1080 ? 2 : 3;
-  const go = (d) => { const n = track.children.length - per(); qi = Math.max(0, Math.min(n, qi + d)); const w = track.children[0].offsetWidth + 20; track.style.transform = `translateX(${qi * w}px)`; };
+  const go = (d) => { const n = track.children.length - per(); qi = Math.max(0, Math.min(n, qi + d)); const w = track.children[0].offsetWidth + 20; track.style.transform = `translateX(${(Breistol.rtl ? qi : -qi) * w}px)`; };
   $$('[data-q]').forEach((b) => b.addEventListener('click', () => go(b.dataset.q === 'next' ? 1 : -1)));
   setInterval(() => { if (qi >= track.children.length - per()) qi = -1; go(1); }, 5000);
 });

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping cart | Breistol</title>
+  <meta name="claude:search" content="A clickable Arabic, right-to-left online store design for Breistol, a maker of custom printed gift bags, boxes, wrapping paper, cards and labels. Browse categories, configure a product with quantity, finish and a logo upload, and try the cart, wishlist, account and thank-you pages. Maroon and kraft-paper styling with heavy animation, like a Salla store theme mockup.">
+  <meta name="description" content="Breistol: bags, boxes, wrapping paper and labels printed with your brand.">
+  <link rel="alternate" hreflang="ar" href="../cart.html">
+  <link rel="alternate" hreflang="en" href="cart.html">
+  <meta name="theme-color" content="#5D2121">
+  <link rel="icon" href="../assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/breistol.css?v=20261231zzv">
+  <script src="assets/js/data.js?v=20261231zzv" defer></script>
+  <script src="assets/js/breistol.js?v=20261231zzv" defer></script>
+</head>
+<body data-page="cart">
+<div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
+<div class="curtain" aria-hidden="true"><i class="curtain__mark"></i></div>
+<div class="announce" aria-label="Announcements">
+  <div class="marquee">
+    <div><span>Delivery to every city in Saudi Arabia</span><i class="dot"></i><span>Free artwork check before printing</span><i class="dot"></i><span>Up to 25% off orders of 1,000 pieces</span><i class="dot"></i><span>Shiny gold and silver foil printing</span><i class="dot"></i></div>
+    <div aria-hidden="true"><span>Delivery to every city in Saudi Arabia</span><i class="dot"></i><span>Free artwork check before printing</span><i class="dot"></i><span>Up to 25% off orders of 1,000 pieces</span><i class="dot"></i><span>Shiny gold and silver foil printing</span><i class="dot"></i></div>
+  </div>
+</div>
+<header class="header">
+  <div class="container header__in">
+    <button class="icon-btn menu-toggle" data-open-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 12h10M4 17h16"/></svg></button>
+    <a href="index.html" class="logo" aria-label="Breistol home">
+      <span class="logo__disc"><i></i></span>
+      <span><span class="logo__ar">Breistol</span></span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="category.html" data-nav="category">Store</a>
+      <a href="category.html?cat=bags" data-nav="bags">Bags</a>
+      <a href="category.html?cat=boxes" data-nav="boxes">Boxes</a>
+      <a href="category.html?cat=labels" data-nav="labels">Labels</a>
+      <a href="about.html" data-nav="about">About us</a>
+    </nav>
+    <div class="header__tools">
+      <a href="../cart.html" class="lang" data-lang lang="ar" hreflang="ar" aria-label="العربية">عربي</a>
+      <div class="search" role="search"><button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search bags, boxes, labels…" aria-label="Search the store" autocomplete="off" enterkeyhint="search"><div class="search__list" aria-live="polite" hidden></div></div>
+      <a href="account.html" class="icon-btn" aria-label="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a href="wishlist.html" class="icon-btn" aria-label="Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.6 12 20 12 20z"/></svg><span class="badge-count" data-wish-count>0</span></a>
+      <a href="cart.html" class="icon-btn" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge-count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+<div class="mnav" aria-hidden="true">
+  <div class="mnav__bg" data-close-menu></div>
+  <nav class="mnav__panel">
+    <button class="icon-btn" data-close-menu aria-label="Close" style="color:var(--cream);margin-bottom:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="search search--menu" role="search"><button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input type="search" placeholder="Search bags, boxes, labels…" aria-label="Search the store" autocomplete="off" enterkeyhint="search"><div class="search__list" aria-live="polite" hidden></div></div>
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="category.html" data-nav="category">Store</a>
+    <a href="category.html?cat=bags">Bags</a>
+    <a href="category.html?cat=boxes">Boxes</a>
+    <a href="category.html?cat=labels">Labels</a>
+    <a href="about.html" data-nav="about">About us</a>
+    <a href="../cart.html" class="lang lang--menu" data-lang lang="ar" hreflang="ar" aria-label="العربية">العربية</a>
+  </nav>
+</div>
+<div class="drawer" aria-label="Shopping cart">
+  <div class="drawer__bg" data-close-cart></div>
+  <aside class="drawer__panel">
+    <div class="drawer__head"><h3>Your cart</h3><button class="icon-btn" data-close-cart aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot">
+      <div class="summary__row"><span>Subtotal</span><b class="num" data-drawer-sub>0</b></div>
+      <a href="cart.html" class="btn btn--block">View cart and check out</a>
+      <button class="btn btn--ghost btn--block" data-close-cart>Continue shopping</button>
+    </div>
+  </aside>
+</div>
+<main>
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="container">
+    <nav class="crumbs" data-reveal="fade"><a href="index.html">Home</a><span>Cart</span></nav>
+    <h1 data-split>Shopping cart</h1>
+    <p class="muted" id="cart-sub"></p>
+  </div>
+</section>
+
+<section class="container" style="padding-bottom:60px">
+  <div class="cart">
+    <div id="items"></div>
+
+    <aside class="summary kraft" id="summary" data-reveal="side">
+      <h3>Order summary</h3>
+      <div class="ship-bar">
+        <small id="ship-msg"></small>
+        <div class="ship-bar__track"><span class="ship-bar__fill"></span><span class="ship-bar__truck">🚚</span></div>
+      </div>
+      <label class="gift-toggle"><input type="checkbox" id="gift" hidden><span class="switch"></span><span><b>Wrap it as a gift</b><br><small>Gift card and satin ribbon · <span class="sar" dir="ltr"><i></i>15<span class="sar__t"> SAR</span></span></small></span></label>
+      <div class="summary__row"><span>Subtotal</span><span class="num" id="s-sub"></span></div>
+      <div class="summary__row"><span>Shipping</span><span class="num" id="s-ship"></span></div>
+      <div class="summary__row" id="row-gift" hidden><span>Gift wrapping</span><span class="num"><span class="sar" dir="ltr"><i></i>15.00<span class="sar__t"> SAR</span></span></span></div>
+      <div class="summary__row" id="row-disc" hidden><span>Discount</span><span class="num" id="s-disc"></span></div>
+      <div class="summary__row"><span>VAT (15%) included</span><span class="num" id="s-vat"></span></div>
+      <form class="coupon" id="coupon"><input placeholder="Discount code" aria-label="Discount code"><button class="btn btn--sm">Apply</button></form>
+      <div class="summary__row total"><span>Total</span><b class="num" id="s-total"></b></div>
+      <a href="thank-you.html" class="btn btn--block" id="checkout" style="margin-top:14px" data-magnetic>Check out</a>
+      <ul class="pay" style="justify-content:center;margin-top:16px" aria-label="Payment methods"><li><img src="../assets/img/pay/mada.svg" alt="mada"></li><li><img src="../assets/img/pay/visa.svg" alt="Visa"></li><li><img src="../assets/img/pay/apple-pay.svg" alt="Apple Pay"></li><li><img src="../assets/img/pay/tabby.svg" alt="Tabby"></li></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow">Complete the packaging</span><h2 class="title" data-split>You may <em>also like</em></h2></div></div>
+    <div class="grid" id="upsell"></div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('breistol:ready', () => {
+  const { D, $, $$, money, card, reveal, Cart, I } = Breistol;
+  const FREE = 500, SHIP = 35;   // demo thresholds
+  let discount = 0;
+
+  // demo: seed the cart the first time so the page isn't empty
+  if (!Cart.items().length && !BreistolSS.get('b-seeded')) {
+    BreistolSS.set('b-seeded', 1);
+    const seed = (id, tier, finish) => { const p = D.byId(id), q = Breistol.quote(p, tier, finish), f = D.finishes.find((x) => x.id === finish);
+      return { key: [id, tier, finish, 'white'].join('|'), id, name: p.name, img: p.images[0], tier, finish, finishName: f.name, color: 'white', colorName: 'White', unit: q.unit, total: q.total, packs: 1 }; };
+    Breistol.Cart.save(([seed('custom-bag', 250, 'gold'), seed('closing-sticker', 500, 'print')]));
+  }
+
+  function row(x, i) {
+    return `<article class="cart-item" style="--i:${i}" data-key="${x.key}">
+      <a class="cart-item__img" href="product.html?id=${x.id}"><img src="${x.img}" alt=""></a>
+      <div class="cart-item__info">
+        <h3><a href="product.html?id=${x.id}">${x.name}</a></h3>
+        <div class="meta"><span>${x.tier} pcs</span><span>${x.finishName}</span><span>${x.colorName || ''}</span></div>
+        <small class="muted">${money(x.unit)} per piece</small>
+      </div>
+      <button class="remove" data-remove aria-label="Remove ${x.name} from the cart">${I.trash}</button>
+      <div class="cart-item__foot"><div class="qty"><button data-d="1" aria-label="Increase">+</button><input value="${x.packs}" style="--n:${String(x.packs).length}" aria-label="Number of orders" readonly><button data-d="-1" aria-label="Decrease">−</button></div>
+      <span class="cart-item__total num">${money(x.total * x.packs)}</span></div>
+    </article>`;
+  }
+
+  function totals() {
+    const items = Cart.items(), sub = Cart.subtotal();
+    const ship = sub >= FREE || !items.length ? 0 : SHIP;
+    const gift = $('#gift').checked ? 15 : 0;
+    const disc = sub * discount;
+    const total = Math.max(0, sub + ship + gift - disc);
+    $('#s-sub').innerHTML = money(sub);
+    $('#s-ship').innerHTML = ship ? money(ship) : 'Free ✦';
+    $('#row-gift').hidden = !gift;
+    $('#row-disc').hidden = !disc; $('#s-disc').innerHTML = '− ' + money(disc);
+    $('#s-vat').innerHTML = money(total - total / 1.15);
+    const t = $('#s-total'); t.innerHTML = `<span class="roll">${money(total)}</span>`;
+    const pct = Math.min(100, sub / FREE * 100);
+    const s = $('#summary'); s.style.setProperty('--w', pct + '%');
+    $('.ship-bar__fill').style.width = pct + '%';
+    const truck = $('.ship-bar__truck'); truck.style.insetInlineStart = pct + '%'; truck.classList.add('drive'); setTimeout(() => truck.classList.remove('drive'), 1200);
+    $('#ship-msg').innerHTML = sub >= FREE ? '🎉 You’ve got <b>free shipping</b>' : `Add <b>${money(FREE - sub)}</b> more for free shipping`;
+    $('#cart-sub').textContent = items.length ? `${items.length} product${items.length === 1 ? '' : 's'} in your cart` : '';
+    $('#checkout').classList.toggle('is-loading', false);
+  }
+
+  function render() {
+    const items = Cart.items();
+    $('#items').innerHTML = items.length ? items.map(row).join('') :
+      `<div class="empty"><div class="empty__box">${I.box}</div><h3>Your cart is empty</h3><p>Browse our products and choose your packaging.</p><a href="category.html" class="btn">Shop now</a></div>`;
+    Breistol.fitRows();
+    totals();
+  }
+
+  $('#items').addEventListener('click', (e) => {
+    const it = e.target.closest('.cart-item'); if (!it) return;
+    const key = it.dataset.key;
+    if (e.target.closest('[data-remove]')) {
+      it.style.maxHeight = it.offsetHeight + 'px'; void it.offsetWidth;
+      it.classList.add('is-removing');
+      setTimeout(() => { Cart.remove(key); if (!Cart.items().length) render(); else totals(); it.remove(); }, 650);
+      Breistol.$ && window.BreistolToast('Removed from your cart');
+    }
+    const d = e.target.closest('[data-d]');
+    if (d) {
+      const x = Cart.items().find((y) => y.key === key);
+      const n = $('input', it); n.value = Math.max(1, x.packs + +d.dataset.d); n.style.setProperty('--n', n.value.length); // first, so the list knows this change is its own
+      Cart.setPacks(key, x.packs + +d.dataset.d);
+      const nx = Cart.items().find((y) => y.key === key);
+      const tot = $('.cart-item__total', it); tot.innerHTML = `<span class="roll">${money(nx.total * nx.packs)}</span>`; Breistol.fitRows();
+      totals();
+    }
+  });
+  $('#gift').addEventListener('change', totals);
+  $('#coupon').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget, v = $('input', f).value.trim().toUpperCase();
+    if (v === 'BREISTOL10') { discount = .10; window.BreistolToast('10% discount applied ✦'); window.BreistolConfetti(40); totals(); }
+    else { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); window.BreistolToast('That code isn’t valid'); }
+  });
+  $('#checkout').addEventListener('click', () => { $('#checkout').classList.add('is-loading'); });
+
+  $('#upsell').innerHTML = ['card', 'closing-sticker', 'butter-paper', 'rapping-paper'].map((id, i) => card(D.byId(id), i)).join('');
+  render();
+  document.addEventListener('cart:change', () => { const now = Cart.items().map((x) => x.key + x.packs).join(), shown = $$('.cart-item:not(.is-removing)').map((x) => x.dataset.key + $('input', x).value).join(); if (now !== shown) { if (!$('.cart-item.is-removing')) render(); } else totals(); });
+});
+</script>
+</main>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="index.html" class="logo"><span class="logo__disc"><i></i></span><span><span class="logo__ar" style="color:var(--cream)">Breistol</span></span></a>
+      <p style="margin-top:24px;max-width:340px">We turn your brand into packaging people talk about: bags, boxes, wrapping paper, cards and labels, printed with care.</p>
+      <form class="newsletter" onsubmit="event.preventDefault();BreistolToast('Thank you! We’ll send you our latest')"><input type="email" placeholder="Your email" required aria-label="Email"><button class="btn btn--sm btn--light">Subscribe</button></form>
+      <ul class="pay" aria-label="Payment methods"><li><img src="../assets/img/pay/mada.svg" alt="mada"></li><li><img src="../assets/img/pay/visa.svg" alt="Visa"></li><li><img src="../assets/img/pay/apple-pay.svg" alt="Apple Pay"></li><li><img src="../assets/img/pay/stc-pay.svg" alt="STC Pay"></li><li><img src="../assets/img/pay/tabby.svg" alt="Tabby"></li></ul>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c3 0 5 2.2 5 5v3l2 1-2 1c-.5 2-2 3-2 3l2 2c-2 0-3 1-5 1s-3-1-5-1l2-2s-1.5-1-2-3l-2-1 2-1V8c0-2.8 2-5 5-5z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Shop</h4><a href="category.html?cat=bags">Bags</a><a href="category.html?cat=boxes">Boxes</a><a href="category.html?cat=paper">Wrapping paper</a><a href="category.html?cat=print">Cards & stickers</a><a href="category.html?cat=labels">Labels</a></div>
+    <div><h4>Help</h4><a href="about.html">About us</a><a href="about.html#faq">FAQ</a><a href="#">Exchanges</a><a href="#">Shipping</a><a href="#">Contact us</a></div>
+    <div><h4>My account</h4><a href="account.html">My orders</a><a href="wishlist.html">Favorites</a><a href="cart.html">Cart</a><a href="account.html#profile">My details</a></div>
+  </div>
+  <div class="footer__big" aria-hidden="true"><i></i></div>
+  <div class="container footer__bottom">
+    <span>© <span data-year></span> Breistol. All rights reserved.</span>
+  </div>
+</footer>
+</body>
+</html>

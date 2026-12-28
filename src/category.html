@@ -10,7 +10,7 @@
 
 <section class="section" style="padding-top:50px">
   <div class="container listing">
-    <!-- computers: a sidebar. phones and tablets: the same filters in a modal, opened by the الفلاتر button -->
+    <!-- computers: a sidebar. phones and tablets: the same filters in a modal, opened by the filters button -->
     <div class="fmodal" id="filters">
       <div class="fmodal__bg" data-close-filters></div>
       <aside class="filters" id="filters-panel" aria-labelledby="filters-title" tabindex="-1">
@@ -89,8 +89,8 @@ document.addEventListener('breistol:ready', () => {
         if (im) {
           const old = [...box.children], o = { duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' };
           box.append(im);
-          im.animate([{ transform: 'translateX(-100%)' }, { transform: 'none' }], o);
-          old.forEach((e) => { e.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], o).onfinish = () => e.remove(); });
+          im.animate([{ transform: `translateX(${Breistol.rtl ? -100 : 100}%)` }, { transform: 'none' }], o);
+          old.forEach((e) => { e.animate([{ transform: 'none' }, { transform: `translateX(${Breistol.rtl ? 100 : -100}%)` }], o).onfinish = () => e.remove(); });
         }
       }
       timer = setTimeout(next, EVERY);
