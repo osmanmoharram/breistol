@@ -565,28 +565,29 @@ p { margin: 0 0 1em; }
 .newsletter input { flex: 1; width: 0; min-width: 0; background: none; border: 0; outline: 0; padding-inline: 16px; color: var(--cream); }
 .socials { display: flex; gap: 8px; }
 /* the company behind the brand, with its registration and VAT numbers */
-.legal { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.legal { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 20px 0 0; padding: 0; list-style: none; }
 .legal li { display: flex; align-items: center; gap: 8px; }
 .legal__owner { flex-basis: 100%; }
-.legal svg { flex: none; width: 32px; height: 32px; color: var(--beige); }
 .legal img { flex: none; width: 32px; height: 36px; object-fit: contain; }
 .legal span { font-size: .72rem; line-height: 1.5; color: rgba(247,240,230,.6); white-space: nowrap; }
 .legal b { display: block; direction: ltr; font: 500 .8rem/1.4 var(--font-body); color: var(--cream); }
 [dir="rtl"] .legal b { text-align: right; }
 [dir="rtl"] .legal__owner b { direction: rtl; }
+.legal__owner { align-items: flex-start !important; }
+.legal__owner i { display: block; font-style: normal; line-height: 1.65; }
+.legal__owner small { font-size: inherit; font-weight: 400; color: rgba(247,240,230,.6); }
 /* laptops: a row of their own between the columns and the big word; in Arabic it fills the space beside the tall last letter */
 @media (min-width: 1081px) and (not (pointer: coarse)), (min-width: 1501px) {
   [dir] .footer__about { display: contents; }
   [dir] .footer__about > p { grid-column: 1; grid-row: 2 / 5; }
-  [dir] .legal { --s: min(100vw - 40px, 1240px); position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: calc(100% + var(--s) * .07); margin: 0; flex-wrap: nowrap; gap: clamp(28px, 4vw, 56px); }
+  [dir] .legal { --s: min(100vw - 40px, 1240px); position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: calc(100% + var(--s) * .07); margin: 0; flex-wrap: nowrap; align-items: flex-start; gap: clamp(40px, 14.6vw - 118px, 72px); }
   [dir] .legal li { flex: none; gap: 12px; }
-  [dir] .legal svg { width: 44px; height: 44px; stroke-width: 1.2; }
   [dir] .legal img { width: 46px; height: 50px; }
   [dir] .legal span { font-size: .8rem; }
   [dir] .legal b { font-size: .95rem; margin-top: 2px; }
   /* the English letters are all tall, so the word starts under the row */
   [dir="ltr"] .legal { top: calc(100% + 44px); }
-  [dir="ltr"] .footer__grid + .footer__big { margin-top: 162px; }
+  [dir="ltr"] .footer__grid + .footer__big { margin-top: 204px; }
 }
 .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(247,240,230,.08); transition: .4s var(--ease-spring); }
 .socials a:hover { background: var(--beige); color: var(--maroon-deep); transform: translateY(-4px) rotate(-10deg); }
