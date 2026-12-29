@@ -1074,14 +1074,14 @@ input:checked + .switch::after { transform: translateX(-20px); }
 .sar i { display: inline-block; width: .74em; height: .83em; margin-right: .24em; vertical-align: -.07em; background: currentColor; -webkit-mask: url(../img/riyal.svg) center / contain no-repeat; mask: url(../img/riyal.svg) center / contain no-repeat; }
 .sar__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* order cards: one plain card in the cart card's style. Number and badge on top, progress in the middle, total at the bottom */
+/* order cards: one plain card in the cart card's style. Number and badge on top, progress in the middle, product count and total at the bottom */
 .order__head { display: contents; }
 .order__head > * { grid-row: 1; grid-column: 1; }
 .order__head > div > b { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.3; }
 .order__head > .status { justify-self: end; align-self: start; font-size: .74rem; padding: 4px 12px; }
 .order .timeline { grid-row: 2; margin: 24px 0; }
 .order__head > .num { grid-row: 3; display: flex; justify-content: space-between; align-items: center; font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
-.order__total { font-size: .95rem; color: var(--ink-soft); }
+.order__count { font-size: .95rem; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .order { padding: 18px; }
   .order__head > div > b { font-size: 1.15rem; }
