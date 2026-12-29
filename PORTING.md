@@ -107,7 +107,7 @@ The pages carry no "sample" labels, so this list is the only record of what is m
 | Coupon | BRISTOL10 | `src/cart.html` |
 | Customer account | Member since 2025, orders #10482 and #10317 | `src/account.html` |
 | Order confirmation | Order #10512 | `src/thank-you.html` |
-| Company details | Company شركة ورقة وشريط للتجارة (Paper & Ribbon Trading Co.), commercial registration 1010000000 and VAT number 300000000000003. All made up, must be the real ones before the store opens | `src/partials/footer.html`, `src/en.json` |
+| Company details | Company شركة ورقة وشريط للتجارة (Paper & Ribbon Trading Co.), commercial registration 1010000000 and VAT number 300000000000003. All made up, must be the real ones before the store opens. The official registration and VAT logos beside them must not go live until the real numbers are in, and only then link to the official pages | `src/partials/footer.html`, `src/en.json` |
 | WhatsApp and social links | Empty links | footer and call-to-action buttons |
 
 The photos show customers' brands (Noor, Khimar, Jumana and others). Make sure the store is allowed to show them as portfolio pieces.

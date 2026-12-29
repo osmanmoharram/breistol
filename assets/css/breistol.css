@@ -569,6 +569,7 @@ p { margin: 0 0 1em; }
 .legal li { display: flex; align-items: center; gap: 8px; }
 .legal__owner { flex-basis: 100%; }
 .legal svg { flex: none; width: 32px; height: 32px; padding: 6px; border-radius: 9px; background: rgba(223,203,169,.14); color: var(--beige); }
+.legal img { flex: none; width: 32px; height: 36px; object-fit: contain; }
 .legal span { font-size: .72rem; line-height: 1.5; color: rgba(247,240,230,.6); white-space: nowrap; }
 .legal b { display: block; direction: ltr; font: 500 .8rem/1.4 var(--font-body); color: var(--cream); }
 [dir="rtl"] .legal b { text-align: right; }
@@ -580,6 +581,7 @@ p { margin: 0 0 1em; }
   [dir="rtl"] .legal { --s: min(100vw - 40px, 1240px); position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: calc(100% + var(--s) * .065); width: calc(var(--s) * .72); margin: 0; flex-wrap: nowrap; gap: 14px; }
   [dir="rtl"] .legal li { flex: 1 1 auto; gap: 12px; padding: clamp(16px, 1.700vw, 24px) clamp(12px, 1.300vw, 18px); border: 1px solid rgba(223,203,169,.16); border-radius: 18px; background: rgba(247,240,230,.04); }
   [dir="rtl"] .legal svg { width: 44px; height: 44px; padding: 9px; border-radius: 13px; }
+  [dir="rtl"] .legal img { width: 46px; height: 50px; margin-block: -3px; }
   [dir="rtl"] .legal span { font-size: .8rem; }
   [dir="rtl"] .legal b { font-size: .95rem; margin-top: 2px; }
 }
