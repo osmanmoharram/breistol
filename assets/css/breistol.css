@@ -1282,7 +1282,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 @media (min-width: 600px) and (max-width: 699px) { .footer__big { margin-top: -28px; } }
 /* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
 [dir="ltr"] .footer__big { margin-top: 34px; /* gone completely a little above the bottom of the letters */
-  --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.22) 40%, rgba(223,203,169,.06) 68%, rgba(223,203,169,0) 86%); }
+  --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.42) 45%, rgba(223,203,169,.2) 74%, rgba(223,203,169,.06) 86%, rgba(223,203,169,0) 93%); }
 @media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 60px; } }
 [dir="ltr"] .footer__big i { --w: calc(var(--share, .9) * min(100vw - 40px, 1240px)); width: auto; aspect-ratio: auto; -webkit-mask: none; mask: none;
   height: .688em; font: 700 calc(var(--w) / 2.961)/.869 var(--font-display); white-space: nowrap; color: transparent;
