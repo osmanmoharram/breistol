@@ -1077,11 +1077,14 @@ input:checked + .switch::after { transform: translateX(-20px); }
 /* order cards: one plain card in the cart card's style. Number and badge on top, progress in the middle, product count and total at the bottom */
 .order__head { display: contents; }
 .order__head > * { grid-row: 1; grid-column: 1; }
+.order__head > div { display: flex; flex-wrap: wrap; align-items: baseline; padding-inline-end: 98px; } /* number, dot, date on one line; the space at the end is the badge's */
+.order__head > div > .muted { white-space: nowrap; }
+.order__head > div > .muted::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-inline: 8px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .order__head > div > b { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.3; }
 .order__head > .status { justify-self: end; align-self: start; font-size: .74rem; padding: 4px 12px; }
 .order .timeline { grid-row: 2; margin: 24px 0; }
 .order__head > .num { grid-row: 3; display: flex; justify-content: space-between; align-items: center; font-size: 1.5rem; font-weight: 400; line-height: 1.2; }
-.order__count { font-size: .95rem; color: var(--ink-soft); }
+.order__count { font-size: 1.15rem; color: var(--ink-soft); }
 @media (max-width: 640px) {
   .order { padding: 18px; }
   .order__head > div > b { font-size: 1.15rem; }
@@ -1091,7 +1094,12 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .order .timeline.is-in span.ok::before { box-shadow: 0 0 0 4px rgba(93,33,33,.1); }
   .order .timeline.is-in span.now::before { background: radial-gradient(circle, var(--maroon) 0 4px, var(--paper) 4.5px); }
   .order__head > .num { font-size: 1.35rem; }
+  .order__count { font-size: 1.05rem; }
+  .order__head > div > .muted::before { margin-inline: 6px; }
 }
+/* narrowest phones: no room beside the badge, so the date goes under the number, without the dot */
+@media (max-width: 355px) { .order__head > div > .muted { flex-basis: 100%; } .order__head > div > .muted::before { display: none; } }
+@media (max-width: 389px) { [dir="ltr"] .order__head > div > .muted { flex-basis: 100%; } [dir="ltr"] .order__head > div > .muted::before { display: none; } }
 
 /* very narrow phones: the header icons were running 6px off the side */
 @media (max-width: 339px) {
