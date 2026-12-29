@@ -575,7 +575,6 @@ p { margin: 0 0 1em; }
 [dir="rtl"] .legal__owner b { direction: rtl; }
 .legal__owner { align-items: flex-start !important; }
 .legal__owner i { display: block; font-style: normal; line-height: 1.65; }
-.legal__owner small { font-size: inherit; font-weight: 400; color: rgba(247,240,230,.6); }
 /* laptops: a row of their own between the columns and the big word; in Arabic it fills the space beside the tall last letter */
 @media (min-width: 1081px) and (not (pointer: coarse)), (min-width: 1501px) {
   [dir] .footer__about { display: contents; }
@@ -587,7 +586,7 @@ p { margin: 0 0 1em; }
   [dir] .legal b { font-size: .95rem; margin-top: 2px; }
   /* the English letters are all tall, so the word starts under the row */
   [dir="ltr"] .legal { top: calc(100% + 44px); }
-  [dir="ltr"] .footer__grid + .footer__big { margin-top: 204px; }
+  [dir="ltr"] .footer__grid + .footer__big { margin-top: 224px; }
 }
 .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(247,240,230,.08); transition: .4s var(--ease-spring); }
 .socials a:hover { background: var(--beige); color: var(--maroon-deep); transform: translateY(-4px) rotate(-10deg); }
