@@ -1285,7 +1285,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .pay { grid-column: 5; grid-row: 2; margin-block: 36px 0; }
   .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
   /* the big word: centred, its last faded bit tucked behind the bottom line */
-  .footer__big { --share: .95; margin-top: -4px; overflow: hidden; }
+  .footer__big { --share: .95; margin-top: 18px; overflow: hidden; }
   [dir="rtl"] .footer__big { --share: .85; }
   .footer__big i { margin-bottom: -14px; }
   [dir="rtl"] .footer__big i { margin-bottom: calc(-.024 * min(100vw - 40px, 1240px)); }
