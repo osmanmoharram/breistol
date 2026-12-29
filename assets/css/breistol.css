@@ -1343,4 +1343,5 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > :is(.newsletter, .pay, .socials) { order: 2; }
   .footer__grid > :first-child > .newsletter { margin-top: 48px; }
   .footer__about > .legal { order: 3; margin-top: 44px; }
+  .legal li { flex-basis: 100%; } /* registration and VAT numbers one under the other, as on laptops */
 }
