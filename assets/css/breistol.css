@@ -1330,3 +1330,17 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .sticky-buy .btn { flex: none; padding-inline: 18px; }
 }
 @media (max-width: 359px) { .sticky-buy img { display: none; } }
+/* footer on phones, top to bottom: logo and description, link lists, email with payment logos and social buttons, company details */
+@media (max-width: 599px) {
+  .footer__grid { row-gap: 0; }
+  .footer__grid > :first-child, .footer__about { display: contents; }
+  .footer__grid > :first-child > *, .footer__about > * { grid-column: 1 / -1; min-width: 0; }
+  .footer__grid > :first-child > :not(.logo), .footer__about > * { width: 0; min-width: min(100%, var(--most, 100%)); } /* so the link columns take only the width they need */
+  .footer__grid > :first-child > :is(.newsletter, .pay) { --most: 420px; }
+  .footer__about > p { --most: 340px; }
+  .footer__grid > :first-child > .logo { justify-self: start; }
+  .footer__grid > :not(:first-child) { order: 1; margin-top: 44px; }
+  .footer__grid > :first-child > :is(.newsletter, .pay, .socials) { order: 2; }
+  .footer__grid > :first-child > .newsletter { margin-top: 48px; }
+  .footer__about > .legal { order: 3; margin-top: 44px; }
+}
