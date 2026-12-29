@@ -1261,6 +1261,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
   /* the big word: centred, its last faded bit tucked behind the bottom line */
   .footer__big { --share: .6; margin-top: -4px; overflow: hidden; }
+  [dir="ltr"] .footer__big { --share: .7; }
   .footer__big i { margin-bottom: -14px; }
 }
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
@@ -1274,6 +1275,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .newsletter { grid-column: 2; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 2; grid-row: 2; margin-block: 32px 0; }
   .footer__grid > :first-child > .socials { grid-column: 2; grid-row: 3; margin-top: 32px; }
+  .footer__big, [dir] .footer__big { --share: .9; }
   .footer__big { overflow: visible; margin-top: calc(-107px - (min(100vw, 1280px) - 700px) * .204); --share: .9; } /* same gap to the links at every width */
   .footer__big i { margin-bottom: 0; }
 }
