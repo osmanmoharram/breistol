@@ -1342,6 +1342,8 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :not(:first-child) { order: 1; margin-top: 44px; }
   .footer__grid > :first-child > :is(.newsletter, .pay, .socials) { order: 2; }
   .footer__grid > :first-child > .newsletter { margin-top: 48px; }
-  .footer__about > .legal { order: 3; margin-top: 44px; }
-  .legal li { flex-basis: 100%; } /* registration and VAT numbers one under the other, as on laptops */
+  .footer__about > .legal { order: 3; margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) max-content; grid-template-rows: auto 1fr auto; align-items: start; gap: 12px 16px; } /* company beside the two stacked numbers, contact under them */
+  .legal__owner { grid-row: 1 / 3; }
+  .legal__owner span { white-space: normal; }
+  .legal li:nth-child(n+2):not(.legal__contact) { grid-column: 2; }
 }
