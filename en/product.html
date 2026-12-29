@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product details | Breistol</title>
-  <meta name="claude:search" content="A clickable Arabic, right-to-left online store design for Breistol, a maker of custom printed gift bags, boxes, wrapping paper, cards and labels. Browse categories, configure a product with quantity, finish and a logo upload, and try the cart, wishlist, account and thank-you pages. Maroon and kraft-paper styling with heavy animation, like a Salla store theme mockup.">
-  <meta name="description" content="Breistol: bags, boxes, wrapping paper and labels printed with your brand.">
+  <title>Product details | Bristol</title>
+  <meta name="claude:search" content="A clickable Arabic, right-to-left online store design for Bristol, a maker of custom printed gift bags, boxes, wrapping paper, cards and labels. Browse categories, configure a product with quantity, finish and a logo upload, and try the cart, wishlist, account and thank-you pages. Maroon and kraft-paper styling with heavy animation, like a Salla store theme mockup.">
+  <meta name="description" content="Bristol: bags, boxes, wrapping paper and labels printed with your brand.">
   <link rel="alternate" hreflang="ar" href="../product.html">
   <link rel="alternate" hreflang="en" href="product.html">
   <meta name="theme-color" content="#5D2121">
@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/breistol.css?v=20261231zzzd">
-  <script src="assets/js/data.js?v=20261231zzzd" defer></script>
-  <script src="assets/js/breistol.js?v=20261231zzzd" defer></script>
+  <link rel="stylesheet" href="../assets/css/breistol.css?v=20261231zzzj">
+  <script src="assets/js/data.js?v=20261231zzzj" defer></script>
+  <script src="assets/js/breistol.js?v=20261231zzzj" defer></script>
 </head>
 <body data-page="product">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -29,9 +29,9 @@
 <header class="header">
   <div class="container header__in">
     <button class="icon-btn menu-toggle" data-open-menu aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 12h10M4 17h16"/></svg></button>
-    <a href="index.html" class="logo" aria-label="Breistol home">
+    <a href="index.html" class="logo" aria-label="Bristol home">
       <span class="logo__disc"><i></i></span>
-      <span><span class="logo__ar">Breistol</span></span>
+      <span><span class="logo__ar">Bristol</span></span>
     </a>
     <nav class="nav" aria-label="Main menu">
       <a href="index.html" data-nav="home">Home</a>
@@ -177,7 +177,7 @@ document.addEventListener('breistol:ready', () => {
   const p = D.byId(new URLSearchParams(location.search).get('id')) || D.products[0];
   const cat = D.catById(p.cat);
   const cfg = { tier: 100, finish: 'print', color: 'white' };
-  document.title = `${p.name} | Breistol`;
+  document.title = `${p.name} | Bristol`;
 
   $('#crumb-cat').textContent = cat.name; $('#crumb-cat').href = `category.html?cat=${cat.id}`;
   $('#crumb-name').textContent = p.name;
@@ -281,7 +281,7 @@ document.addEventListener('breistol:ready', () => {
 <footer class="footer">
   <div class="container footer__grid">
     <div>
-      <a href="index.html" class="logo"><span class="logo__disc"><i></i></span><span><span class="logo__ar" style="color:var(--cream)">Breistol</span></span></a>
+      <a href="index.html" class="logo"><span class="logo__disc"><i></i></span><span><span class="logo__ar" style="color:var(--cream)">Bristol</span></span></a>
       <p style="margin-top:24px;max-width:340px">We turn your brand into packaging people talk about: bags, boxes, wrapping paper, cards and labels, printed with care.</p>
       <form class="newsletter" onsubmit="event.preventDefault();BreistolToast('Thank you! We’ll send you our latest')"><input type="email" placeholder="Your email" required aria-label="Email"><button class="btn btn--sm btn--light">Subscribe</button></form>
       <ul class="pay" aria-label="Payment methods"><li><img src="../assets/img/pay/mada.svg" alt="mada"></li><li><img src="../assets/img/pay/visa.svg" alt="Visa"></li><li><img src="../assets/img/pay/apple-pay.svg" alt="Apple Pay"></li><li><img src="../assets/img/pay/stc-pay.svg" alt="STC Pay"></li><li><img src="../assets/img/pay/tabby.svg" alt="Tabby"></li></ul>
@@ -298,7 +298,7 @@ document.addEventListener('breistol:ready', () => {
   </div>
   <div class="footer__big" aria-hidden="true"><i></i></div>
   <div class="container footer__bottom">
-    <span>© <span data-year></span> Breistol. All rights reserved.</span>
+    <span>© <span data-year></span> Bristol. All rights reserved.</span>
   </div>
 </footer>
 </body>

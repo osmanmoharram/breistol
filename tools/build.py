@@ -12,7 +12,7 @@ def english(s,name):
         if a in s: used.add(a); s=s.replace(a,b)
     def one(m):
         t=m.group(0); k=t.strip()
-        if k.endswith(' | Breistol'): k=k[:-11] # page titles
+        if k.endswith(' | Bristol'): k=k[:-10] # page titles
         if k not in EN['text']: missing.add(f'{name}: {k}'); return t
         used.add(k); return t.replace(k,EN['text'][k])
     return '\n'.join(l if '[any language]' in l else AR.sub(one,l) for l in s.split('\n'))

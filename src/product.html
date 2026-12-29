@@ -99,7 +99,7 @@ document.addEventListener('breistol:ready', () => {
   const p = D.byId(new URLSearchParams(location.search).get('id')) || D.products[0];
   const cat = D.catById(p.cat);
   const cfg = { tier: 100, finish: 'print', color: 'white' };
-  document.title = `${p.name} | بريستول Breistol`;
+  document.title = `${p.name} | بريستول Bristol`;
 
   $('#crumb-cat').textContent = cat.name; $('#crumb-cat').href = `category.html?cat=${cat.id}`;
   $('#crumb-name').textContent = p.name;

@@ -1,6 +1,6 @@
-# Breistol (بريستول) store design: Salla porting guide
+# Bristol (بريستول) store design: Salla porting guide
 
-This folder is a working, clickable prototype of the Breistol store in plain HTML, CSS and JS. It's Arabic-first and RTL, and it uses no frameworks or dependencies. It's built so you can move it into a **Salla Twilight theme** (a fork of Salla's official starter theme, [theme-raed](https://github.com/SallaApp/theme-raed)) page by page.
+This folder is a working, clickable prototype of the Bristol store in plain HTML, CSS and JS. It's Arabic-first and RTL, and it uses no frameworks or dependencies. It's built so you can move it into a **Salla Twilight theme** (a fork of Salla's official starter theme, [theme-raed](https://github.com/SallaApp/theme-raed)) page by page.
 
 ## 1. Preview
 
@@ -11,7 +11,7 @@ cd store-design
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-The cart and wishlist are saved in `localStorage`. On their first visit, the cart and wishlist pages fill themselves with demo items. To try the coupon, enter **BREISTOL10**.
+The cart and wishlist are saved in `localStorage`. On their first visit, the cart and wishlist pages fill themselves with demo items. To try the coupon, enter **BRISTOL10**.
 
 ## 2. Files
 
@@ -104,7 +104,7 @@ The pages carry no "sample" labels, so this list is the only record of what is m
 | Riyal symbol | Official symbol (`assets/img/riyal.svg`, the shape published by the Saudi Central Bank, taken from the Wikimedia Commons copy). It always goes to the left of the number with a space. Prices come from `money()` in `breistol.js`, which returns markup, or use the same `.sar` markup by hand | `assets/js/breistol.js`, `src/cart.html`, `src/account.html` |
 | Shipping | Free from 500 SAR, otherwise 35 SAR | `src/cart.html` |
 | Gift wrap | 15 SAR | `src/cart.html` |
-| Coupon | BREISTOL10 | `src/cart.html` |
+| Coupon | BRISTOL10 | `src/cart.html` |
 | Customer account | Member since 2025, orders #10482 and #10317 | `src/account.html` |
 | Order confirmation | Order #10512 | `src/thank-you.html` |
 | WhatsApp and social links | Empty links | footer and call-to-action buttons |

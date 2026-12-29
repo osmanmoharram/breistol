@@ -118,7 +118,7 @@ document.addEventListener('breistol:ready', () => {
   $('#coupon').addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.currentTarget, v = $('input', f).value.trim().toUpperCase();
-    if (v === 'BREISTOL10') { discount = .10; window.BreistolToast('تم تطبيق خصم 10% ✦'); window.BreistolConfetti(40); totals(); }
+    if (v === 'BRISTOL10') { discount = .10; window.BreistolToast('تم تطبيق خصم 10% ✦'); window.BreistolConfetti(40); totals(); }
     else { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); window.BreistolToast('الكود غير صحيح'); }
   });
   $('#checkout').addEventListener('click', () => { $('#checkout').classList.add('is-loading'); });

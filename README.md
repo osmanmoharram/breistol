@@ -1,6 +1,6 @@
-# Breistol (بريستول): store design
+# Bristol (بريستول): store design
 
-A clickable design prototype for the Breistol Salla store. It's Arabic (right-to-left) and English (left-to-right), with heavy animation.
+A clickable design prototype for the Bristol Salla store. It's Arabic (right-to-left) and English (left-to-right), with heavy animation.
 
 - **Live preview:** https://osmanmoharram.github.io/breistol/
 - Pages: `index.html` (home), `category.html`, `product.html`, `cart.html`, `wishlist.html`, `account.html`, `about.html`, `thank-you.html`
