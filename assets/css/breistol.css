@@ -547,8 +547,9 @@ p { margin: 0 0 1em; }
 .footer .logo { display: inline-flex; padding: 0; }
 /* fades out towards the bottom line */
 /* on wide screens it slides up into the empty space beside the social buttons */
-.footer__big { position: relative; margin-top: -70px; display: grid; justify-items: center; pointer-events: none; }
-.footer__big i { display: block; width: clamp(275px, 48vw, 690px); aspect-ratio: 452/248; background: linear-gradient(to bottom, rgba(223,203,169,.55) 0%, rgba(223,203,169,0) 96%);
+.footer__big { --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.24) 45%, rgba(223,203,169,.07) 78%, rgba(223,203,169,0));
+  position: relative; margin-top: -70px; display: grid; justify-items: center; pointer-events: none; }
+.footer__big i { display: block; width: clamp(275px, 48vw, 690px); aspect-ratio: 452/248; background: var(--word-fade);
   -webkit-mask: url(../img/logo-mark.svg) center / contain no-repeat; mask: url(../img/logo-mark.svg) center / contain no-repeat; }
 .footer__bottom { position: relative; text-align: center; border-top: 1px solid rgba(247,240,230,.12); padding-block: 22px; font-size: .85rem; }
 .pay { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -1260,11 +1261,12 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .newsletter { grid-column: 5; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 5; grid-row: 2; margin-block: 36px 0; }
   .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
-  .footer__big { margin-top: 10px; --share: .7; }
+  /* the big word starts at the side the page starts from: far right in Arabic, far left in English */
+  .footer__big { --share: .7; justify-items: start; width: min(100vw - 40px, 1240px); margin-inline: auto; margin-top: 10px; }
 }
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
 @media (min-width: 600px) and (max-width: 1080px), (min-width: 1081px) and (max-width: 1500px) and (pointer: coarse) {
-  .footer__grid { grid-template-columns: repeat(3, max-content); grid-template-rows: none; justify-content: space-between; align-items: stretch; gap: 64px 24px; }
+  .footer__grid, [dir="rtl"] .footer__grid { grid-template-columns: repeat(3, max-content); grid-template-rows: none; justify-content: space-between; align-items: stretch; gap: 64px 24px; }
   .footer__grid > :not(:first-child) { grid-row: auto; }
   .footer__grid > :first-child { grid-column: 1 / -1; width: 0; min-width: 100%; display: grid; grid-template-columns: 1fr min(420px, 50% - 18px); grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start; }
   .footer__grid > :not(:first-child) a { white-space: nowrap; }
@@ -1273,13 +1275,14 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .newsletter { grid-column: 2; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 2; grid-row: 2; margin-block: 32px 0; }
   .footer__grid > :first-child > .socials { grid-column: 2; grid-row: 3; margin-top: 32px; }
-  .footer__big { margin-top: calc(-107px - (min(100vw, 1280px) - 700px) * .204); --share: .9; } /* same gap to the links at every width */
+  .footer__big, [dir="rtl"] .footer__big { justify-items: center; width: auto; margin-inline: 0; margin-top: calc(-107px - (min(100vw, 1280px) - 700px) * .204); --share: .9; } /* same gap to the links at every width */
 }
-@media (min-width: 600px) and (max-width: 699px) { .footer__big { margin-top: -28px; } }
-/* English: the big footer word in Latin letters, as wide as the Arabic one */
+@media (min-width: 600px) and (max-width: 699px) { [dir="rtl"] .footer__big { margin-top: -28px; } }
+/* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
 [dir="ltr"] .footer__big { margin-top: 34px; }
-[dir="ltr"] .footer__big i { --w: calc(var(--share, .9) * min(100vw - 40px, 1240px)); width: auto; aspect-ratio: auto; -webkit-mask: none; mask: none; background-clip: text; -webkit-background-clip: text; color: transparent;
-  font: 700 calc(var(--w) / 2.961)/1 var(--font-display); white-space: nowrap; }
+[dir="ltr"] .footer__big i { --w: calc(var(--share, .9) * min(100vw - 40px, 1240px)); width: auto; aspect-ratio: auto; -webkit-mask: none; mask: none;
+  height: .688em; font: 700 calc(var(--w) / 2.961)/.869 var(--font-display); white-space: nowrap; color: transparent;
+  background-image: var(--word-fade); background-clip: text; -webkit-background-clip: text; }
 [dir="ltr"] .footer__big i::before { content: "Bristol"; }
 /* the buy bar on phones: name and price on one line each, in both languages */
 @media (max-width: 599px) {
