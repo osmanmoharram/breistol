@@ -1234,6 +1234,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 .lang { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 99px; font-weight: 600; font-size: .92rem; line-height: 1; color: var(--maroon); transition: background .3s; }
 .lang:hover { background: rgba(93, 33, 33, .08); }
 @media (max-width: 880px) { .lang:not(.lang--menu) { display: none; } }
+[dir="ltr"] .menu-toggle svg { transform: scaleX(-1); } /* the short middle line starts on the left in English */
 .mnav .lang--menu { display: block; width: max-content; height: auto; margin-top: 14px; padding: 9px 22px; font-size: 1.05rem; line-height: 1.4; color: var(--cream); border: 1.5px solid rgba(247,240,230,.4); font-family: var(--font-body); }
 
 /* ---------- English pages (left to right): what moves or points sideways is mirrored ---------- */
