@@ -591,13 +591,12 @@ p { margin: 0 0 1em; }
   [dir] .legal span { font-size: .8rem; }
   [dir] .legal b { font-size: .88rem; }
   [dir] .legal__owner b { font-size: .95rem; margin-block: 2px; }
-  .footer__grid { --row: calc(100% + min(100vw - 40px, 1240px) * .07); }
-  [dir="ltr"] .footer__grid { --row: calc(100% + 44px); }
+  .footer__grid { --row: calc(100% + 44px); }
   [dir] .footer__grid > :first-child > :is(.newsletter, .pay, .socials) { position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: var(--row); width: 340px; margin: 0; }
   [dir] .footer__grid > :first-child > .pay { top: calc(var(--row) + 72px); }
-  [dir] .footer__grid > :first-child > .socials { inset-inline-start: 368px; top: calc(var(--row) + 6px); width: auto; }
+  [dir] .footer__grid > :first-child > .socials { top: calc(var(--row) + 126px); }
   /* the English letters are all tall, so the word starts under the group */
-  [dir="ltr"] .footer__grid + .footer__big { margin-top: 224px; }
+  [dir="ltr"] .footer__grid + .footer__big { margin-top: 270px; }
 }
 .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(247,240,230,.08); transition: .4s var(--ease-spring); }
 .socials a:hover { background: var(--beige); color: var(--maroon-deep); transform: translateY(-4px) rotate(-10deg); }
