@@ -575,17 +575,23 @@ p { margin: 0 0 1em; }
 [dir="rtl"] .legal__owner b { direction: rtl; }
 .legal__owner { align-items: flex-start !important; }
 .legal__owner i { display: block; font-style: normal; line-height: 1.65; }
-/* laptops: a row of their own between the columns and the big word; in Arabic it fills the space beside the tall last letter */
+/* laptops: company details in the last column; email box, social buttons and payment logos in a group between the columns and the big word */
 @media (min-width: 1081px) and (not (pointer: coarse)), (min-width: 1501px) {
   [dir] .footer__about { display: contents; }
   [dir] .footer__about > p { grid-column: 1; grid-row: 2 / 5; }
-  [dir] .legal { --s: min(100vw - 40px, 1240px); position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: calc(100% + var(--s) * .07); margin: 0; flex-wrap: nowrap; align-items: flex-start; gap: clamp(40px, 14.6vw - 118px, 72px); }
-  [dir] .legal li { flex: none; gap: 12px; }
-  [dir] .legal img { width: 46px; height: 50px; }
+  [dir] .legal { grid-column: 5; grid-row: 1 / 5; align-self: start; margin: 0; justify-content: space-between; gap: 26px 12px; }
+  [dir] .legal li { flex: none; gap: 10px; }
+  [dir] .legal__owner { flex-basis: 100%; }
+  [dir] .legal img { width: 38px; height: 42px; }
   [dir] .legal span { font-size: .8rem; }
-  [dir] .legal b { font-size: .95rem; margin-top: 2px; }
-  /* the English letters are all tall, so the word starts under the row */
-  [dir="ltr"] .legal { top: calc(100% + 44px); }
+  [dir] .legal b { font-size: .88rem; }
+  [dir] .legal__owner b { font-size: .95rem; margin-block: 2px; }
+  .footer__grid { --row: calc(100% + min(100vw - 40px, 1240px) * .07); }
+  [dir="ltr"] .footer__grid { --row: calc(100% + 44px); }
+  [dir] .footer__grid > :first-child > :is(.newsletter, .pay, .socials) { position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: var(--row); width: 340px; margin: 0; }
+  [dir] .footer__grid > :first-child > .pay { top: calc(var(--row) + 72px); }
+  [dir] .footer__grid > :first-child > .socials { inset-inline-start: 368px; top: calc(var(--row) + 6px); width: auto; }
+  /* the English letters are all tall, so the word starts under the group */
   [dir="ltr"] .footer__grid + .footer__big { margin-top: 224px; }
 }
 .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(247,240,230,.08); transition: .4s var(--ease-spring); }
