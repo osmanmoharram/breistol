@@ -1299,6 +1299,9 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   [dir] .footer__big i { margin-bottom: 0; }
 }
 @media (min-width: 600px) and (max-width: 699px) { .footer__big { margin-top: -28px; } }
+/* English: the loading screen and the page change show the English word (a picture, so it never waits for the font) */
+[dir="ltr"] .loader__mark, [dir="ltr"] .curtain__mark { aspect-ratio: 866/201;
+  -webkit-mask-image: url(../img/wordmark-en.png); mask-image: url(../img/wordmark-en.png); }
 /* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
 [dir="ltr"] .footer__big { margin-top: 34px; /* gone completely a little above the bottom of the letters */
   --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.42) 45%, rgba(223,203,169,.2) 74%, rgba(223,203,169,.06) 86%, rgba(223,203,169,0) 93%); }
