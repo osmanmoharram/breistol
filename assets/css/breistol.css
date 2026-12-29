@@ -547,7 +547,7 @@ p { margin: 0 0 1em; }
 .footer .logo { display: inline-flex; padding: 0; }
 /* fades out towards the bottom line */
 /* on wide screens it slides up into the empty space beside the social buttons */
-.footer__big { --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.24) 45%, rgba(223,203,169,.07) 78%, rgba(223,203,169,0));
+.footer__big { --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.22) 42%, rgba(223,203,169,.06) 74%, rgba(223,203,169,0) 90%);
   position: relative; margin-top: -70px; display: grid; justify-items: center; pointer-events: none; }
 .footer__big i { display: block; width: clamp(275px, 48vw, 690px); aspect-ratio: 452/248; background: var(--word-fade);
   -webkit-mask: url(../img/logo-mark.svg) center / contain no-repeat; mask: url(../img/logo-mark.svg) center / contain no-repeat; }
@@ -1259,12 +1259,9 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .newsletter { grid-column: 5; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 5; grid-row: 2; margin-block: 36px 0; }
   .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
-  /* the big word starts at the side the page starts from: far right in Arabic */
-  .footer__big { --share: .7; justify-items: start; width: min(100vw - 40px, 1240px); margin-inline: auto; margin-top: 10px; }
-  [dir="rtl"] .footer__big { --share: .69; } /* the letters come out as wide as the English word */
-  /* English: centred, a little lower, its last faded bit tucked behind the bottom line */
-  [dir="ltr"] .footer__big { justify-items: center; overflow: hidden; }
-  [dir="ltr"] .footer__big i { margin-bottom: -14px; }
+  /* the big word: centred, its last faded bit tucked behind the bottom line */
+  .footer__big { --share: .6; margin-top: -4px; overflow: hidden; }
+  .footer__big i { margin-bottom: -14px; }
 }
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
 @media (min-width: 600px) and (max-width: 1080px), (min-width: 1081px) and (max-width: 1500px) and (pointer: coarse) {
@@ -1277,12 +1274,14 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .newsletter { grid-column: 2; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 2; grid-row: 2; margin-block: 32px 0; }
   .footer__grid > :first-child > .socials { grid-column: 2; grid-row: 3; margin-top: 32px; }
-  .footer__big, [dir="rtl"] .footer__big { justify-items: center; width: auto; margin-inline: 0; margin-top: calc(-107px - (min(100vw, 1280px) - 700px) * .204); --share: .9; } /* same gap to the links at every width */
+  .footer__big { overflow: visible; margin-top: calc(-107px - (min(100vw, 1280px) - 700px) * .204); --share: .9; } /* same gap to the links at every width */
+  .footer__big i { margin-bottom: 0; }
 }
-@media (min-width: 600px) and (max-width: 699px) { [dir="rtl"] .footer__big { margin-top: -28px; } }
+@media (min-width: 600px) and (max-width: 699px) { .footer__big { margin-top: -28px; } }
 /* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
-[dir="ltr"] .footer__big { margin-top: 34px; }
-@media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 46px; } }
+[dir="ltr"] .footer__big { margin-top: 34px; /* gone completely a little above the bottom of the letters */
+  --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.22) 40%, rgba(223,203,169,.06) 68%, rgba(223,203,169,0) 86%); }
+@media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 60px; } }
 [dir="ltr"] .footer__big i { --w: calc(var(--share, .9) * min(100vw - 40px, 1240px)); width: auto; aspect-ratio: auto; -webkit-mask: none; mask: none;
   height: .688em; font: 700 calc(var(--w) / 2.961)/.869 var(--font-display); white-space: nowrap; color: transparent;
   background-image: var(--word-fade); background-clip: text; -webkit-background-clip: text; }
