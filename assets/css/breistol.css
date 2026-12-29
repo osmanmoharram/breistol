@@ -1361,3 +1361,5 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .legal__contact { margin-top: 14px; }
   .legal li:nth-child(n+2):not(.legal__contact) { grid-column: 2; }
 }
+/* account page: each section is named by the small label only */
+.panel__label { margin: 0 0 18px; font-family: var(--font-body); }
