@@ -1262,7 +1262,9 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   /* the big word: centred, its last faded bit tucked behind the bottom line */
   .footer__big { --share: .95; margin-top: -4px; overflow: hidden; }
   .footer__big i { margin-bottom: -14px; }
-  [dir="rtl"] .footer__big i { margin-bottom: calc(-.04 * min(100vw - 40px, 1240px)); }
+  /* Arabic: same word with a shorter last letter, so it sits close under the columns */
+  [dir="rtl"] .footer__big i { margin-bottom: calc(-.03 * min(100vw - 40px, 1240px)); aspect-ratio: 452/180.036;
+    -webkit-mask-image: url(../img/logo-mark-short.svg); mask-image: url(../img/logo-mark-short.svg); }
 }
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
 @media (min-width: 600px) and (max-width: 1080px), (min-width: 1081px) and (max-width: 1500px) and (pointer: coarse) {
@@ -1278,6 +1280,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__big, [dir] .footer__big { --share: .9; }
   .footer__big { overflow: visible; margin-top: calc(-107px - (min(100vw, 1280px) - 700px) * .204); --share: .9; } /* same gap to the links at every width */
   [dir] .footer__big i { margin-bottom: 0; }
+  [dir="rtl"] .footer__big i { aspect-ratio: 452/248; -webkit-mask-image: url(../img/logo-mark.svg); mask-image: url(../img/logo-mark.svg); }
 }
 @media (min-width: 600px) and (max-width: 699px) { .footer__big { margin-top: -28px; } }
 /* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
