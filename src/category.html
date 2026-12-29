@@ -70,8 +70,6 @@ document.addEventListener('breistol:ready', () => {
   const params = new URLSearchParams(location.search);
   let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
 
-  if (state.cat !== 'all') document.querySelector(`.nav a[data-nav="${state.cat}"]`)?.classList.add('is-active');
-
   $('#f-cats').innerHTML = catRows(D.products, state.cat);
   $('#no-results .empty__box').innerHTML = I.box;
 
@@ -114,6 +112,9 @@ document.addEventListener('breistol:ready', () => {
     $('#crumb').textContent = c ? c.name : 'المتجر';
     slides.play([...new Set(c ? [c.cover, ...D.products.filter((p) => p.cat === c.id).flatMap((p) => p.images)] : [...D.categories.map((x) => x.cover), ...D.products.map((p) => p.images[0])])]);
     $$('#f-cats input').forEach((r) => (r.checked = r.value === state.cat));
+    // one link lit in the top menu: the category's own link, or the store link when the category has none
+    const links = $$('.nav a'), lit = links.find((a) => a.dataset.nav === state.cat) || links.find((a) => a.dataset.nav === 'category');
+    links.forEach((a) => a.classList.toggle('is-active', a === lit));
     reveal();
   }
 

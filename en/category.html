@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/breistol.css?v=20261231zzzo">
-  <script src="assets/js/data.js?v=20261231zzzo" defer></script>
-  <script src="assets/js/breistol.js?v=20261231zzzo" defer></script>
+  <link rel="stylesheet" href="../assets/css/breistol.css?v=20261231zzzp">
+  <script src="assets/js/data.js?v=20261231zzzp" defer></script>
+  <script src="assets/js/breistol.js?v=20261231zzzp" defer></script>
 </head>
 <body data-page="category">
 <div class="loader" aria-hidden="true"><div class="loader__half loader__half--r"></div><div class="loader__half loader__half--l"></div><i class="loader__mark"></i></div>
@@ -148,8 +148,6 @@ document.addEventListener('breistol:ready', () => {
   const params = new URLSearchParams(location.search);
   let state = { cat: params.get('cat') || 'all', max: 16, sort: 'pop', q: (params.get('q') || '').trim() };
 
-  if (state.cat !== 'all') document.querySelector(`.nav a[data-nav="${state.cat}"]`)?.classList.add('is-active');
-
   $('#f-cats').innerHTML = catRows(D.products, state.cat);
   $('#no-results .empty__box').innerHTML = I.box;
 
@@ -192,6 +190,9 @@ document.addEventListener('breistol:ready', () => {
     $('#crumb').textContent = c ? c.name : 'Store';
     slides.play([...new Set(c ? [c.cover, ...D.products.filter((p) => p.cat === c.id).flatMap((p) => p.images)] : [...D.categories.map((x) => x.cover), ...D.products.map((p) => p.images[0])])]);
     $$('#f-cats input').forEach((r) => (r.checked = r.value === state.cat));
+    // one link lit in the top menu: the category's own link, or the store link when the category has none
+    const links = $$('.nav a'), lit = links.find((a) => a.dataset.nav === state.cat) || links.find((a) => a.dataset.nav === 'category');
+    links.forEach((a) => a.classList.toggle('is-active', a === lit));
     reveal();
   }
 
