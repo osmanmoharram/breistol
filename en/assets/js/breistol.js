@@ -171,7 +171,7 @@
     const onScroll = () => {
       const y = scrollY;
       if (h) {
-        h.classList.toggle('is-scrolled', y > 40);
+        h.classList.toggle('is-scrolled', y > (h.classList.contains('is-scrolled') ? 20 : 40)); // two limits, so the header never flickers when the page rests at 40
         h.classList.toggle('is-hidden', y > 400 && y > last && !document.body.classList.contains('is-locked'));
       }
       last = y; ticking = false;
