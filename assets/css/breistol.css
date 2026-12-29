@@ -547,7 +547,7 @@ p { margin: 0 0 1em; }
 .footer .logo { display: inline-flex; padding: 0; }
 /* fades out towards the bottom line */
 /* on wide screens it slides up into the empty space beside the social buttons */
-.footer__big { --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.22) 42%, rgba(223,203,169,.06) 74%, rgba(223,203,169,0) 90%);
+.footer__big { --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.42) 45%, rgba(223,203,169,.2) 74%, rgba(223,203,169,.06) 86%, rgba(223,203,169,0) 93%);
   position: relative; margin-top: -70px; display: grid; justify-items: center; pointer-events: none; }
 .footer__big i { display: block; width: clamp(275px, 48vw, 690px); aspect-ratio: 452/248; background: var(--word-fade);
   -webkit-mask: url(../img/logo-mark.svg) center / contain no-repeat; mask: url(../img/logo-mark.svg) center / contain no-repeat; }
@@ -568,22 +568,25 @@ p { margin: 0 0 1em; }
 .legal { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 20px 0 0; padding: 0; list-style: none; }
 .legal li { display: flex; align-items: center; gap: 8px; }
 .legal__owner { flex-basis: 100%; }
-.legal svg { flex: none; width: 32px; height: 32px; padding: 6px; border-radius: 9px; background: rgba(223,203,169,.14); color: var(--beige); }
+.legal svg { flex: none; width: 32px; height: 32px; color: var(--beige); }
 .legal img { flex: none; width: 32px; height: 36px; object-fit: contain; }
 .legal span { font-size: .72rem; line-height: 1.5; color: rgba(247,240,230,.6); white-space: nowrap; }
 .legal b { display: block; direction: ltr; font: 500 .8rem/1.4 var(--font-body); color: var(--cream); }
 [dir="rtl"] .legal b { text-align: right; }
 [dir="rtl"] .legal__owner b { direction: rtl; }
-/* Arabic on laptops: the details fill the space above the short letters of the big word, beside its tall last letter */
+/* laptops: a row of their own between the columns and the big word; in Arabic it fills the space beside the tall last letter */
 @media (min-width: 1081px) and (not (pointer: coarse)), (min-width: 1501px) {
-  [dir="rtl"] .footer__about { display: contents; }
-  [dir="rtl"] .footer__about > p { grid-column: 1; grid-row: 2 / 5; }
-  [dir="rtl"] .legal { --s: min(100vw - 40px, 1240px); position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: calc(100% + var(--s) * .065); width: calc(var(--s) * .72); margin: 0; flex-wrap: nowrap; gap: 14px; }
-  [dir="rtl"] .legal li { flex: 1 1 auto; gap: 12px; padding: clamp(16px, 1.700vw, 24px) clamp(12px, 1.300vw, 18px); border: 1px solid rgba(223,203,169,.16); border-radius: 18px; background: rgba(247,240,230,.04); }
-  [dir="rtl"] .legal svg { width: 44px; height: 44px; padding: 9px; border-radius: 13px; }
-  [dir="rtl"] .legal img { width: 46px; height: 50px; margin-block: -3px; }
-  [dir="rtl"] .legal span { font-size: .8rem; }
-  [dir="rtl"] .legal b { font-size: .95rem; margin-top: 2px; }
+  [dir] .footer__about { display: contents; }
+  [dir] .footer__about > p { grid-column: 1; grid-row: 2 / 5; }
+  [dir] .legal { --s: min(100vw - 40px, 1240px); position: absolute; grid-column: 1 / -1; grid-row: 1 / -1; inset-inline-start: 0; top: calc(100% + var(--s) * .07); margin: 0; flex-wrap: nowrap; gap: clamp(28px, 4vw, 56px); }
+  [dir] .legal li { flex: none; gap: 12px; }
+  [dir] .legal svg { width: 44px; height: 44px; stroke-width: 1.2; }
+  [dir] .legal img { width: 46px; height: 50px; }
+  [dir] .legal span { font-size: .8rem; }
+  [dir] .legal b { font-size: .95rem; margin-top: 2px; }
+  /* the English letters are all tall, so the word starts under the row */
+  [dir="ltr"] .legal { top: calc(100% + 44px); }
+  [dir="ltr"] .footer__grid + .footer__big { margin-top: 162px; }
 }
 .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(247,240,230,.08); transition: .4s var(--ease-spring); }
 .socials a:hover { background: var(--beige); color: var(--maroon-deep); transform: translateY(-4px) rotate(-10deg); }
@@ -1282,8 +1285,9 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
   /* the big word: centred, its last faded bit tucked behind the bottom line */
   .footer__big { --share: .95; margin-top: -4px; overflow: hidden; }
+  [dir="rtl"] .footer__big { --share: .85; }
   .footer__big i { margin-bottom: -14px; }
-  [dir="rtl"] .footer__big i { margin-bottom: calc(-.04 * min(100vw - 40px, 1240px)); }
+  [dir="rtl"] .footer__big i { margin-bottom: calc(-.024 * min(100vw - 40px, 1240px)); }
 }
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
 @media (min-width: 600px) and (max-width: 1080px), (min-width: 1081px) and (max-width: 1500px) and (pointer: coarse) {
@@ -1305,9 +1309,8 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 [dir="ltr"] .loader__mark, [dir="ltr"] .curtain__mark { aspect-ratio: 866/201;
   -webkit-mask-image: url(../img/wordmark-en.png); mask-image: url(../img/wordmark-en.png); }
 /* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
-[dir="ltr"] .footer__big { margin-top: 34px; /* gone completely a little above the bottom of the letters */
-  --word-fade: linear-gradient(to bottom, rgba(223,203,169,.55), rgba(223,203,169,.42) 45%, rgba(223,203,169,.2) 74%, rgba(223,203,169,.06) 86%, rgba(223,203,169,0) 93%); }
-@media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 36px; } }
+[dir="ltr"] .footer__big { margin-top: 46px; }
+@media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 48px; } }
 [dir="ltr"] .footer__big i { --w: calc(var(--share, .9) * min(100vw - 40px, 1240px)); width: auto; aspect-ratio: auto; -webkit-mask: none; mask: none;
   height: .688em; font: 700 calc(var(--w) / 2.961)/.869 var(--font-display); white-space: nowrap; color: transparent;
   background-image: var(--word-fade); background-clip: text; -webkit-background-clip: text; }
