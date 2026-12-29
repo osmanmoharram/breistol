@@ -804,8 +804,7 @@ input:checked + .switch::after { transform: translateX(-20px); }
 .side-nav svg { width: 20px; height: 20px; }
 .panel { display: none; }
 /* title of a section in the profile page; reuse for any new section */
-.panel__title { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-size: .82rem; color: var(--maroon); /* a step below the order number in the cards */ }
-.panel__title::before, .panel__title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.panel .sec-head { margin-bottom: 28px; } /* same title as the home page sections */
 .panel.is-active { display: block; animation: fade-up .6s var(--ease-out); }
 .order { padding: 24px; border-radius: var(--radius-l); border: 1px solid var(--line); margin-bottom: 16px; background: var(--paper); transition: box-shadow .4s, transform .5s var(--ease-out); }
 .order:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
@@ -1058,7 +1057,6 @@ input:checked + .switch::after { transform: translateX(-20px); }
   .order__head > * { grid-row: 1; grid-column: 1; }
   .order__head > div { padding: 18px 18px 0; }
   .order__head > div > b { font-size: 1.05rem; }
-  .panel__title { font-size: .88rem; }
   .order__head > .status { justify-self: end; align-self: start; margin: 17px 18px 0; }
   .order .timeline { grid-row: 2; margin: 20px 8px 18px; font-size: .75rem; }
   .order .timeline::before, .order .timeline::after { top: 10px; height: 2px; }
@@ -1261,9 +1259,12 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
   .footer__grid > :first-child > .newsletter { grid-column: 5; grid-row: 1; margin-top: 0; }
   .footer__grid > :first-child > .pay { grid-column: 5; grid-row: 2; margin-block: 36px 0; }
   .footer__grid > :first-child > .socials { grid-column: 5; grid-row: 3; margin-top: 36px; }
-  /* the big word starts at the side the page starts from: far right in Arabic, far left in English */
+  /* the big word starts at the side the page starts from: far right in Arabic */
   .footer__big { --share: .7; justify-items: start; width: min(100vw - 40px, 1240px); margin-inline: auto; margin-top: 10px; }
-  [dir="rtl"] .footer__big { --share: .6; }
+  [dir="rtl"] .footer__big { --share: .69; } /* the letters come out as wide as the English word */
+  /* English: centred, a little lower, its last faded bit tucked behind the bottom line */
+  [dir="ltr"] .footer__big { justify-items: center; overflow: hidden; }
+  [dir="ltr"] .footer__big i { margin-bottom: -14px; }
 }
 /* footer on every tablet, upright and sideways: logo and text beside email, payment logos and social buttons; the links under them */
 @media (min-width: 600px) and (max-width: 1080px), (min-width: 1081px) and (max-width: 1500px) and (pointer: coarse) {
@@ -1281,6 +1282,7 @@ main { overflow-x: clip; } /* parts that slide in never widen the page */
 @media (min-width: 600px) and (max-width: 699px) { [dir="rtl"] .footer__big { margin-top: -28px; } }
 /* English: the big footer word in Latin letters; its box is cut to the letters, so they stand on the bottom line */
 [dir="ltr"] .footer__big { margin-top: 34px; }
+@media (min-width: 1081px) { [dir="ltr"] .footer__big { margin-top: 46px; } }
 [dir="ltr"] .footer__big i { --w: calc(var(--share, .9) * min(100vw - 40px, 1240px)); width: auto; aspect-ratio: auto; -webkit-mask: none; mask: none;
   height: .688em; font: 700 calc(var(--w) / 2.961)/.869 var(--font-display); white-space: nowrap; color: transparent;
   background-image: var(--word-fade); background-clip: text; -webkit-background-clip: text; }
